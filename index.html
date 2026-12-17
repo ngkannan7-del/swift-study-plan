@@ -1052,13 +1052,406 @@ html.menu-open,body.menu-open{overflow:hidden}
     max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px))}
 }
 
+/* ---------- v2.7: Next/Previous pager, no-skip, resume ----------
+   The course header is no longer sticky, so it can never cover the
+   video or text while scrolling. Navigation lives in a pager bar
+   pinned to the bottom of the course view instead: Previous and a
+   prominent Next task button are always in reach on a phone. */
+.course-head{position:static;margin-top:14px}
+#view-course{padding-top:2px}
+.course-current{scroll-margin-top:84px}
+.course-pager{position:sticky;z-index:16;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:grid;grid-template-columns:1fr 1.4fr;gap:10px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-lg);
+  padding:10px;margin:0 0 14px}
+.course-pager .btn{width:100%;min-height:56px;font-size:1.04rem}
+.course-pager .btn:disabled{opacity:.42}
+.course-pager-note{grid-column:1/-1;margin:0;text-align:center;
+  color:var(--muted);font-size:.86rem;font-weight:600;line-height:1.45}
+.course-pager-note:empty{display:none}
+.course-done-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:14px 16px;margin:0 0 14px}
+.course-done-banner b{flex:1;min-width:180px;line-height:1.45}
+.course-done-banner .btn{min-height:52px}
+.video-notice{margin:10px 0 0;background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  font-weight:700;font-size:.92rem;line-height:1.5}
+.video-notice.hidden{display:none!important}
+@media(max-width:720px){
+  .course-pager{grid-template-columns:1fr 1.25fr;padding:8px;gap:8px}
+  .course-pager .btn{padding:12px 10px}
+}
+
+
+/* ============================================================
+   v2.8 — Premium UI/UX overhaul (visible, not a tweak)
+   Apple Developer × LinkedIn Learning: layered solid surfaces,
+   iOS type scale, orange ONLY for primary action + progress,
+   neutral secondary controls, inset grouped lists.
+   Shop palettes/accents/fonts/card-styles keep winning through
+   their higher-specificity variable overrides above.
+   ============================================================ */
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73;
+  --line:rgba(60,60,67,.16); --chip:#e9e9ee;
+  --surface2:#f7f7fa; --hairline:rgba(60,60,67,.14);
+  --radius:20px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --shadow-md:0 2px 6px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.10);
+  --shadow-lg:0 24px 64px rgba(16,24,40,.20);
+  --t-large:34px; --t-title2:22px; --t-headline:17px;
+  --t-sub:15px; --t-foot:13px;
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --muted:#98989f;
+  --line:rgba(235,235,245,.14); --chip:#2c2c2e;
+  --surface2:#242426; --hairline:rgba(235,235,245,.12);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4);
+  --shadow-md:0 2px 6px rgba(0,0,0,.55),0 16px 40px rgba(0,0,0,.55);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --muted:#98989f;
+    --line:rgba(235,235,245,.14); --chip:#2c2c2e; --surface2:#242426;
+  }
+}
+body{letter-spacing:-.011em}
+.wrap{max-width:1040px;padding:0 20px 80px}
+section[id^="view-"]:not(.hidden){animation:viewIn .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{letter-spacing:-.028em}
+.small{font-size:var(--t-sub);line-height:1.55}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+.how summary,.more-stats summary{color:var(--muted);font-size:var(--t-sub)}
+.how summary:hover{color:var(--ink)}
+
+/* ---------- Slim solid top bar ---------- */
+.topbar{background:var(--card);border-bottom:1px solid var(--hairline);box-shadow:none}
+.topbar-in{max-width:1040px;min-height:58px;padding:7px 20px;gap:10px}
+.brand{font-size:16px;font-weight:700;gap:9px;padding:4px 2px;min-height:44px}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--accent);box-shadow:none}
+.v2badge{background:var(--chip);color:var(--muted);font-size:11px;font-weight:700;padding:2px 8px}
+.brand .v2badge{color:var(--muted)}
+.wallet-pill{border:1px solid var(--hairline);background:var(--surface2);color:var(--ink);
+  min-height:40px;padding:7px 14px;font-size:15px;font-weight:700;border-radius:999px;box-shadow:none}
+.wallet-pill:hover{border-color:var(--muted)}
+.theme-toggle{background:var(--chip);border:0;padding:2px}
+.theme-toggle button{min-height:34px;padding:5px 10px}
+.theme-toggle button.active{background:var(--card);box-shadow:var(--shadow-sm)}
+.menu-btn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;
+  border:1px solid var(--hairline);background:var(--surface2);justify-content:center}
+.menu-btn span{display:none}
+.menu-btn:hover{border-color:var(--muted)}
+.menu-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- Buttons: one orange primary, neutral rest ---------- */
+.btn{min-height:50px;border-radius:14px;padding:12px 22px;font-size:16px;font-weight:700;
+  letter-spacing:-.015em;box-shadow:none;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.btn:hover{box-shadow:none;filter:brightness(1.04)}
+.btn:active{transform:scale(.98)}
+.btn.secondary{min-height:44px;background:var(--chip);color:var(--ink);border:1px solid transparent;font-weight:600}
+.btn.secondary:hover{border-color:var(--hairline);filter:none}
+.btn.ghost{min-height:44px;background:transparent;color:var(--muted);border:1px solid transparent;font-weight:600}
+.btn.ghost:hover{color:var(--ink);border-color:var(--hairline)}
+.btn:disabled,.btn.secondary:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.btn-hero{min-height:56px;border-radius:16px;font-size:17px;width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=password],input[type=date],textarea,select{
+  background:var(--surface2);border:1px solid var(--hairline);border-radius:14px;min-height:52px}
+label.field{font-size:var(--t-headline);font-weight:700;margin:22px 0 8px}
+.card{border:1px solid var(--hairline);border-radius:24px;padding:24px;box-shadow:var(--shadow-sm)}
+.card h2{font-size:var(--t-title2);line-height:1.2}
+.card h3{font-size:var(--t-headline)}
+.chip{background:var(--chip);color:var(--muted);font-size:12px;font-weight:600;padding:4px 10px}
+.chip.concept,.chip.module,.chip.ai{background:var(--chip);color:var(--muted)}
+.chip.next{background:var(--ink);color:var(--bg)}
+.bar{height:6px;background:var(--chip)}
+.banner,.premium-guide,.next-sessions,.dur-readout,.wizard-summary{
+  background:var(--surface2);border:1px solid var(--hairline);border-radius:16px}
+.banner.ok{background:var(--good-soft)}
+
+/* ---------- Home: small greeting, course-hero Continue ---------- */
+.hero-simple{max-width:720px;padding:34px 0 8px;margin:0 auto}
+.home-eyebrow{margin:0 0 4px;font-size:var(--t-foot);font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.hero-simple .greeting{font-size:var(--t-large);line-height:1.12;font-weight:800;
+  letter-spacing:-.032em;margin:0 0 20px}
+.continue-card{background:var(--card);border:1px solid var(--hairline);border-radius:24px;
+  padding:0;overflow:hidden;box-shadow:var(--shadow-md);margin:0;
+  animation:cardIn .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.continue-thumb{position:relative;aspect-ratio:16/7.2;overflow:hidden;background:radial-gradient(circle at 82% 18%,var(--accent) 0 52px,transparent 53px),linear-gradient(135deg,#232327,#000)}
+.continue-thumb img:not([src]){display:none}
+.continue-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.continue-thumb.no-thumb img{display:none}
+.continue-thumb.no-thumb{background:
+  radial-gradient(circle at 82% 18%,var(--accent) 0 52px,transparent 53px),
+  linear-gradient(135deg,#232327,#000)}
+.continue-thumb-shade{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+.continue-play{position:absolute;left:20px;bottom:18px;width:52px;height:52px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;
+  justify-content:center;padding-left:3px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.continue-level{position:absolute;left:20px;top:16px;background:rgba(0,0,0,.62);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px}
+.home-ring{position:absolute;right:16px;bottom:14px;width:58px;height:58px}
+.home-ring svg{width:58px;height:58px;transform:rotate(-90deg)}
+.home-ring-track{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.35);stroke-width:4.5}
+.home-ring-fg{fill:none;stroke:var(--accent);stroke-width:4.5;stroke-linecap:round;
+  stroke-dasharray:113.1;stroke-dashoffset:113.1;
+  transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.3,1)}
+.home-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.continue-body{padding:20px 22px 22px}
+.continue-kicker{margin:0 0 5px;font-size:var(--t-foot);font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent)}
+.hero-simple .next-session{font-size:var(--t-title2);line-height:1.28;font-weight:800;
+  letter-spacing:-.025em;color:var(--ink);margin:0 0 8px}
+.continue-stats{margin:0 0 12px;font-size:var(--t-sub);font-weight:600;color:var(--muted)}
+.continue-body .bar{margin:0 0 18px}
+.stats-primary{grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.stats-primary .stat{background:var(--card);border:1px solid var(--hairline);border-radius:18px;
+  padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-ico{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--chip);
+  color:var(--muted);align-items:center;justify-content:center;margin-bottom:7px}
+.stat-ico svg{width:18px;height:18px}
+.stats-primary .stat b{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.stats-primary .stat>span:last-child{font-size:12px;color:var(--muted);font-weight:600;
+  display:block;margin-top:2px;line-height:1.3}
+.stat{background:var(--card);border:1px solid var(--hairline);border-radius:18px;box-shadow:var(--shadow-sm)}
+
+/* ---------- Section heads: large title ---------- */
+.section-head{margin:34px 0 14px}
+.section-head h2{font-size:var(--t-large);font-weight:800;line-height:1.12;margin:0 0 6px}
+.hero .greeting{font-size:var(--t-large);font-weight:800}
+.motivation{font-size:17px;color:var(--muted);line-height:1.55}
+.motivation b{color:var(--ink)}
+
+/* ---------- Course view ---------- */
+.course-head{position:static;background:transparent;border:0;box-shadow:none;
+  padding:26px 2px 4px;margin:0}
+.course-head-top{gap:10px}
+.course-head h2{font-size:var(--t-large);font-weight:800;line-height:1.12}
+.course-head .btn.secondary{border-radius:999px;padding:8px 16px}
+.course-stats{font-size:var(--t-sub);font-weight:600;color:var(--muted);margin:10px 0 10px}
+.course-current{background:var(--card);border:1px solid var(--hairline);border-radius:24px;
+  box-shadow:var(--shadow-sm);padding:10px 20px 22px;margin:14px 0 14px;
+  animation:cardIn .3s cubic-bezier(.2,.9,.3,1)}
+.course-kicker{margin:16px 0 2px;font-size:var(--t-foot);font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+.course-current .task{padding:12px 2px 14px}
+.course-current .task:hover{background:transparent}
+.course-current .task .tt{font-size:var(--t-sub);color:var(--muted);line-height:1.55}
+.course-current .task .tt b{font-size:var(--t-title2);line-height:1.28;color:var(--ink);
+  letter-spacing:-.025em;margin-bottom:6px}
+.course-current .task.next-up{border:0;background:transparent;padding:12px 2px 14px;margin:0}
+.task .box{width:26px;height:26px;border-color:var(--muted)}
+.video-panel,.ai-panel{margin:6px 0 4px;border:0;background:transparent;box-shadow:none;padding:0}
+.video-head{margin-bottom:12px}
+.video-head b{font-size:var(--t-headline);letter-spacing:-.02em;line-height:1.35}
+.video-state{background:var(--chip);color:var(--muted);font-size:12px}
+.video-state.ready{background:var(--accent-soft);color:var(--accent)}
+.video-state.done{background:var(--good-soft);color:var(--good)}
+.video-frame{border-radius:16px;box-shadow:var(--shadow-md)}
+.video-play{background:rgba(0,0,0,.66);border-radius:20px;padding:18px 26px}
+.video-play .tri{width:56px;height:56px;background:var(--accent)}
+.watch-bar{height:6px;margin:14px 0 8px}
+.watch-bar i{background:var(--accent)}
+.video-meta{font-size:var(--t-foot);color:var(--muted);font-weight:600}
+.ads-line button{color:var(--muted);font-size:var(--t-foot)}
+.ads-line button:hover{color:var(--ink)}
+.video-actions{gap:8px;margin-top:16px}
+.video-actions .btn[data-video-check]{order:-1;flex:1 1 100%;min-height:54px;
+  border-radius:16px;font-size:17px}
+.video-actions .btn[data-video-check]:disabled{background:var(--chip);color:var(--muted);opacity:1}
+.video-actions .btn.secondary,.video-actions a.btn.secondary{
+  border-radius:999px;padding:9px 17px;min-height:44px;font-size:15px}
+.video-actions .btn.ghost{border-radius:999px;padding:9px 14px;font-size:15px}
+.video-fallback{background:var(--surface2);border:1px solid var(--hairline);border-radius:16px}
+.course-pager{background:var(--card);border:1px solid var(--hairline);border-radius:20px;
+  box-shadow:var(--shadow-lg);padding:10px;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.course-pager .btn{min-height:54px;border-radius:14px;font-size:16px}
+.course-nav{gap:10px}
+.course-nav .btn{border-radius:16px;min-height:52px}
+.course-list{background:var(--card);border:1px solid var(--hairline);border-radius:20px;
+  box-shadow:var(--shadow-sm);padding:4px 10px}
+.course-list-item{border-top:1px solid var(--hairline);border-radius:0;padding:14px 6px;min-height:56px}
+.course-list-item:hover{background:transparent}
+.course-done-banner{background:var(--good-soft);border:1px solid var(--hairline);border-radius:20px}
+.video-notice{background:var(--surface2);border:1px solid var(--hairline);border-radius:14px}
+
+/* ---------- Menu: iOS inset grouped list ---------- */
+.menu-panel{background:var(--bg);border:1px solid var(--hairline);border-radius:24px;
+  padding:8px 14px 18px;box-shadow:var(--shadow-lg)}
+.menu-head{background:var(--bg);border-bottom:0;padding:14px 4px 8px}
+.menu-head b{font-size:var(--t-title2);font-weight:800;letter-spacing:-.025em}
+.menu-close{background:var(--chip);border:0;width:36px;height:36px;min-height:36px;font-size:14px}
+.menu-signin{border-radius:14px;min-height:50px;margin:4px 0 10px;justify-content:center;text-align:center}
+.menu-group-btn{padding:18px 6px 7px;min-height:44px;margin:0;border-radius:0;
+  font-size:var(--t-foot);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.menu-group-btn:hover{background:transparent;color:var(--ink)}
+.menu-group-btn .menu-group-count{font-size:var(--t-foot);font-weight:600}
+.menu-group-body{background:var(--card);border:1px solid var(--hairline);border-radius:18px;
+  padding:2px 0;overflow:hidden}
+.menu-panel .tab,.menu-panel .nav-link{border-radius:0;padding:10px 14px;min-height:54px;
+  font-size:16px;font-weight:600;position:relative}
+.menu-panel .tab+.tab,.menu-panel .tab+.nav-link,.menu-panel .nav-link+.tab{
+  border-top:1px solid var(--hairline)}
+.menu-panel .tab:hover,.menu-panel .nav-link:hover{background:var(--surface2)}
+.menu-panel .tab[aria-selected="true"]{background:transparent;color:var(--ink)}
+.menu-ico{width:32px;height:32px;border-radius:8px;background:var(--chip);color:var(--muted)}
+.menu-ico svg{width:18px;height:18px}
+.menu-panel .tab[aria-selected="true"] .menu-ico{background:var(--ink);color:var(--accent)}
+.menu-chev{color:var(--muted);font-size:18px}
+.menu-foot{border-top:0;padding:18px 6px 2px}
+.menu-foot-label{font-size:var(--t-foot);font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+.menu-theme{background:var(--chip)}
+.status{border:1px solid var(--hairline);background:var(--surface2);color:var(--muted);
+  font-size:var(--t-foot);font-weight:600}
+.status.ok{background:var(--good-soft);color:var(--good)}
+
+/* ---------- Levels / weeks / sessions ---------- */
+.level-grid{gap:14px}
+.level-card{border:1px solid var(--hairline);border-radius:24px;padding:22px;box-shadow:var(--shadow-sm)}
+.level-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.level-card.current{border:1px solid var(--hairline);padding:22px;
+  box-shadow:0 0 0 2px var(--ink),var(--shadow-sm)}
+.level-step{background:var(--chip);color:var(--muted)}
+.level-card.current .level-step{background:var(--ink);color:var(--bg)}
+.level-card h3{font-size:var(--t-title2)}
+.level-card .btn{border-radius:14px}
+.week{border:1px solid var(--hairline);border-radius:24px;box-shadow:var(--shadow-sm)}
+.wnum{background:var(--chip);color:var(--ink);border-radius:14px}
+.wpct{background:var(--chip);color:var(--muted)}
+.session{background:var(--surface2);border:1px solid var(--hairline);border-radius:18px}
+.task.next-up{border:1px solid var(--hairline);background:var(--surface2)}
+.quiz,.bonus-card,.checkpoint{border-radius:18px}
+.bonus-card{border:1px dashed var(--muted);background:var(--surface2)}
+.opt{background:var(--surface2);border:1px solid var(--hairline);border-radius:14px;min-height:52px}
+.opt:hover{border-color:var(--muted)}
+.celebration{border-radius:24px}
+
+/* ---------- Plan: goals, presets, calendar, wheels ---------- */
+.goal-choice{background:var(--surface2);border:1px solid var(--hairline);border-radius:18px;padding:18px}
+.goal-choice:hover{border-color:var(--muted)}
+.goal-choice.active{background:var(--card);border:1px solid var(--hairline);padding:18px;
+  box-shadow:0 0 0 2px var(--ink)}
+.preset{background:var(--chip);border-radius:999px;min-height:50px}
+.preset.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg-toggle{background:var(--chip);border:0;padding:2px}
+.seg-toggle button{min-height:40px;border-radius:999px;color:var(--muted)}
+.seg-toggle button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.dur-value{font-size:30px;font-weight:800}
+.dur-finish{background:var(--accent-soft);color:var(--accent);border:0;border-radius:999px}
+.wheel-card{background:var(--surface2);border:1px solid var(--hairline);border-radius:20px;padding:18px 14px 12px}
+.wheel-label{font-size:var(--t-headline);font-weight:700}
+.wheel-band{background:var(--card);border:1px solid var(--hairline);border-radius:12px;
+  box-shadow:var(--shadow-sm)}
+.wheel-item{font-size:19px;color:var(--muted)}
+.wheel-item.centre{font-size:22px;font-weight:800}
+.wheel-item.centre .w-unit{color:var(--accent);font-size:15px}
+.date-chip{background:var(--chip);border:0;border-radius:999px;min-height:44px;font-weight:600}
+.date-chip:hover{background:var(--surface2);border:0;box-shadow:inset 0 0 0 1px var(--muted)}
+.cal-card{background:var(--surface2);border:1px solid var(--hairline);border-radius:20px;padding:18px}
+.cal-head b{font-size:var(--t-headline)}
+.cal-nav{background:var(--card);border:1px solid var(--hairline);width:44px;height:44px}
+.cal-quick button{background:var(--chip);border:0;border-radius:999px;font-weight:600}
+.cal-quick button:hover{box-shadow:inset 0 0 0 1px var(--muted)}
+.cal-weekdays button{color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.cal-weekdays button.on{color:var(--ink);background:var(--chip);border-color:transparent}
+.cal-day{background:transparent;border:1px solid transparent;border-radius:50%;color:var(--muted)}
+.cal-day.avail{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:800}
+.cal-day.today{outline:2px solid var(--accent);outline-offset:1px}
+.cal-day.exception{background:var(--bad-soft);border-color:transparent}
+.cal-repeat{background:var(--card);border:1px solid var(--hairline);border-radius:16px}
+.switch{background:var(--chip);border:0}
+.switch.on{background:var(--good)}
+.yt-row{background:var(--surface2);border:1px solid var(--hairline);border-radius:18px}
+.yt-mode{background:var(--surface2);border:1px solid var(--hairline);border-radius:18px}
+.yt-mode:hover{border-color:var(--muted)}
+.yt-mode.active{background:var(--card);border:1px solid var(--hairline);padding:18px;
+  box-shadow:0 0 0 2px var(--ink)}
+
+/* ---------- Wizard sheet ---------- */
+.wizard-overlay{background:rgba(0,0,0,.5)}
+.wizard-card{border:1px solid var(--hairline);border-radius:28px;padding:28px;box-shadow:var(--shadow-lg)}
+.wizard-card h2{font-size:28px;font-weight:800;line-height:1.16}
+.wizard-step-label{font-size:var(--t-foot);font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+.wizard-dots i{height:4px;background:var(--chip)}
+.wizard-dots i.on{background:var(--accent)}
+.wizard-close{background:var(--chip);border:0;width:36px;height:36px;min-height:36px;font-size:14px}
+.wizard-actions .btn{border-radius:14px;min-height:52px}
+
+/* ---------- Recap / Help / Shop / Sync ---------- */
+.recap-card,.shop-item,.chat-side,.chat-main{border:1px solid var(--hairline);
+  border-radius:20px;box-shadow:var(--shadow-sm)}
+.shop-item.active-item{border:1px solid var(--hairline);box-shadow:0 0 0 2px var(--ink)}
+.price-tag{color:var(--ink)} .owned-tag{color:var(--good)}
+.msg-bubble.user{background:var(--ink);color:var(--bg)}
+.msg-bubble.assistant{background:var(--surface2);border:1px solid var(--hairline)}
+.suggested button{background:var(--chip);border:0;border-radius:999px;min-height:44px;font-weight:600}
+.chat-item{background:var(--surface2);border:1px solid var(--hairline);border-radius:14px}
+.chat-item.active{border:1px solid var(--hairline);box-shadow:0 0 0 2px var(--ink)}
+.signin-card{border-radius:28px;box-shadow:var(--shadow-md)}
+.btn-google.big{border-radius:14px;min-height:54px}
+.help-fab{background:var(--ink);color:var(--bg);border-radius:999px;padding:14px 20px;
+  font-weight:700;box-shadow:var(--shadow-md)}
+.wallet-balance{font-size:40px;font-weight:800}
+.footer{border-top:1px solid var(--hairline);color:var(--muted);font-size:var(--t-foot)}
+.focus-feedback{border-radius:24px;border:1px solid var(--hairline)}
+.preview-bar{background:var(--warn-soft);border:1px solid var(--hairline);border-radius:18px}
+
+@media(max-width:900px){
+  .level-grid{grid-template-columns:1fr}
+  .stats-primary{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:720px){
+  .wrap{padding:0 16px 72px}
+  .topbar-in{padding:7px 14px;min-height:56px}
+  .brand{font-size:15px}
+  .brand #brandName{max-width:150px}
+  .wallet-pill{min-height:38px;padding:6px 12px;font-size:14px}
+  .hero-simple{padding-top:24px}
+  .hero-simple .greeting{font-size:30px;margin-bottom:16px}
+  .continue-thumb{aspect-ratio:16/8.4}
+  .continue-body{padding:18px}
+  .hero-simple .next-session{font-size:20px}
+  .stats-primary{gap:8px}
+  .stats-primary .stat{padding:12px 4px 10px;border-radius:16px}
+  .stats-primary .stat b{font-size:17px}
+  .stats-primary .stat>span:last-child{font-size:11px}
+  .stat-ico{width:30px;height:30px;margin-bottom:5px}
+  .card{padding:20px;border-radius:22px}
+  .section-head h2,.course-head h2,.hero .greeting{font-size:30px}
+  .course-current{padding:6px 16px 18px;border-radius:22px}
+  .course-current .task .tt b{font-size:20px}
+  .video-actions .btn[data-video-check]{font-size:16px}
+  .wizard-card{padding:24px 20px;border-radius:26px}
+  .wizard-card h2{font-size:25px}
+  .cal-card{padding:14px}
+  .cal-grid,.cal-weekdays{gap:3px}
+  .menu-panel{right:10px;left:10px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
   <button class="brand" id="brandHome" type="button" aria-label="Swift Study Plan — home">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span>
-    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.4</span>
+    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.8</span>
   </button>
   <div class="top-actions">
     <button class="wallet-pill" id="walletPill" type="button" title="Bonus credits — open the Style shop">🪙 0</button>
@@ -1116,18 +1509,32 @@ html.menu-open,body.menu-open{overflow:hidden}
 <main class="wrap">
 <section id="view-home">
   <div class="hero hero-simple">
+    <p class="home-eyebrow">Swift Developer Path</p>
     <h1 class="greeting" id="heroTitle">Welcome.</h1>
-    <div class="continue-card">
-      <p class="next-session" id="nextSessionLine"></p>
-      <button class="btn btn-hero" id="continueBtn">Continue my course</button>
-      <p class="continue-stats" id="continueStats" aria-live="polite"></p>
-      <div class="bar" style="margin-top:10px" aria-label="Course progress"><i id="continueBar" style="width:0%"></i></div>
-    </div>
+    <article class="continue-card" aria-label="Continue your course">
+      <div class="continue-thumb" id="continueThumbWrap">
+        <img id="continueThumb" alt="" loading="lazy">
+        <span class="continue-thumb-shade" aria-hidden="true"></span>
+        <span class="continue-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="continue-level" id="continueLevel">Basics</span>
+        <span class="home-ring" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle class="home-ring-track" cx="22" cy="22" r="18"></circle><circle class="home-ring-fg" id="homeRingFg" cx="22" cy="22" r="18"></circle></svg>
+          <b id="homeRingPct">0%</b>
+        </span>
+      </div>
+      <div class="continue-body">
+        <p class="continue-kicker" id="continueKicker">Up next</p>
+        <p class="next-session" id="nextSessionLine"></p>
+        <p class="continue-stats" id="continueStats" aria-live="polite"></p>
+        <div class="bar" aria-label="Course progress"><i id="continueBar" style="width:0%"></i></div>
+        <button class="btn btn-hero" id="continueBtn">Continue my course</button>
+      </div>
+    </article>
     <div class="stats stats-primary">
-      <div class="stat"><b id="stHours">0h</b><span>hours done</span></div>
-      <div class="stat"><b id="stPct">0%</b><span>complete</span></div>
-      <div class="stat"><b id="stTasks">0 / 79</b><span id="stTasksLabel">tasks done</span></div>
-      <div class="stat"><b id="stPoints">⭐ 0</b><span>points</span></div>
+      <div class="stat"><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b id="stHours">0h</b><span>hours done</span></div>
+      <div class="stat"><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M2 20h20"/></svg></span><b id="stPct">0%</b><span>complete</span></div>
+      <div class="stat"><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><b id="stTasks">0 / 79</b><span id="stTasksLabel">tasks done</span></div>
+      <div class="stat"><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></span><b id="stPoints">0</b><span>points</span></div>
     </div>
   </div>
 </section>
@@ -1143,6 +1550,11 @@ html.menu-open,body.menu-open{overflow:hidden}
     <div class="bar" aria-label="Course progress"><i id="courseBar" style="width:0%"></i></div>
   </div>
   <div id="courseCurrent"></div>
+  <div class="course-pager" aria-label="Task navigation">
+    <button type="button" class="btn secondary" id="coursePrevTaskBtn" disabled>← Previous</button>
+    <button type="button" class="btn" id="courseNextTaskBtn" disabled>Next task →</button>
+    <p class="course-pager-note" id="coursePagerNote" aria-live="polite"></p>
+  </div>
   <div class="course-nav">
     <button type="button" class="btn secondary" id="coursePrevBtn" aria-expanded="false" aria-controls="coursePrevList">Previous tasks</button>
     <button type="button" class="btn secondary" id="courseNextBtn" aria-expanded="false" aria-controls="courseNextList">What's coming next</button>
@@ -1427,6 +1839,8 @@ html.menu-open,body.menu-open{overflow:hidden}
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <details class="how"><summary>Changelog</summary>
     <ul class="roadmap">
+      <li><b>Version 2.8 — premium UI/UX overhaul.</b> A proper Apple Developer / LinkedIn Learning visual system: layered solid surfaces, refined type scale, orange kept for the main action and progress only, neutral secondary controls, a course-hero Continue card with thumbnail and progress ring, icon stat tiles, iOS-style grouped menu, restyled calendar, wheel pickers and wizard, and a cleaner course view with a full-width Questions button and icon action pills. Everything works exactly as before — same progress, sync and rules.</li>
+      <li><b>Version 2.7 — Next button, no skipping, pause &amp; resume.</b> The course view now has a <b>← Previous</b> and a big <b>Next task →</b> bar pinned at the bottom, always visible on your phone — no hunting. If the current task is not finished, it reads <b>Preview next →</b>: you can look ahead, but completing a future task stays locked until the current one is done, and finishing the questions brings up a <b>Next task →</b> prompt straight away. <b>No skipping after the introduction:</b> the +30s button is gone, <b>Skip intro</b> works once only at the very start, and seeking forward past the furthest point you have genuinely watched snaps back with “Watch to unlock ahead” (seeking back to rewatch is always fine; playback speed is capped at 1.5×). <b>Pause &amp; resume:</b> leaving the page, switching app or exiting Focus mode pauses the video and saves your exact position, watched parts and question progress on this device and in Google Drive — come back and tap <b>Resume at 4:32</b> to carry on paused exactly where you left off. The course header no longer sticks over the video while you scroll.</li>
       <li><b>Version 2.4 — availability calendar.</b> Instead of just “days per week”, tap the actual dates you're available in the setup wizard or <b>My plan</b>: quick actions for Weekdays, Weekends, Every day and Clear, a <b>repeat this weekly pattern</b> switch, and tap any specific future date off for holidays or on as a one-off. Presets set a calendar pattern in one tap. Sessions are placed only on available dates, your expected finish and next 7 session dates update live, and if your target date needs more hours per available day than you've chosen, the plan says so and suggests adding days or hours. Your calendar syncs through Google Drive with your settings.</li>
       <li><b>Version 2.3 — simple home, course view and Skip intro.</b> The home page now leads with one big <b>Continue my course</b> button — no scrolling to find it on your phone — with your task number, % completed and hours/tasks left right on the card. Continuing opens your <b>current task only</b>, with <b>Previous tasks</b> and <b>What's coming next</b> lists you can open when you want them, and the stats header stays visible. Leaving <b>Focus mode</b> now pauses the video and saves your place. Videos gained <b>Skip intro ⏭</b> and <b>+30s</b> buttons: skipped time never counts as watched, and a skipped intro is removed from the 90% calculation so it cannot block completion.</li>
       <li><b>Version 2.2 — premium redesign with scroll-wheel pickers.</b> The site now looks and feels like a modern developer-learning app: a clean learning-only home page with a progress ring and Continue learning card, course-style level cards, and everything else neatly grouped in the Menu (Learn, My stuff, More). Choosing your pace is now an iOS-style scroll wheel — study days, hours per study day and how long you want to take all snap into place with mouse wheel, touch swipe, drag or arrow keys, in both the setup wizard and <b>My plan</b>, with your expected finish date shown prominently beside your duration. New <b>Menu → YouTube &amp; ads</b> setting: connect your YouTube account, tell the site if you have YouTube Premium (ad-free comes from your own Premium signed in to this browser — the site never blocks ads, and free accounts may see them), and choose embedded tracked watching or opening videos in YouTube/the app with honest manual confirmation. Clicking a video now opens <b>Focus mode (trial)</b> — large player on near-black, everything else hidden, exit with ✕/Escape/click outside/Back, with a keep-or-decline prompt after your first exit. All progress, credits, styles and Google Drive sync work exactly as before.</li>
@@ -1661,7 +2075,7 @@ html.menu-open,body.menu-open{overflow:hidden}
   </div>
 </div>
 <footer class="footer hidden" id="siteFooter">
-  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.4</span> · MIT Licence ·
+  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.8</span> · MIT Licence ·
   <a href="privacy.html">Privacy</a> · <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">GitHub</a>
 </footer>
 </main>
@@ -2422,7 +2836,7 @@ function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMo
 
 /* ---------------- State ---------------- */
 var LS_STATE="swift-study-state-v1";
-function blankState(){ return {v:2, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0, videos:{}, achievements:{}, recap:{}, bonusQ:{}, chats:[], wallet:{ledger:[]}, stylePrefs:{}, resets:{tasks:"",full:""}}; }
+function blankState(){ return {v:2, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0, videos:{}, achievements:{}, recap:{}, bonusQ:{}, chats:[], wallet:{ledger:[]}, stylePrefs:{}, checkDraft:null, resets:{tasks:"",full:""}}; }
 function normalizeState(s){
   var out=Object.assign(blankState(), (s&&typeof s==="object")?s:{});
   ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings","checks","bonus","videos","achievements","recap","bonusQ"].forEach(function(k){
@@ -2439,6 +2853,7 @@ function normalizeState(s){
     amount:Math.round(tx.amount),label:String(tx.label||""),ref:String(tx.ref||"")}; })
     .sort(function(a,b){ return a.at<b.at?-1:(a.at>b.at?1:0); });
   if(!out.stylePrefs||typeof out.stylePrefs!=="object"||Array.isArray(out.stylePrefs)) out.stylePrefs={};
+  if(!out.checkDraft||typeof out.checkDraft!=="object"||!out.checkDraft.id) out.checkDraft=null;
   if(!out.resets||typeof out.resets!=="object"||Array.isArray(out.resets)) out.resets={tasks:"",full:""};
   out.resets={tasks:String(out.resets.tasks||""),full:String(out.resets.full||"")};
   out.chats=out.chats.filter(function(c){return c&&c.id&&Array.isArray(c.messages);}).slice(0,20);
@@ -3046,6 +3461,28 @@ function watchedPct(id){
   var denom=Math.max(1,dur-from);
   return Math.min(100,Math.max(v.maxPct||0,covered/denom*100));
 }
+/* Furthest point genuinely watched (or the intro-skip landing point).
+   Seeking forward past this is blocked: no skipping after the intro.
+   Completed / manually confirmed / already-done videos are unrestricted
+   so rewatching a finished video is never punished. */
+function furthestWatched(id){
+  var v=videoState(id);
+  if(v.completed||v.manual||state.done[id]) return Infinity;
+  var f=v.introSkipTo||0;
+  (v.ranges||[]).forEach(function(r){ if(r&&r[1]>f) f=r[1]; });
+  return f;
+}
+/* Skip intro is a one-time, at-the-start-only action. */
+function canSkipIntro(id){
+  var v=videoState(id);
+  return !v.introSkipTo&&!v.introUsed&&!state.done[id]
+    &&(v.pos||0)<=180&&watchedPct(id)<90;
+}
+var videoNotice=null;
+function setVideoNotice(id,text){
+  videoNotice={id:id,text:text,until:Date.now()+7000};
+  if(typeof refreshVideoPanel==="function") refreshVideoPanel(id);
+}
 function videoWatched(id){
   var v=videoState(id);
   return !!(v.completed||v.manual||watchedPct(id)>=90);
@@ -3083,8 +3520,11 @@ function videoPanelHTML(item){
   var resume=(v.pos>5&&!state.done[item.id])?(" · resume at "+fmtClock(v.pos)):"";
   var ytSettings=getSettings();
   var external=ytSettings.ytWatchMode==="external";
+  var previewLocked=(typeof coursePreviewLockId!=="undefined"
+    &&coursePreviewLockId===item.id);
   var playLabel=external?"Watch in YouTube"
-    :(pct>0?("Resume video · "+pct+"% watched"+resume):"Play video here");
+    :(v.pos>5&&!state.done[item.id]?("Resume at "+fmtClock(v.pos))
+      :pct>0?("Resume video · "+pct+"% watched"):"Play video here");
   var ytUrl='https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB';
   return '<div class="video-panel" id="video-panel-'+item.id+'">'
     +'<div class="video-head"><b>'+esc(vid.title)+'</b>'
@@ -3102,7 +3542,7 @@ function videoPanelHTML(item){
         +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
         +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
         +'<span data-video-play-label>'+esc(playLabel)+'</span>'
-        +'<small>'+fmtClock(vid.secs)+'</small></span>'
+        +'<small>'+(pct>0?pct+'% watched · ':"")+fmtClock(vid.secs)+'</small></span>'
         +'</button>')
     +'</div>'
     +'<div class="watch-bar" role="progressbar" aria-label="Watched progress" '
@@ -3114,26 +3554,28 @@ function videoPanelHTML(item){
       :'Watched '+pct+'%'+resume+' · Questions unlock at 90%.')
     +(v.introSkipTo?' Intro skipped to '+fmtClock(v.introSkipTo)+'.':'')
     +'</div>'
+    +'<p class="video-notice hidden" data-video-notice aria-live="polite"></p>'
     +(!ytSettings.ytPremium
       ?'<p class="ads-line"><button type="button" data-ads-help>Ads? YouTube Premium removes them — set it up ›</button></p>'
       :"")
     +'<div class="video-actions">'
     +'<button type="button" class="btn" data-video-check="'+item.id+'" '
-    +(watched&&!state.done[item.id]?"":"disabled")+'>'
-    +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Questions · "+mandatoryQuestionCount(item))+'</button>'
+    +(watched&&!state.done[item.id]&&!previewLocked?"":"disabled")+'>'
+    +(previewLocked?"🔒 Finish current task first"
+      :state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Questions · "+mandatoryQuestionCount(item)+(watched?"":" — watch 90% to unlock"))+'</button>'
+    +'<button type="button" class="btn secondary hidden" data-video-resume="'+item.id+'">Resume at '+fmtClock(v.pos)+'</button>'
     +'<button type="button" class="btn secondary" data-video-bonus="'+item.id+'"'
     +((passed||state.done[item.id])?"":" disabled title=\"Pass the questions first\"")+'>🪙 Bonus</button>'
-    +(!external
+    +(!external&&canSkipIntro(item.id)
       ?'<button type="button" class="btn secondary" data-video-skip-intro="'+item.id+'">Skip intro ⏭</button>'
-       +'<button type="button" class="btn secondary" data-video-skip30="'+item.id+'">+30s</button>'
       :"")
     +(!external&&ytSettings.focusMode!=="off"
       ?'<button type="button" class="btn secondary" data-video-focus="'+item.id+'">'
-        +(ytSettings.focusMode==="trial"?"Focus (trial)":"Focus")+'</button>'
+        +(ytSettings.focusMode==="trial"?"◎ Focus (trial)":"◎ Focus")+'</button>'
       :"")
     +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
     +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
-    +'target="_blank" rel="noopener">YouTube</a>'
+    +'target="_blank" rel="noopener">▶ YouTube</a>'
     +'<button type="button" class="btn ghost" data-video-fallback="'+item.id+'">Not loading?</button>'
     +'</div>'
     +'<div class="video-fallback'+(external?"":" hidden")+'" data-video-fallback-box>'
@@ -3149,6 +3591,8 @@ function videoPanelHTML(item){
       ?'Premium on: stay signed in here for typically ad-free playback. '
       :'Ad-free needs your own YouTube Premium signed in here (Menu → YouTube &amp; ads). ')
     +'Progress saves on this device and, if signed in, your Google Drive. '
+    +'No skipping after the intro: seeking ahead of what you have watched '
+    +'snaps back, and leaving pauses at your exact position for Resume. '
     +'Questions cover only this video.</p></details>'
     +'</div>';
 }
@@ -3174,16 +3618,40 @@ function refreshVideoPanel(id){
     var passed=!!(state.checks[id]&&state.checks[id].passed);
     checkBtn.disabled=!(videoWatched(id)&&!state.done[id]);
     checkBtn.textContent=state.done[id]?"Completed ✓":passed?"Mark complete ✓"
-      :"Questions · "+mandatoryQuestionCount(item);
+      :"Questions · "+mandatoryQuestionCount(item)+(videoWatched(id)?"":" — watch 90% to unlock");
     var bonusBtn=panel.querySelector("[data-video-bonus]");
     if(bonusBtn) bonusBtn.disabled=!(passed||state.done[id]);
   }
   var playLabel=panel.querySelector("[data-video-play-label]");
-  if(playLabel&&pct>0) playLabel.textContent="Resume video · "+pct+"% watched"
-    +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"");
+  if(playLabel&&v.pos>5&&!state.done[id])
+    playLabel.textContent="Resume at "+fmtClock(v.pos);
+  else if(playLabel&&pct>0)
+    playLabel.textContent="Resume video · "+pct+"% watched";
+  var notice=panel.querySelector("[data-video-notice]");
+  if(notice){
+    var showNotice=videoNotice&&videoNotice.id===id
+      &&Date.now()<videoNotice.until;
+    notice.textContent=showNotice?videoNotice.text:"";
+    notice.classList.toggle("hidden",!showNotice);
+  }
+  var skipBtn=panel.querySelector("[data-video-skip-intro]");
+  if(skipBtn) skipBtn.classList.toggle("hidden",!canSkipIntro(id));
+  var resumeBtn=panel.querySelector("[data-video-resume]");
+  if(resumeBtn){
+    var showResume=!!(activePlayer&&activeVideoTaskId===id
+      &&!playerWasPlaying&&v.pos>5&&!state.done[id]);
+    resumeBtn.classList.toggle("hidden",!showResume);
+    if(showResume) resumeBtn.textContent="Resume at "+fmtClock(v.pos);
+  }
+  if(checkBtn&&(typeof coursePreviewLockId!=="undefined")
+      &&coursePreviewLockId===id){
+    checkBtn.disabled=true;
+    checkBtn.textContent="🔒 Finish current task first";
+  }
 }
 var ytApiPromise=null, activePlayer=null, activeVideoTaskId=null,
-    playerPollTimer=null, playerLastPos=null, playerLastSave=0, playerWasPlaying=false;
+    playerPollTimer=null, playerLastPos=null, playerLastSave=0, playerWasPlaying=false,
+    playerLastTickAt=0;
 function loadYouTubeApi(){
   if(window.YT&&window.YT.Player) return Promise.resolve();
   if(ytApiPromise) return ytApiPromise;
@@ -3205,14 +3673,18 @@ function destroyActivePlayer(save){
   if(activePlayer){
     try{
       if(save&&activeVideoTaskId){
+        /* Bank watched time and the exact position before teardown,
+           locally and (debounced) to Drive, so returning resumes here. */
+        playerTick();
         var pos=activePlayer.getCurrentTime?activePlayer.getCurrentTime():0;
-        if(pos>0){ videoState(activeVideoTaskId).pos=pos;
-          videoState(activeVideoTaskId).updatedAt=nowISO(); saveLocal(); }
+        if(pos>0) videoState(activeVideoTaskId).pos=pos;
+        persistVideo(activeVideoTaskId,true);
       }
       if(activePlayer.destroy) activePlayer.destroy();
     }catch(e){}
   }
-  activePlayer=null; activeVideoTaskId=null; playerLastPos=null; playerWasPlaying=false;
+  activePlayer=null; activeVideoTaskId=null; playerLastPos=null;
+  playerWasPlaying=false; playerLastTickAt=0;
 }
 function showVideoFallback(id){
   var panel=$("video-panel-"+id); if(!panel) return;
@@ -3236,13 +3708,38 @@ function playerTick(){
   try{
     var pos=activePlayer.getCurrentTime(), dur=activePlayer.getDuration();
     if(dur>0) v.duration=dur;
+    /* Playback speed is capped at 1.5x. */
+    try{
+      if(activePlayer.getPlaybackRate&&activePlayer.getPlaybackRate()>1.5)
+        activePlayer.setPlaybackRate(1.5);
+    }catch(e){}
+    var nowMs=Date.now();
+    var elapsed=playerLastTickAt?Math.min(10,(nowMs-playerLastTickAt)/1000):1;
+    playerLastTickAt=nowMs;
+    /* How far honest playback could have moved since the last tick
+       (1s poll, up to 1.5x, plus slack for a delayed tick). */
+    var honestDelta=Math.max(2.6,elapsed*1.6+1);
     if(playerLastPos!=null&&pos>=0){
       var delta=pos-playerLastPos;
-      if(delta>0&&delta<=2.6){
+      if(delta>0&&delta<=honestDelta){
         addWatchedRange(id,playerLastPos,pos);
         v.watchSecs=(v.watchSecs||0)+delta;
-      }else if(delta>2.6||delta<-1.6){
-        v.seeks=(v.seeks||0)+1; /* seek: the jumped-over part does not count */
+      }else if(delta>honestDelta){
+        v.seeks=(v.seeks||0)+1;
+        /* No skipping after the introduction: a forward seek past the
+           furthest genuinely-watched point snaps straight back there.
+           Seeking back, or forward within already-watched parts, is fine. */
+        var furthest=furthestWatched(id);
+        var allowed=Math.max(furthest,playerLastPos+honestDelta)+2;
+        if(isFinite(furthest)&&pos>allowed){
+          var target=Math.max(furthest,v.introSkipTo||0);
+          v.blockedSeeks=(v.blockedSeeks||0)+1;
+          try{ activePlayer.seekTo(target,true); }catch(e){}
+          pos=target;
+          setVideoNotice(id,"Watch to unlock ahead — skipping is not allowed after the intro. Back to "+fmtClock(target)+".");
+        }
+      }else if(delta<-1.6){
+        v.seeks=(v.seeks||0)+1; /* seek back to rewatch: always allowed */
       }
     }
     if(pos>=0){ v.pos=pos; playerLastPos=pos; }
@@ -3269,14 +3766,20 @@ function startVideoPlayer(id){
           try{
             var dur=ev.target.getDuration();
             if(dur>0){ v.duration=dur; persistVideo(id,false); }
+            if(ev.target.getPlaybackRate&&ev.target.getPlaybackRate()>1.5)
+              ev.target.setPlaybackRate(1.5);
             ev.target.playVideo();
           }catch(e){}
+        },
+        onPlaybackRateChange:function(ev){
+          try{ if(ev.data>1.5) ev.target.setPlaybackRate(1.5); }catch(e){}
         },
         onStateChange:function(ev){
           var st=ev.data;
           if(st===YT.PlayerState.PLAYING){
             if(!playerWasPlaying){ v.plays=(v.plays||0)+1; }
             playerWasPlaying=true;
+            playerLastTickAt=Date.now();
             try{ playerLastPos=ev.target.getCurrentTime(); }catch(e){}
             if(playerPollTimer) clearInterval(playerPollTimer);
             playerPollTimer=setInterval(playerTick,1000);
@@ -3301,15 +3804,15 @@ function startVideoPlayer(id){
     });
   }).catch(function(){ showVideoFallback(id); });
 }
-/* Skip intro / +30s. Intro target: the video's known intro-end
-   timestamp when one is recorded (video.introAt), otherwise 60 seconds
-   ahead of the current position. Skipped time never counts as watched;
-   for Skip intro the skipped intro segment is also removed from the
-   90% denominator (capped, so it cannot be used to skip real content),
-   while +30s is a plain seek and the jumped part simply does not count. */
+/* Skip intro only — once, at the very start. There is no +30s and no
+   skipping after the introduction. Intro target: the video's known
+   intro-end timestamp when one is recorded (video.introAt), otherwise
+   60 seconds ahead. The skipped intro never counts as watched and is
+   removed from the 90% denominator (capped, so it cannot be used to
+   skip real content). */
 function skipVideo(id,mode){
   var item=ALL_TASKS[TASK_INDEX[id]];
-  if(!item||!item.task.video) return;
+  if(!item||!item.task.video||mode!=="intro") return;
   var v=videoState(id), vid=item.task.video;
   var dur=v.duration||vid.secs||0;
   var playing=!!(activePlayer&&activeVideoTaskId===id);
@@ -3319,16 +3822,15 @@ function skipVideo(id,mode){
     try{ pos=activePlayer.getCurrentTime()||pos; }catch(e){}
     try{ dur=activePlayer.getDuration()||dur; }catch(e){}
   }
-  var target;
-  if(mode==="intro"){
-    target=(vid.introAt&&vid.introAt>pos)?vid.introAt:pos+60;
-  }else{
-    target=pos+30;
+  if(v.introSkipTo||v.introUsed||pos>180||state.done[id]){
+    setVideoNotice(id,"Skip intro is only once, at the start — watch to unlock ahead.");
+    return;
   }
+  var target=(vid.introAt&&vid.introAt>pos)?vid.introAt:pos+60;
   if(dur>0) target=Math.min(target,Math.max(0,dur-2));
   if(target<=pos) return;
-  v.seeks=(v.seeks||0)+1; v.skips=(v.skips||0)+1;
-  if(mode==="intro"){
+  v.seeks=(v.seeks||0)+1; v.skips=(v.skips||0)+1; v.introUsed=true;
+  {
     /* Exclude the FULL skipped intro segment (even on short videos,
        where 60s is a large share), but only for a genuine intro skip:
        starting near the beginning, or extending a skip already made.
@@ -3345,7 +3847,7 @@ function skipVideo(id,mode){
       if(v.maxPct>=90) v.completed=true;
     }
   }
-  v.pos=target; playerLastPos=target;
+  v.pos=target; playerLastPos=target; playerLastTickAt=Date.now();
   persistVideo(id,true);
   if(playing){
     try{
@@ -3375,12 +3877,20 @@ function pauseActiveVideo(id){
   refreshVideoPanel(vid2);
   return true;
 }
+/* Leaving the page or switching app pauses the video and saves the
+   exact position, watched ranges and question progress — locally now,
+   and to Drive via the debounced sync. Returning shows Resume at the
+   exact position, paused, never auto-playing. */
+function pauseAndSaveOnLeave(){
+  if(activeVideoTaskId) pauseActiveVideo(activeVideoTaskId);
+  if(typeof saveCheckDraft==="function") saveCheckDraft();
+  saveLocal(); scheduleSync();
+}
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden&&activeVideoTaskId){ playerTick(); persistVideo(activeVideoTaskId,true); }
+  if(document.hidden) pauseAndSaveOnLeave();
 });
-window.addEventListener("beforeunload",function(){
-  if(activeVideoTaskId){ playerTick(); saveLocal(); }
-});
+window.addEventListener("pagehide",pauseAndSaveOnLeave);
+window.addEventListener("beforeunload",pauseAndSaveOnLeave);
 
 function taskCardHTML(item,nextId,lockedId){
   var t=item.task, done=!!state.done[item.id];
@@ -3405,6 +3915,7 @@ function taskCardHTML(item,nextId,lockedId){
 
 }
 function renderWeeks(){
+  coursePreviewLockId=null;
   destroyActivePlayer(true);
   var settings=getSettings(), schedule=buildSchedule(settings), html="";
   var goalList=tasksUpToLevel(settings.goalLevel);
@@ -3460,7 +3971,8 @@ function renderWeeks(){
    course view owns the task card, so video panel ids stay unique;
    returning Home rebuilds it. */
 var courseTaskId=null, courseViewingCurrent=true,
-    coursePrevOpen=false, courseNextOpen=false;
+    coursePrevOpen=false, courseNextOpen=false,
+    coursePreviewLockId=null, justCompletedTaskId=null;
 function courseStatsData(){
   var settings=getSettings(), list=tasksUpToLevel(settings.goalLevel);
   var done=doneIn(list), next=nextTaskItem();
@@ -3519,6 +4031,8 @@ function renderCourse(){
     +'</div>';
   applyCourseListVisibility();
   if(!item){
+    coursePreviewLockId=null;
+    updateCoursePager(list,-1,d);
     var goalName=levelByKey(d.settings.goalLevel).name;
     var isLast=d.settings.goalLevel==="advanced";
     box.innerHTML='<div class="course-current"><p class="course-kicker">Goal complete 🎉</p>'
@@ -3530,16 +4044,54 @@ function renderCourse(){
     return;
   }
   var itemIdx=list.indexOf(item);
+  /* Previewing a future task is look-only: completing it stays locked
+     until every task before it is done. */
+  coursePreviewLockId=(d.next&&itemIdx>d.idx)?item.id:null;
+  updateCoursePager(list,itemIdx,d);
   var kind=courseViewingCurrent||item===d.next?"Current task"
     :(itemIdx<d.idx?"Previous task":"Coming up");
   var schedule=buildSchedule(d.settings), sess=schedule.taskSession[item.id];
   var concepts=item.task.video?""
     :'<div class="chips" style="margin:10px 0 2px"><span class="chip concept">Concepts: '
       +esc(WEEKS[item.module-1][5].map(function(c){return c[0];}).join(" · "))+'</span></div>';
-  box.innerHTML='<div class="course-current">'
+  var doneBanner="";
+  if(justCompletedTaskId&&justCompletedTaskId!==item.id){
+    var doneItem=ALL_TASKS[TASK_INDEX[justCompletedTaskId]];
+    doneBanner='<div class="course-done-banner"><b>✓ Task complete'
+      +(doneItem?": "+esc(doneItem.task.title):"")
+      +'. This is your next task.</b>'
+      +'<button type="button" class="btn" data-course-next-cta="1">Next task →</button></div>';
+  }
+  box.innerHTML=doneBanner+'<div class="course-current">'
     +'<p class="course-kicker">'+(kind==="Current task"?"":kind+" · ")+"Task "+(itemIdx+1)+" of "+list.length+'</p>'+concepts
     +taskCardHTML(item,d.next?d.next.id:null,null)
     +'</div>';
+}
+/* Prominent Previous / Next bar pinned at the bottom of the course
+   view. Next previews the following task while the current one is
+   unfinished (completion stays gated); once done it is a plain
+   "Next task →". */
+function updateCoursePager(list,itemIdx,d){
+  var prevBtn=$("coursePrevTaskBtn"), nextBtn=$("courseNextTaskBtn"),
+      note=$("coursePagerNote");
+  if(!prevBtn||!nextBtn) return;
+  var prevItem=itemIdx>0?list[itemIdx-1]:null;
+  var nextItem=(itemIdx>=0&&itemIdx<list.length-1)?list[itemIdx+1]:null;
+  var item=itemIdx>=0?list[itemIdx]:null;
+  prevBtn.disabled=!prevItem;
+  prevBtn.textContent="← Previous";
+  if(prevItem) prevBtn.setAttribute("data-course-pager-target",prevItem.id);
+  else prevBtn.removeAttribute("data-course-pager-target");
+  nextBtn.disabled=!nextItem;
+  if(nextItem) nextBtn.setAttribute("data-course-pager-target",nextItem.id);
+  else nextBtn.removeAttribute("data-course-pager-target");
+  var previewOnly=!!(item&&nextItem&&!state.done[item.id]&&itemIdx>=d.idx);
+  nextBtn.textContent=!nextItem?"Last task ✓"
+    :previewOnly?"Preview next →":"Next task →";
+  if(note) note.textContent=!item?""
+    :coursePreviewLockId?"Preview only — finish Task "+(d.idx+1)+" to unlock."
+    :previewOnly?"Preview only — finish this task to unlock."
+    :"";
 }
 function openCourse(taskId){
   if(taskId){
@@ -3638,6 +4190,11 @@ function renderLevelCards(){
       :i===0?(done?"Continue Basics":"Start Basics")
       :"Continue to "+lv.name;
     return '<article class="level-card'+(cur===lv.key?" current":"")+'">'
+      +'<div class="level-top"><span class="level-step" aria-hidden="true">'+(i+1)+'</span>'
+      +'<span class="level-ring" aria-hidden="true"><svg viewBox="0 0 58 58">'
+      +'<circle class="ring-track" cx="29" cy="29" r="22"></circle>'
+      +'<circle class="ring-fg" cx="29" cy="29" r="22" style="stroke-dashoffset:'+(138.2*(1-pct/100)).toFixed(1)+'"></circle></svg>'
+      +'<b>'+pct+'%</b></span></div>'
       +'<h3>'+esc(lv.name)+(isGoal?' <span class="chip next">Your goal</span>':"")
       +(status==="Complete"?' <span class="chip check">🏆 Complete</span>':"")+'</h3>'
       +'<div class="small muted">'+esc(lv.blurb)+'</div>'
@@ -3683,7 +4240,7 @@ function refreshStats(){
   $("stTasks").textContent=done+" / "+goalList.length;
   $("stTasksLabel").textContent="tasks done";
   $("stHours").textContent=fmtHours(minsDoneIn(goalList)/60);
-  $("stPoints").textContent="⭐ "+totalPoints();
+  $("stPoints").textContent=totalPoints();
   updateWalletUI();
   $("stHoursLeft").textContent=fmtHours((tasksMins(goalList)-minsDoneIn(goalList))/60);
   var curKey=currentLevelKey(), curList=levelTasks(curKey);
@@ -3703,17 +4260,30 @@ function refreshStats(){
     var leftInSession=sess.tasks.filter(function(t){return !state.done[t.id];}).length;
     $("nextSessionLine").textContent=next.task.kind+" — "+next.task.title;
     $("continueBtn").textContent=done?"Continue my course":"Start my course";
+    var ck=$("continueKicker");
+    if(ck) ck.textContent=(done?"Continue · ":"Up next · ")+levelByKey(next.level).name
+      +(next.task.video?" · Video "+fmtClock(next.task.video.secs):" · Module "+next.module);
+    var cl=$("continueLevel"); if(cl) cl.textContent=levelByKey(next.level).name;
+    var th=$("continueThumb"), tw=$("continueThumbWrap");
+    if(th&&tw){
+      if(next.task.video){ th.onerror=function(){tw.classList.add("no-thumb");}; th.onload=function(){tw.classList.remove("no-thumb");}; th.src="https://i.ytimg.com/vi/"+next.task.video.id+"/hqdefault.jpg"; tw.classList.remove("no-thumb"); }
+      else { th.removeAttribute("src"); tw.classList.add("no-thumb"); }
+    }
   }else{
     var goalName=levelByKey(settings.goalLevel).name;
     $("nextSessionLine").textContent=settings.goalLevel==="advanced"
       ?"Full path complete 🎉"
       :goalName+" complete 🎉";
+    var ck2=$("continueKicker"); if(ck2) ck2.textContent="Goal complete";
+    var tw2=$("continueThumbWrap"); if(tw2) tw2.classList.add("no-thumb");
     $("continueBtn").textContent=settings.goalLevel==="advanced"?"Review my course":"Continue to the next level";
   }
   var cs=courseStatsData();
   var csEl=$("continueStats");
   if(csEl) csEl.textContent=cs.line;
   var cbEl=$("continueBar"); if(cbEl) cbEl.style.width=cs.pct+"%";
+  var hr=$("homeRingFg"); if(hr) hr.style.strokeDashoffset=(113.1*(1-cs.pct/100)).toFixed(1);
+  var hp=$("homeRingPct"); if(hp) hp.textContent=cs.pct+"%";
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
 }
@@ -5011,38 +5581,112 @@ function renderShop(){
 
 function completeTask(id){
   state.done[id]=true; state.doneAt[id]=nowISO(); delete state.deletedTasks[id];
+  clearCheckDraft(id);
   var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+  /* In the course view, surface a clear "Next task →" prompt at once. */
+  if(typeof currentView!=="undefined"&&currentView==="course")
+    justCompletedTaskId=id;
   syncPoints(); touch(); rerender(); reopenAround(id);
+  if(typeof currentView!=="undefined"&&currentView==="course")
+    window.scrollTo({top:0});
+}
+/* Question progress draft: saved on every answer locally and synced
+   to Drive, so leaving mid-questions resumes at the same question. */
+function saveCheckDraft(){
+  var c=currentCheck; if(!c||c.results) return;
+  state.checkDraft={id:c.item.id,mode:c.mode,qi:c.qi,
+    seedOffset:c.seedOffset||0,firstTryCorrect:c.firstTryCorrect||0,
+    assisted:!!c.assisted,wrong:c.wrong||0,
+    awaitingContinue:!!c.awaitingContinue,
+    answered:(c.answered||[]).map(function(a){
+      return {firstTry:!!a.firstTry,chosen:a.chosen||""}; }),
+    bonusIndex:c.bonusIndex||0,bonusCorrect:c.bonusCorrect||0,
+    bonusAnswered:c.bonusAnswered||0,bonusCredits:c.bonusCredits||0,
+    updatedAt:nowISO()};
+  saveLocal(); scheduleSync();
+}
+function clearCheckDraft(id){
+  if(state.checkDraft&&(!id||state.checkDraft.id===id)){
+    state.checkDraft=null; saveLocal(); scheduleSync();
+  }
 }
 var currentCheck=null;
 function openCheck(item,seedOffset){
+  if(typeof coursePreviewLockId!=="undefined"
+      &&coursePreviewLockId===item.id){
+    setVideoNotice(item.id,"Preview only — finish your current task first.");
+    return;
+  }
   var isVideo=!!item.task.video;
+  /* Restore an unfinished attempt (same task, not a retake) exactly
+     where it was left: same questions, same place, same score so far. */
+  var draft=(seedOffset==null&&state.checkDraft
+    &&state.checkDraft.id===item.id
+    &&state.checkDraft.mode===(isVideo?"mandatory":"legacy"))
+    ?state.checkDraft:null;
+  var seed=draft?(draft.seedOffset||0):(seedOffset||0);
   currentCheck={item:item,mode:isVideo?"mandatory":"legacy",
-    questions:isVideo?mandatoryQuestions(item,seedOffset||0):checkQuestionsFor(item),
-    qi:0,wrong:0,assisted:false,seedOffset:seedOffset||0,
+    questions:isVideo?mandatoryQuestions(item,seed):checkQuestionsFor(item),
+    qi:0,wrong:0,assisted:false,seedOffset:seed,
     firstTryCorrect:0,answered:[],bonusIndex:0,bonusCorrect:0,bonusAnswered:0,
-    bonusCredits:0,bonusReturn:null,results:null};
+    bonusCredits:0,bonusReturn:null,results:null,awaitingContinue:false,
+    resumed:false};
+  if(draft&&((draft.answered||[]).length||draft.qi>0)){
+    var c=currentCheck;
+    c.assisted=!!draft.assisted;
+    c.firstTryCorrect=draft.firstTryCorrect||0;
+    c.answered=(draft.answered||[]).slice(0,c.questions.length)
+      .map(function(a,i){ return {q:c.questions[i],
+        firstTry:!!a.firstTry,chosen:a.chosen||""}; });
+    c.qi=Math.min(draft.qi||0,c.questions.length-1);
+    /* Answered the current question but left before Continue: move on. */
+    if(draft.awaitingContinue&&c.answered.length>c.qi)
+      c.qi=Math.min(c.answered.length,c.questions.length-1);
+    c.resumed=true;
+    $("checkOverlay").classList.remove("hidden");
+    if(c.answered.length>=c.questions.length&&c.mode==="mandatory"){
+      showCheckResults(); return;
+    }
+    renderCheckQuestion();
+    c.wrong=draft.awaitingContinue?0:(draft.wrong||0);
+    saveCheckDraft();
+    return;
+  }
   $("checkOverlay").classList.remove("hidden");
   renderCheckQuestion();
 }
 function openBonus(item){
-  currentCheck={item:item,mode:"bonus",questions:[bonusQuestionFor(item,0)],
+  var draft=(state.checkDraft&&state.checkDraft.id===item.id
+    &&state.checkDraft.mode==="bonus")?state.checkDraft:null;
+  var startIndex=draft?(draft.bonusIndex||0)+(draft.awaitingContinue?1:0):0;
+  currentCheck={item:item,mode:"bonus",
+    questions:[bonusQuestionFor(item,startIndex)],
     qi:0,wrong:0,assisted:false,seedOffset:0,firstTryCorrect:0,answered:[],
-    bonusIndex:0,bonusCorrect:0,bonusAnswered:0,bonusCredits:0,bonusReturn:"close",results:null};
+    bonusIndex:startIndex,
+    bonusCorrect:draft?(draft.bonusCorrect||0):0,
+    bonusAnswered:draft?(draft.bonusAnswered||0):0,
+    bonusCredits:draft?(draft.bonusCredits||0):0,
+    bonusReturn:"close",results:null,awaitingContinue:false,
+    resumed:!!draft};
   $("checkOverlay").classList.remove("hidden");
   renderCheckQuestion();
 }
-function closeCheck(){ currentCheck=null; $("checkOverlay").classList.add("hidden"); }
+function closeCheck(){
+  /* Leaving mid-questions keeps the draft for an exact resume. */
+  if(currentCheck&&!currentCheck.results) saveCheckDraft();
+  currentCheck=null; $("checkOverlay").classList.add("hidden");
+}
 function renderCheckQuestion(){
   var c=currentCheck, q=c.questions[c.qi];
-  c.wrong=0;
+  c.wrong=0; c.awaitingContinue=false;
   $("checkResults").classList.add("hidden"); $("checkResults").innerHTML="";
   $("checkPrompt").classList.remove("hidden"); $("checkOpts").classList.remove("hidden");
   if(c.mode==="mandatory"){
     $("checkStepLabel").textContent="Mandatory question "+(c.qi+1)+" of "+c.questions.length
       +" · "+(q.conceptName||"")+" · "+q.type;
     $("checkTitle").textContent=c.questions.length+" questions — Swift Basics #"+c.item.task.video.n;
-    $("checkTaskLine").textContent="This video only · 50%+ to complete.";
+    $("checkTaskLine").textContent="This video only · 50%+ to complete."
+      +(c.resumed?" Resumed where you left off.":" Progress saves as you go.");
     $("checkCancel").textContent="Not yet";
   }else if(c.mode==="bonus"){
     $("checkStepLabel").textContent="Bonus round · question "+(c.bonusIndex+1)
@@ -5066,6 +5710,7 @@ function renderCheckQuestion(){
   $("checkOpts").innerHTML=q.options.map(function(opt,i){
     return '<button class="opt" data-check-opt="'+i+'">'+esc(opt.text)+'</button>';
   }).join("");
+  saveCheckDraft();
 }
 function recordCheckAttempt(id,passed,assisted){
   if(!state.checks[id]) state.checks[id]={passed:false,attempts:0};
@@ -5115,6 +5760,7 @@ function checkAnswered(optIdx,btn){
       :c.qi+1<c.questions.length?"Next question"
       :c.mode==="mandatory"?"See my score":"Mark task complete ✓";
     cont.classList.remove("hidden"); cont.focus();
+    c.awaitingContinue=true; saveCheckDraft();
     return;
   }
   c.wrong++;
@@ -5138,9 +5784,11 @@ function checkAnswered(optIdx,btn){
       :c.qi+1<c.questions.length?"Got it — next question"
       :c.mode==="mandatory"?"Got it — see my score":"Got it — mark complete ✓";
     cont.classList.remove("hidden"); cont.focus();
+    c.awaitingContinue=true; saveCheckDraft();
   }else{
     fb.className="check-feedback show hint";
     fb.innerHTML="<b>Not quite — try again.</b> "+esc(q.hint);
+    saveCheckDraft();
   }
 }
 function showCheckResults(){
@@ -5165,6 +5813,7 @@ function showCheckResults(){
       wasPassed:wasPassed,passed:pct>=50||wasPassed,target:chk.targetPct||50,
       wrong:c.answered.filter(function(a){return !a.firstTry;})};
     syncPoints(); touch(); refreshVideoPanel(id);
+    clearCheckDraft(id);
   }
   var r=c.results, name=prettyName(getSettings().displayName);
   $("checkStepLabel").textContent="Your score · Swift Basics #"+item.task.video.n;
@@ -5199,7 +5848,9 @@ function showCheckResults(){
       +Math.max(r.prevBest,r.pct)+"% · Pass mark: 50%</p>":"<p class=\"small muted\">Pass mark: 50% · first-try answers count</p>")
     +wrongHtml
     +'<div class="row" style="margin-top:14px">'
-    +(r.passed?'<button type="button" class="btn" data-result-action="finish">Finish — mark task complete ✓</button>'
+    +(r.passed?'<button type="button" class="btn" data-result-action="finish">'
+      +((typeof currentView!=="undefined"&&currentView==="course")
+        ?"Finish — next task →":"Finish — mark task complete ✓")+'</button>'
               :'<button type="button" class="btn" data-result-action="retake">Retake the '+r.total+' questions</button>')
     +'<button type="button" class="btn secondary" data-result-action="bonus">🪙 Bonus round — earn credits</button>'
     +(r.passed?'<button type="button" class="btn ghost" data-result-action="retake">Retake to beat my best</button>':"")
@@ -5688,7 +6339,35 @@ function aiPromptForQuestion(question){
 /* ---------------- Interactions ---------------- */
 document.addEventListener("click",function(ev){
   var courseTaskBtn=ev.target.closest("[data-course-task]");
-  if(courseTaskBtn){ openCourse(courseTaskBtn.getAttribute("data-course-task")); return; }
+  if(courseTaskBtn){ justCompletedTaskId=null;
+    openCourse(courseTaskBtn.getAttribute("data-course-task")); return; }
+  var pagerBtn=ev.target.closest("#coursePrevTaskBtn,#courseNextTaskBtn");
+  if(pagerBtn){
+    var pagerTarget=pagerBtn.getAttribute("data-course-pager-target");
+    if(pagerTarget&&!pagerBtn.disabled){
+      justCompletedTaskId=null; openCourse(pagerTarget);
+    }
+    return;
+  }
+  if(ev.target.closest("[data-course-next-cta]")){
+    justCompletedTaskId=null; renderCourse();
+    var cur=$("courseCurrent");
+    if(cur) cur.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  var resumeBtn=ev.target.closest("[data-video-resume]");
+  if(resumeBtn){
+    var rid=resumeBtn.getAttribute("data-video-resume");
+    if(activePlayer&&activeVideoTaskId===rid){
+      try{
+        activePlayer.seekTo(videoState(rid).pos||0,true);
+        playerLastPos=videoState(rid).pos||0;
+        playerLastTickAt=Date.now();
+        activePlayer.playVideo();
+      }catch(e){}
+    }else startVideoPlayer(rid);
+    return;
+  }
   if(ev.target.closest("#coursePrevBtn")){ coursePrevOpen=!coursePrevOpen; applyCourseListVisibility(); return; }
   if(ev.target.closest("#courseNextBtn")){ courseNextOpen=!courseNextOpen; applyCourseListVisibility(); return; }
   if(ev.target.closest("#courseBackBtn")||ev.target.closest("[data-course-home]")){ showView("home"); window.scrollTo({top:0}); return; }
@@ -5711,12 +6390,14 @@ document.addEventListener("click",function(ev){
   if(playBtn){ startVideoPlayer(playBtn.getAttribute("data-video-play")); return; }
   var skipIntroBtn=ev.target.closest("[data-video-skip-intro]");
   if(skipIntroBtn){ skipVideo(skipIntroBtn.getAttribute("data-video-skip-intro"),"intro"); return; }
-  var skip30Btn=ev.target.closest("[data-video-skip30]");
-  if(skip30Btn){ skipVideo(skip30Btn.getAttribute("data-video-skip30"),"forward"); return; }
   var fbBtn=ev.target.closest("[data-video-fallback]");
   if(fbBtn){ showVideoFallback(fbBtn.getAttribute("data-video-fallback")); return; }
   var manualBtn=ev.target.closest("[data-video-manual]");
   if(manualBtn){ var mid=manualBtn.getAttribute("data-video-manual");
+    if(coursePreviewLockId===mid){
+      setVideoNotice(mid,"Preview only — finish your current task first.");
+      return;
+    }
     var mv=videoState(mid); mv.manual=true; mv.completed=true;
     persistVideo(mid,true); refreshVideoPanel(mid); return; }
   var vBonusBtn=ev.target.closest("[data-video-bonus]");
@@ -5763,6 +6444,12 @@ document.addEventListener("click",function(ev){
   var task=ev.target.closest("[data-task]");
   if(task){ var id=task.getAttribute("data-task");
     var item=ALL_TASKS[TASK_INDEX[id]];
+    if(coursePreviewLockId===id&&!state.done[id]){
+      setVideoNotice(id,"Preview only — finish your current task first.");
+      var pvPanel=$("video-panel-"+id);
+      if(pvPanel) pvPanel.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
     if(state.done[id]){
       delete state.done[id]; delete state.doneAt[id]; state.deletedTasks[id]=nowISO();
       syncPoints(); touch(); rerender(); reopenAround(id);
@@ -6060,6 +6747,8 @@ function applyResetMarkers(s,taskResetAt,fullResetAt){
       if(!after((s.bonusQ[id]||{}).updatedAt,taskResetAt)) delete s.bonusQ[id]; });
     Object.keys(s.videos).forEach(function(id){
       if(!after((s.videos[id]||{}).updatedAt,taskResetAt)) delete s.videos[id]; });
+    if(s.checkDraft&&!after(s.checkDraft.updatedAt,taskResetAt))
+      s.checkDraft=null;
     Object.keys(s.achievements).forEach(function(k){
       if(!after(s.achievements[k],taskResetAt)) delete s.achievements[k]; });
     s.studyDays=(s.studyDays||[]).filter(function(d){ return d>=taskResetAt.slice(0,10); });
@@ -6171,6 +6860,8 @@ function mergeStates(local,cloud){
       pauses:Math.max(a.pauses||0,b.pauses||0),
       seeks:Math.max(a.seeks||0,b.seeks||0),
       introSkipTo:Math.max(a.introSkipTo||0,b.introSkipTo||0)||undefined,
+      introUsed:!!(a.introUsed||b.introUsed)||undefined,
+      blockedSeeks:Math.max(a.blockedSeeks||0,b.blockedSeeks||0)||undefined,
       skips:Math.max(a.skips||0,b.skips||0)||undefined,
       duration:Math.max(a.duration||0,b.duration||0)||undefined,
       ranges:ranges,
@@ -6215,6 +6906,11 @@ function mergeStates(local,cloud){
     .sort(function(a,b){ return (a.at||"")<(b.at||"")?-1:1; })};
   var localStyle=local.stylePrefs||{}, cloudStyle=cloud.stylePrefs||{};
   out.stylePrefs=((localStyle.updatedAt||"")>=(cloudStyle.updatedAt||""))?localStyle:cloudStyle;
+  /* Question draft: whichever device touched it last wins. */
+  var localDraft=local.checkDraft, cloudDraft=cloud.checkDraft;
+  out.checkDraft=!localDraft?cloudDraft:!cloudDraft?localDraft
+    :((localDraft.updatedAt||"")>=(cloudDraft.updatedAt||"")
+      ?localDraft:cloudDraft);
   var derived=Object.keys(out.bonus).length*10
     +Object.keys(out.checks).filter(function(id){return out.checks[id].passed;}).length*2
     +Object.keys(out.bonusQ).reduce(function(acc,id){return acc+(out.bonusQ[id].correct||0);},0);
@@ -6479,6 +7175,7 @@ function performReset(kind){
     state.done={}; state.doneAt={}; state.deletedTasks={};
     state.quiz={}; state.checks={}; state.bonus={}; state.bonusQ={};
     state.videos={}; state.achievements={}; state.studyDays=[];
+    state.checkDraft=null;
     state.points=0;
     if(!state.resets||typeof state.resets!=="object") state.resets={tasks:"",full:""};
     state.resets.tasks=now;
@@ -7110,7 +7807,7 @@ initGoogle();
       +(getSettings().focusMode==="trial"?" (trial)":"")
       +' · Esc, click outside, or Back to exit</span><span class="spacer"></span>'
       +'<button type="button" class="btn secondary" id="focusSkipIntro">Skip intro ⏭</button>'
-      +'<button type="button" class="btn secondary" id="focusSkip30">+30s</button>'
+      +'<button type="button" class="btn secondary hidden" id="focusResume">Resume</button>'
       +'<button type="button" class="btn" id="focusQuestions" disabled>Questions unlock at 90% watched</button></div>';
     document.body.appendChild(focusOverlay);
     $("focusClose").addEventListener("click",function(){ exitFocus(false); });
@@ -7120,8 +7817,16 @@ initGoogle();
     $("focusSkipIntro").addEventListener("click",function(){
       if(focusId&&typeof skipVideo==="function"){ skipVideo(focusId,"intro"); updateFocusMeta(); }
     });
-    $("focusSkip30").addEventListener("click",function(){
-      if(focusId&&typeof skipVideo==="function"){ skipVideo(focusId,"forward"); updateFocusMeta(); }
+    $("focusResume").addEventListener("click",function(){
+      if(focusId&&activePlayer&&activeVideoTaskId===focusId){
+        try{
+          activePlayer.seekTo(videoState(focusId).pos||0,true);
+          playerLastPos=videoState(focusId).pos||0;
+          playerLastTickAt=Date.now();
+          activePlayer.playVideo();
+        }catch(e){}
+      }else if(focusId) startVideoPlayer(focusId);
+      updateFocusMeta();
     });
     $("focusQuestions").addEventListener("click",function(){
       var id=focusId; if(!id) return;
@@ -7137,6 +7842,23 @@ initGoogle();
     if(!focusId) return;
     var item=ALL_TASKS[TASK_INDEX[focusId]];
     var pct=Math.floor(watchedPct(focusId));
+    var skipBtn=$("focusSkipIntro");
+    if(skipBtn) skipBtn.classList.toggle("hidden",!canSkipIntro(focusId));
+    var fv=videoState(focusId), resumeBtn=$("focusResume");
+    if(resumeBtn){
+      var showResume=!!(activePlayer&&activeVideoTaskId===focusId
+        &&!playerWasPlaying&&fv.pos>5&&!state.done[focusId]);
+      resumeBtn.classList.toggle("hidden",!showResume);
+      if(showResume) resumeBtn.textContent="Resume at "+fmtClock(fv.pos);
+    }
+    var hint=$("focusHint");
+    if(hint){
+      hint.textContent=(typeof videoNotice!=="undefined"&&videoNotice
+        &&videoNotice.id===focusId&&Date.now()<videoNotice.until)
+        ?videoNotice.text
+        :"Focus mode"+(getSettings().focusMode==="trial"?" (trial)":"")
+          +" · Esc, click outside, or Back to exit";
+    }
     var w=$("focusWatched"); if(w) w.textContent=pct+"% watched";
     var q=$("focusQuestions");
     if(q&&item){
