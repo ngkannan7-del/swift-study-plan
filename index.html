@@ -13,6 +13,10 @@
     var dark=t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme",dark?"dark":"light");
     document.documentElement.setAttribute("data-theme-choice",t);
+    var st=JSON.parse(localStorage.getItem("swift-style")||"{}");
+    ["palette","accent","font","cards","flair"].forEach(function(k){
+      if(st[k]&&/^[a-z-]+$/.test(st[k])) document.documentElement.setAttribute("data-"+k,st[k]);
+    });
   }catch(e){}
 })();
 </script>
@@ -89,7 +93,7 @@ ol.steps{line-height:1.65;padding-left:1.3rem}
 ol.steps li{margin:10px 0}
 pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px;font-size:.8rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 label.field{display:block;font-weight:700;margin:14px 0 6px}
-input[type=text],textarea{
+input[type=text],input[type=password],textarea{
   width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
 textarea{min-height:90px;resize:vertical;line-height:1.5}
 .msg{margin:12px 0;padding:12px 14px;border-radius:12px;display:none;line-height:1.5}
@@ -272,6 +276,124 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 .ai-prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
   font-size:.9rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .chip.ai{background:var(--accent-soft);color:var(--accent)}
+
+/* ---- v2.1 concept questions, recap, help me ---- */
+.chip.concept{background:var(--accent-soft);color:var(--accent)}
+.chip.questions{background:var(--warn-soft);color:var(--warn)}
+.check-results{border-radius:12px;padding:16px;margin:14px 0;line-height:1.6;background:var(--bg);border:1px solid var(--line)}
+.check-results h3{margin:0 0 8px}
+.wrong-list{margin:10px 0;padding-left:1.2rem}
+.wrong-list li{margin:10px 0}
+.score-big{font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+.recap-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:14px 0}
+.recap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:16px 0}
+.recap-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;line-height:1.55}
+.recap-card.reviewed{border-color:var(--good)}
+.recap-card h3{margin:0 0 8px;font-size:1.08rem}
+.recap-card .check-code{margin:10px 0;font-size:.82rem}
+.recap-mistake{background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.recap-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.recap-actions .btn{padding:9px 14px;font-size:.9rem}
+.recap-test{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.chat-layout{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.chat-side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.chat-list{display:grid;gap:8px;margin-top:12px}
+.chat-item{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;text-align:left;color:var(--ink);line-height:1.4}
+.chat-item.active{border:2px solid var(--accent)}
+.chat-item small{display:block;color:var(--muted)}
+.chat-main{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.chat-messages{display:flex;flex-direction:column;gap:12px;max-height:62vh;overflow-y:auto;padding:6px 2px 14px}
+.msg-bubble{max-width:88%;border-radius:16px;padding:12px 15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg-bubble.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.msg-bubble.assistant{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg-bubble .check-code{white-space:pre-wrap;margin:10px 0}
+.msg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg-actions .btn{padding:8px 13px;font-size:.88rem}
+.suggested{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.suggested button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.chat-input-row{display:flex;gap:10px;align-items:flex-end}
+.chat-input-row textarea{flex:1;min-height:52px;max-height:140px}
+.help-fab{position:fixed;right:16px;z-index:40;border:0;border-radius:999px;padding:14px 20px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.28);
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ---- Bonus credits + Style shop ---- */
+.wallet-pill{order:2;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink);
+  border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap}
+.wallet-pill:hover{border-color:var(--accent)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0 26px}
+.shop-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;line-height:1.5}
+.shop-item.active-item{border:2px solid var(--accent)}
+.shop-item h4{margin:10px 0 4px;font-size:1.02rem}
+.shop-item p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.shop-preview{height:64px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;
+  justify-content:center;gap:8px;font-weight:800;font-size:1.3rem;background:var(--bg);overflow:hidden}
+.shop-preview i{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);display:block}
+.shop-actions{display:flex;gap:8px;flex-wrap:wrap}
+.shop-actions .btn{padding:10px 14px;font-size:.92rem;flex:1}
+.price-tag{font-weight:800;color:var(--accent)}
+.owned-tag{font-weight:800;color:var(--good)}
+.ledger{list-style:none;margin:12px 0;padding:0}
+.ledger li{display:flex;gap:12px;align-items:baseline;padding:10px 2px;border-top:1px solid var(--line);line-height:1.45}
+.ledger .amt{margin-left:auto;font-weight:800;white-space:nowrap}
+.ledger .amt.plus{color:var(--good)} .ledger .amt.minus{color:var(--bad)}
+.ledger small{display:block;color:var(--muted)}
+.wallet-hero{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.wallet-balance{font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+.preview-bar{position:sticky;top:76px;z-index:15;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--warn-soft);
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:16px 0;line-height:1.5}
+.preview-bar .grow{flex:1;min-width:200px}
+.btn.danger{background:var(--bad);color:var(--bg)}
+.reset-option{display:block;cursor:pointer;margin:12px 0}
+.reset-option input{margin-right:10px;width:20px;height:20px;vertical-align:-4px;accent-color:var(--bad)}
+.reset-option ul{margin:8px 0 4px 30px;padding:0;line-height:1.55}
+/* Palettes (light + dark variants; default light/dark/system stays free) */
+:root[data-palette="ocean"]{--bg:#e6f2f7;--card:#ffffff;--ink:#0d2b3a;--muted:#4c6a78;--line:#c3dde8;
+  --accent:#0077b6;--accent-ink:#ffffff;--accent-soft:#dff2fa;--chip:#d7ebf3}
+:root[data-theme="dark"][data-palette="ocean"]{--bg:#071c28;--card:#0d2c3d;--ink:#e6f4fa;--muted:#9dc3d4;
+  --line:#1d465c;--accent:#38b6e8;--accent-ink:#04222f;--accent-soft:#0e3a4f;--chip:#14394d}
+:root[data-palette="sunset"]{--bg:#fdf0e4;--card:#fffaf4;--ink:#3a2113;--muted:#7d5c48;--line:#f0d5bd;
+  --accent:#d9480f;--accent-ink:#ffffff;--accent-soft:#ffe3d3;--chip:#f7e3d0}
+:root[data-theme="dark"][data-palette="sunset"]{--bg:#241209;--card:#331a0d;--ink:#fbeadd;--muted:#d3a98c;
+  --line:#54301a;--accent:#ff8a4c;--accent-ink:#2a1204;--accent-soft:#47240f;--chip:#42240f}
+:root[data-palette="forest"]{--bg:#e9f4ea;--card:#ffffff;--ink:#17301d;--muted:#52705a;--line:#c8e0cc;
+  --accent:#1e7a3c;--accent-ink:#ffffff;--accent-soft:#dcf2e0;--chip:#d8ecdc}
+:root[data-theme="dark"][data-palette="forest"]{--bg:#0a1f11;--card:#122b19;--ink:#e6f4e9;--muted:#9dc4a8;
+  --line:#234d30;--accent:#4cc38a;--accent-ink:#06240f;--accent-soft:#153b21;--chip:#1a3d25}
+:root[data-palette="royal"]{--bg:#efeafd;--card:#ffffff;--ink:#27154d;--muted:#655a8a;--line:#d8cdf5;
+  --accent:#6d28d9;--accent-ink:#ffffff;--accent-soft:#e9defc;--chip:#e2d7f8}
+:root[data-theme="dark"][data-palette="royal"]{--bg:#170b33;--card:#22124a;--ink:#f0eafd;--muted:#b8a8dd;
+  --line:#3d2673;--accent:#a78bfa;--accent-ink:#1d0b45;--accent-soft:#2e1a5e;--chip:#2c1a56}
+:root[data-palette="mono"]{--bg:#f2f2f2;--card:#ffffff;--ink:#171717;--muted:#5c5c5c;--line:#d9d9d9;
+  --accent:#171717;--accent-ink:#ffffff;--accent-soft:#e8e8e8;--chip:#e6e6e6}
+:root[data-theme="dark"][data-palette="mono"]{--bg:#0d0d0d;--card:#1a1a1a;--ink:#f2f2f2;--muted:#a8a8a8;
+  --line:#333333;--accent:#f2f2f2;--accent-ink:#111111;--accent-soft:#262626;--chip:#262626}
+/* Accent colours (override the palette accent only) */
+:root[data-accent="teal"]{--accent:#0f766e;--accent-ink:#ffffff;--accent-soft:#d7f2ee}
+:root[data-theme="dark"][data-accent="teal"]{--accent:#2dd4bf;--accent-ink:#04211d;--accent-soft:#0d3530}
+:root[data-accent="violet"]{--accent:#7c3aed;--accent-ink:#ffffff;--accent-soft:#ede4fd}
+:root[data-theme="dark"][data-accent="violet"]{--accent:#a78bfa;--accent-ink:#1d0b45;--accent-soft:#2e1a5e}
+:root[data-accent="gold"]{--accent:#a16207;--accent-ink:#ffffff;--accent-soft:#f7ecd2}
+:root[data-theme="dark"][data-accent="gold"]{--accent:#eab308;--accent-ink:#2a1e02;--accent-soft:#3a2f0d}
+:root[data-accent="rose"]{--accent:#be185d;--accent-ink:#ffffff;--accent-soft:#fbdfea}
+:root[data-theme="dark"][data-accent="rose"]{--accent:#f472b6;--accent-ink:#33091d;--accent-soft:#3d1227}
+/* Fonts */
+html[data-font="rounded"] body{font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif}
+html[data-font="serif"] body{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+html[data-font="mono"] body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* Card styles / background pattern */
+html[data-cards="soft"]{--radius:22px}
+html[data-cards="soft"] .card,html[data-cards="soft"] .stat,html[data-cards="soft"] .week,
+html[data-cards="soft"] .level-card,html[data-cards="soft"] .recap-card,html[data-cards="soft"] .shop-item{
+  box-shadow:0 10px 26px rgba(20,26,38,.10)}
+html[data-cards="outline"]{--radius:6px}
+html[data-cards="outline"] .card,html[data-cards="outline"] .stat,html[data-cards="outline"] .week,
+html[data-cards="outline"] .level-card,html[data-cards="outline"] .recap-card,html[data-cards="outline"] .shop-item{
+  border-width:2px}
+html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3px,transparent 1.4px);
+  background-size:22px 22px}
+@media(max-width:900px){.chat-layout{grid-template-columns:1fr}.recap-controls{grid-template-columns:1fr}
+  .msg-bubble{max-width:96%}.chat-messages{max-height:55vh}}
 @media(max-width:900px){
   .menu-btn{display:inline-block}
   .signin-btn{order:2}.menu-btn{order:3}
@@ -284,7 +406,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
   .menu-panel .theme-toggle{align-self:flex-start}
   .brand{flex:1;min-width:0}
 }
-@media(max-width:720px){.video-panel,.ai-panel{margin-left:0}.grid2{grid-template-columns:1fr}.status{margin-left:0}.avail-grid{grid-template-columns:1fr}
+@media(max-width:720px){.brand{font-size:.92rem;line-height:1.3}.brand .v2badge{display:none}
+  .wallet-pill,.signin-btn,.menu-btn{padding:8px 10px}.topbar-in{gap:6px}
+  .video-panel,.ai-panel{margin-left:0}.grid2{grid-template-columns:1fr}.status{margin-left:0}.avail-grid{grid-template-columns:1fr}
   .tab{padding:8px 12px}.theme-toggle button{padding:8px 9px}
   .wizard-card{padding:20px 16px}.wizard-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -293,14 +417,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 <body>
 <header class="topbar"><div class="topbar-in">
   <div class="brand"><span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.1 rebuilt</span></div>
+  <button class="wallet-pill" id="walletPill" type="button" title="Bonus credits — open the Style shop">🪙 0</button>
   <button class="tab signin-btn" id="headerSignInBtn" type="button">Sign in</button>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
   <div class="menu-panel" id="menuPanel">
     <nav class="tabs" role="tablist" aria-label="Menu">
       <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home">Home</button>
       <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan">My plan</button>
+      <button class="tab" id="tab-recap" role="tab" aria-selected="false" data-view="recap">Recap</button>
+      <button class="tab" id="tab-help" role="tab" aria-selected="false" data-view="help">Help me</button>
+      <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop">Style shop</button>
       <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync">Sign in &amp; sync</button>
       <button class="tab" id="tab-future" role="tab" aria-selected="false" data-view="future">Future updates</button>
+      <button class="tab" id="tab-developer" role="tab" aria-selected="false" data-view="developer">Developer options</button>
       <a class="nav-link" href="privacy.html">Privacy</a>
       <a class="nav-link" href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">GitHub</a>
     </nav>
@@ -330,13 +459,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
       <div class="stat"><b id="stHoursLeft">40h</b><span>hours remaining in your goal</span></div>
       <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days logged</span></div>
       <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
-      <div class="stat"><b id="stPoints">⭐ 0</b><span>bonus points earned</span></div>
+      <div class="stat"><b id="stPoints">⭐ 0</b><span>points — your achievement score</span></div>
+      <div class="stat"><b id="stCredits">🪙 0</b><span>credits — spendable in the Style shop</span></div>
       <div class="stat"><b id="stAI" style="font-size:1.05rem;padding-top:.5rem">AI-ready: starting</b><span id="stAILabel">AI tasks completed</span></div>
     </div>
     <p class="small muted" id="nextSessionLine"></p>
     <div class="row">
       <button class="btn" id="continueBtn">Continue where I left off</button>
       <button class="btn secondary" id="goPlanBtn" type="button">My plan &amp; pace</button>
+      <button class="btn secondary" id="goShopBtn" type="button">🪙 Style shop</button>
     </div>
     <div class="prompt-card hidden" id="personalisePrompt">
       <div class="grow"><b>Make this plan yours.</b><br>
@@ -410,11 +541,124 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
   </section>
 </section>
 
+
+<section id="view-recap" class="hidden">
+  <div class="hero" style="padding-top:20px">
+    <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Recap by concept</h1>
+    <p class="motivation">Quickly recall any idea from your videos and modules: a two-line summary, a tiny code example, the common mistake to avoid, and a link straight back to the exact lesson.</p>
+    <p class="small muted" id="recapCount" aria-live="polite"></p>
+  </div>
+  <div class="recap-controls">
+    <div><label class="field" for="recapSearch" style="margin-top:0">Search a topic or keyword</label>
+      <input type="text" id="recapSearch" placeholder="e.g. optionals, loops, var vs let…" autocomplete="off"></div>
+    <div><label class="field" for="recapLevel" style="margin-top:0">Level</label>
+      <select id="recapLevel">
+        <option value="all">All levels</option>
+        <option value="basics">Basics</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select></div>
+    <div><label class="field" for="recapModule" style="margin-top:0">Module</label>
+      <select id="recapModule"><option value="all">All modules</option></select></div>
+  </div>
+  <div class="recap-grid" id="recapGrid"></div>
+  <p class="small muted" id="recapEmpty" style="display:none">No concepts match that search yet. Try a shorter keyword — for example “optional”, “loop” or “struct” — or ask in <b>Help me</b>.</p>
+</section>
+
+<section id="view-help" class="hidden">
+  <div class="hero" style="padding-top:20px">
+    <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Help me recall</h1>
+    <p class="motivation">Search a topic or keyword and get an instant explanation with a code example and the exact video to revisit.</p>
+    <div class="banner ok"><b>Free, built-in Swift knowledge base — not a live AI model.</b>
+    Answers come from this site's own concept library (the same ideas as your Recap cards), so they work offline, cost nothing, and never send your questions anywhere. A downloadable in-browser AI model would mean a multi-gigabyte download, so it is not loaded. For a full AI answer, copy a ready-made prompt into Gemini or ChatGPT below. Your chats save on this device and, if you sign in, in your own Google Drive.</div>
+  </div>
+  <div class="chat-layout">
+    <aside class="chat-side" aria-label="Saved chats">
+      <button class="btn" id="newChatBtn" type="button" style="width:100%">+ New chat</button>
+      <div class="chat-list" id="chatList"></div>
+      <p class="small muted">Chats are saved automatically. Keep the ones that help; clear a chat any time.</p>
+    </aside>
+    <div class="chat-main">
+      <div class="suggested" id="chatSuggested" aria-label="Suggested questions"></div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+      <div class="chat-input-row">
+        <textarea id="chatInput" rows="2" placeholder="Ask about a topic… e.g. Explain optionals simply" aria-label="Ask about a Swift topic"></textarea>
+        <button class="btn" id="chatSendBtn" type="button">Send</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn secondary" id="copyGeminiBtn" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Copy prompt &amp; open Gemini</a>
+        <a class="btn secondary" id="copyChatgptBtn" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Copy prompt &amp; open ChatGPT</a>
+        <button class="btn ghost" id="clearChatBtn" type="button">Clear this chat</button>
+        <span class="small muted" id="chatCopyMsg" aria-live="polite"></span>
+      </div>
+      <p class="small muted">The copied prompt includes your question, your goal level and the current topic, and asks the AI to explain simply, give one small Swift example, and quiz you — so you stay in charge of the learning.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="view-shop" class="hidden">
+  <div class="hero" style="padding-top:20px">
+    <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Style shop</h1>
+    <p class="motivation">Questions beyond the mandatory set are <b>bonus tasks</b>: <b>1 correct bonus answer = 1 🪙 credit</b>. Spend credits here to make the website yours.</p>
+    <p class="small muted"><b>⭐ Points</b> are your achievement score and are never spent. <b>🪙 Credits</b> are spendable. Mandatory questions earn points only — credits reward the extra effort. Credits are cosmetic and for future purposes only: they can never buy a mandatory pass, complete a task, or skip watching a video. <b>Save credits for future features</b> if you prefer — more ways to spend them are planned.</p>
+  </div>
+  <section class="card" aria-labelledby="walletTitle">
+    <h2 id="walletTitle">Your wallet</h2>
+    <div class="wallet-hero">
+      <div><div class="wallet-balance" id="walletBalance">🪙 0</div><span class="small muted">credit balance</span></div>
+      <div class="small" id="walletSummary" aria-live="polite"></div>
+    </div>
+    <div class="msg" id="shopMsg" aria-live="polite"></div>
+    <h3>Recent activity</h3>
+    <ul class="ledger" id="ledgerList"></ul>
+    <p class="small muted" id="ledgerEmpty">No credits yet. Pass a video check, then tap <b>Bonus questions</b> on that video — 1 correct bonus answer = 1 credit. Your wallet syncs through Google Drive with your progress.</p>
+  </section>
+  <div class="preview-bar hidden" id="previewBar">
+    <div class="grow" id="previewText"></div>
+    <button class="btn secondary" id="previewExitBtn" type="button">Exit preview</button>
+  </div>
+  <div id="shopCatalog"></div>
+  <p class="small muted">Owned styles are yours forever: switch between them free at any time, in light or dark mode. The default style and Light / Dark / System always stay free.</p>
+</section>
+
+<section id="view-developer" class="hidden">
+  <div class="hero" style="padding-top:20px">
+    <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Developer options</h1>
+    <p class="motivation">Owner tools for testing and starting again. This section is password-locked for this session.</p>
+    <p class="small muted">Honest note: on a static website this password is a casual lock to prevent accidental taps — it is not real security, and anyone technical could bypass it. Your learning data itself still lives only on this device and in your own Google Drive.</p>
+  </div>
+  <section class="card" id="devLocked" aria-labelledby="devLockTitle">
+    <h2 id="devLockTitle">🔒 Locked</h2>
+    <p class="small muted">Enter the owner password to unlock Developer options for this session. Reloading the page locks it again.</p>
+    <form id="devUnlockForm">
+      <label class="field" for="devPassword">Owner password</label>
+      <input type="password" id="devPassword" autocomplete="current-password" placeholder="Password">
+      <div class="msg" id="devLockMsg" aria-live="polite"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="devUnlockBtn" type="submit">Unlock Developer options</button></div>
+    </form>
+  </section>
+  <div id="devUnlocked" class="hidden">
+    <p class="small"><b>Developer options unlocked for this session.</b>
+    <button class="btn ghost" id="devLockBtn" type="button" style="padding:6px 12px;min-height:36px">Lock again</button></p>
+    <details class="card" id="devResetDetails">
+      <summary>Developer options — reset progress</summary>
+      <p class="small muted">Start the learning path again. You will choose exactly what resets in a confirmation dialog before anything is cleared — nothing happens from this button alone.</p>
+      <div class="msg" id="resetMsg" aria-live="polite"></div>
+      <div class="row"><button class="btn danger" id="openResetBtn" type="button">Reset task progress…</button></div>
+      <p class="small muted">Tip: download a backup first in <b>Sign in &amp; sync → Backup your progress</b> if you might want this progress back.</p>
+    </details>
+  </div>
+</section>
+
 <section id="view-future" class="hidden">
   <section class="card" id="roadmap" aria-labelledby="roadmapTitle">
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <h3>Changelog</h3>
     <ul class="roadmap">
+      <li><b>Version 2.1 — Developer options reset.</b> A password-locked <b>Developer options</b> section in the menu (a casual lock against accidental taps, not real security on a static site) lets the owner reset task progress only — keeping profile, credits, styles, chats and Recap marks — or do a full reset of everything, after a confirmation dialog explaining exactly what clears. The cleared state syncs to Google Drive so other devices match.</li>
+      <li><b>Version 2.1 — bonus credits and the Style shop.</b> Questions beyond the mandatory set are bonus tasks that earn spendable credits: 1 correct bonus answer = 1 🪙 credit. Mandatory questions still earn ⭐ points only, so credits reward extra effort. Your wallet (balance and activity history) is in the header, on the home page and in the new <b>Style shop</b> menu section, and it syncs through Google Drive without ever double-counting. Spend credits on colour palettes (Ocean, Sunset, Forest, Royal Purple, Mono), accent colours, fonts, card styles and name flair — preview first, owned styles switch free forever, and Light/Dark/System stays free. Credits are cosmetic and for future purposes only: they cannot buy a pass, complete a task or skip watching. Save credits for future features if you prefer.</li>
+      <li><b>Version 2.1 — concept questions, Recap and Help me.</b> Every Swift Basics video is now tagged with its own concepts. After watching at least 90%, you answer mandatory questions based only on that video's concepts: more concepts means more questions (up to 10), and any video 30 minutes or longer always asks at least 10. You see your score, the reason for every wrong answer, a retake prompt below 50%, and a celebration when you beat your previous best. After the mandatory set, an optional bonus round asks as many variant questions as you want for ⭐ points. The new <b>Recap</b> section is a searchable concept library (summary, code example, common mistake, link back to the exact video, Test me, mark reviewed), and <b>Help me</b> is a chat that answers instantly from that built-in knowledge base — free and offline, honestly not a live AI model — with saved chat history and one-tap copy-prompt buttons for Gemini and ChatGPT.</li>
       <li><b>Version 2.1 rebuilt — Swift Basics videos, honest totals and 3 levels.</b> The old first task linked a whole multi-hour course and ticked itself complete on click. It is now split into the 19 individual Swift Basics videos by Swiftful Thinking, each played inside this site with the official YouTube player (loaded only when you press play), watched-progress tracking with resume, and completion only after watching at least 90% and passing its topic check. The path is grouped into Basics (~40h), Intermediate (+64h) and Advanced (+96h) — about 200 hours in total, shown up front, with pace worked out from the total you choose. Other courses are unchanged in this rebuild. AI use now grows by level — guided occasional AI in Basics (try first, no copy-paste), AI pair-programming with verification in Intermediate, AI-assisted pro judgement in Advanced — with copy-ready prompts and an AI-ready badge.</li>
       <li><b>v2.1 — learning-first home page, menu, personal setup wizard and welcome back.</b> The home page is now just for learning; My plan, Sign in &amp; sync and Future updates live in the menu. New learners are asked their name, a target finish date (skippable) and how long they want to take, with a weeks/months slider — and the site becomes “{Your name}'s Study Plan”. Returning learners get a welcome-back message, a nudge about their next task, and their hours of learning completed up front. Ticking a task now opens a short topic check (difficulty rising from Easy to Expert across the modules), and each module has an optional bonus challenge worth ⭐ points.</li>
       <li><b>v2 — personalised availability plan, simple Google sign-in, and Light/Dark/System themes.</b> Choose 1–7 study days a week and 0.5–8 hours a day (or a preset), set a start date, and the schedule, session sizes, week count and finish estimate rebuild around you. Progress, quizzes, notes and settings carry over and sync via Google Drive.</li>
@@ -490,7 +734,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
     <h3>Google Client ID (test on this device)</h3>
     <p class="small muted">Paste your OAuth Web Client ID here to test before committing it as the default. It is stored only on this device.</p>
     <label class="field" for="cfgClientId">Google OAuth Web Client ID</label>
-    <input type="text" id="cfgClientId" placeholder="123456789012-abc123….apps.googleusercontent.com" autocomplete="off">
+    <input type="text" id="cfgClientId" placeholder="000000000000-abc123….apps.googleusercontent.com" autocomplete="off">
     <div class="msg" id="cfgMsg"></div>
     <div class="row" style="margin-top:14px">
       <button class="btn" id="saveCfgBtn">Save Client ID</button>
@@ -507,6 +751,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
   </details>
 
 </section>
+<button class="help-fab" id="helpFab" type="button">💬 Help me</button>
 <div class="wizard-overlay hidden" id="wizardOverlay">
   <div class="wizard-card" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
     <div class="wizard-top">
@@ -590,10 +835,40 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
     <div class="check-code hidden" id="checkCode"></div>
     <div class="opts" id="checkOpts"></div>
     <div class="check-feedback" id="checkFeedback" aria-live="polite"></div>
+    <div class="check-results hidden" id="checkResults" aria-live="polite"></div>
     <div class="wizard-actions">
       <button class="btn ghost" id="checkCancel" type="button">Not yet</button>
       <span class="spacer"></span>
       <button class="btn hidden" id="checkContinue" type="button">Continue</button>
+    </div>
+  </div>
+</div>
+<div class="wizard-overlay hidden" id="resetOverlay">
+  <div class="wizard-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="wizard-top">
+      <span class="wizard-step-label">Developer options</span>
+      <button class="wizard-close" id="resetClose" type="button" aria-label="Cancel reset">✕</button>
+    </div>
+    <h2 id="resetTitle">Reset progress?</h2>
+    <p class="small muted">Choose what to reset. This cannot be undone. The cleared state is saved on this device and, if you are signed in, synced to your Google Drive so your other devices match when they next sync.</p>
+    <label class="goal-choice reset-option">
+      <input type="radio" name="resetKind" value="tasks"><b style="display:inline">Reset task progress only</b>
+      <ul class="small">
+        <li><b>Clears:</b> completed tasks, video watch tracking and positions, mandatory check scores and attempts, bonus question attempts, module quizzes and bonus challenges, achievements, study days, and ⭐ points.</li>
+        <li><b>Keeps:</b> your name, profile, goal, pace and target date; 🪙 credits and owned/active styles; Help me chats; Recap reviewed marks; study notes; and your theme.</li>
+      </ul>
+    </label>
+    <label class="goal-choice reset-option">
+      <input type="radio" name="resetKind" value="full"><b style="display:inline">Full reset — delete everything</b>
+      <ul class="small">
+        <li><b>Clears:</b> everything in “Reset task progress only”, plus your name, profile, goal, pace and target date; 🪙 credits and styles; Help me chats; Recap reviewed marks; study notes; and your theme — like a brand-new learner.</li>
+        <li><b>Keeps:</b> only your Google sign-in connection and the site setup, so the cleared state can sync to your Drive.</li>
+      </ul>
+    </label>
+    <div class="wizard-actions">
+      <button class="btn secondary" id="resetCancel" type="button">Cancel — keep my progress</button>
+      <span class="spacer"></span>
+      <button class="btn danger" id="resetConfirm" type="button" disabled>Choose an option first</button>
     </div>
   </div>
 </div>
@@ -759,6 +1034,352 @@ var SWIFT_BASICS=[
  "Basics plus building is how it sticks.",
  "You now know Swift fundamentals. The plan continues with hands-on practice and SwiftUI — still no Mac needed."]
 ];
+/* ---------- Concept library (Version 2.1) ----------
+   Every Swift Basics video is tagged with ONLY its own concepts. All
+   mandatory and bonus questions for a video are generated from these
+   concepts (variants with different values/names when more questions are
+   needed) — never borrowed from other videos or modules. The same library
+   powers the Recap section and the Help me knowledge base.
+   id: [name, definition, two-line summary, code example, common mistake, keywords] */
+var CONCEPTS={
+"swift-language":["The Swift language","Apple's programming language for building iPhone, iPad and Mac apps",
+ "Swift is the language you write iOS apps in. This series teaches its fundamentals first, so SwiftUI screens make sense later.",
+ "let greeting = \"Hello, Swift!\"\nprint(greeting)",
+ "Trying to learn SwiftUI before Swift basics — the screens will not make sense without variables, functions and optionals.",
+ "swift language ios apple beginner basics"],
+"print":["print()","A function that writes values to the console so you can see what your code is doing",
+ "print() is your window into running code. Use it constantly while learning to check values instead of guessing.",
+ "let city = \"London\"\nprint(\"I live in \\(city)\")",
+ "Guessing why code misbehaves instead of printing the actual values to check.",
+ "print console output debug log"],
+"naming-camelcase":["camelCase naming","Swift naming style: first word lowercase, following words capitalised, no spaces",
+ "Variables and functions use camelCase, like monthlyPay. Types like String start with a capital letter.",
+ "let monthlyPay = 2500\nlet homeCity = \"London\"",
+ "Using snake_case (monthly_pay) or spaces in names — Swift style is camelCase.",
+ "camelcase naming convention variable names style"],
+"comments":["Comments","Notes in code, starting with //, that Swift ignores when running",
+ "Comments explain why code exists, for future you. They never run and never affect the app.",
+ "// Monthly pay before tax\nlet monthlyPay = 2500",
+ "Commenting what every line does instead of why — the code already shows what.",
+ "comment notes slash documentation"],
+"bool":["Bool","A type that holds exactly true or false",
+ "Bool drives decisions: isRaining, hasJob, isLoggedIn. If-statements test Bools to choose a path.",
+ "let isRaining: Bool = true\nif isRaining { print(\"Take an umbrella\") }",
+ "Storing \"yes\" or 1 in a Bool — it only accepts true or false.",
+ "bool boolean true false"],
+"string":["String","A type that holds text, written in double quotes",
+ "Strings hold names, cities and messages. Join them with + or embed values with \\( ).",
+ "let name: String = \"Gopi\"\nprint(\"Hello, \\(name)\")",
+ "Forgetting the quotes, so Swift looks for a variable with that name instead of text.",
+ "string text quotes characters"],
+"int":["Int","A type that holds whole numbers with no decimal part",
+ "Int is for counts: age, tube stops, salary in pounds. Dividing two Ints drops the remainder.",
+ "let tubeStops: Int = 7\nlet salary = 30000",
+ "Expecting 7 / 2 to give 3.5 — Int division gives 3. Use Double for decimals.",
+ "int integer whole number count"],
+"let-constant":["let (constants)","Declares a constant whose value cannot change after it is set",
+ "Prefer let by default: the compiler then protects the value from accidental changes. Use var only when change is needed.",
+ "let yearlySalary = 30000\n// yearlySalary = 32000  // error: constant",
+ "Using var everywhere out of habit, losing the compiler's protection.",
+ "let constant immutable cannot change"],
+"var-variable":["var (variables)","Declares a variable whose value can change later",
+ "Use var for values that genuinely change, like a score or a counter. Everything else should be let.",
+ "var score = 0\nscore += 10\nprint(score) // 10",
+ "Changing a let and being surprised by the error — decide up front whether the value changes.",
+ "var variable mutable change reassign"],
+"type-inference":["Type inference","Swift works out a value's type from what you assign, so you rarely write the type",
+ "let salary = 30000 makes salary an Int automatically. Write the type explicitly only when Swift cannot tell, or for clarity.",
+ "let city = \"London\"   // String, inferred\nlet stops = 7          // Int, inferred",
+ "Thinking inferred means untyped — the type is fixed, Swift just saved you typing it.",
+ "type inference annotation inferred"],
+"if-else":["if / else","Runs a block of code only when a condition is true, with else for the other case",
+ "if/else is how code makes decisions: salary above a threshold, user logged in, form valid. Exactly one branch runs.",
+ "if salary > 30000 {\n  print(\"Above target\")\n} else {\n  print(\"Keep going\")\n}",
+ "Using = (assign) instead of == (compare) inside the condition.",
+ "if else condition decision branch"],
+"comparison-operators":["Comparison operators","Operators like ==, !=, < and > that compare values and produce a Bool",
+ "== asks 'equal?', != asks 'not equal?', < and > compare size. The result is always true or false.",
+ "let isEqual = (5 == 5)   // true\nlet isBigger = (10 > 3)  // true",
+ "Confusing == with = — one compares, the other assigns.",
+ "comparison operators equal greater less compare"],
+"logical-operators":["Logical operators (&&, ||, !)","Operators that combine Bools: && means AND, || means OR, ! means NOT",
+ "Combine conditions with && (both must be true) and || (either can be true). ! flips a Bool.",
+ "if hasJob && salary > 25000 {\n  print(\"Ready to apply\")\n}",
+ "Writing 'and' / 'or' as words — Swift uses && and ||.",
+ "logical operators and or not combine conditions"],
+"arithmetic-operators":["Arithmetic operators","Operators for maths: + - * / and % (remainder)",
+ "Swift does maths with the usual symbols. % gives the remainder, handy for even/odd checks.",
+ "let monthly = 30000 / 12   // 2500\nlet remainder = 7 % 2      // 1",
+ "Dividing Ints and expecting decimals — 7 / 2 is 3, not 3.5.",
+ "arithmetic operators maths add subtract multiply divide remainder modulo"],
+"function-definition":["Functions","Named, reusable blocks of code you define once and call whenever needed",
+ "Functions package logic with a name: func monthlyPay() { ... }. Call it by name to run it.",
+ "func sayHello() {\n  print(\"Hello!\")\n}\nsayHello()",
+ "Defining a function but never calling it, then wondering why nothing happens.",
+ "function func define call reusable"],
+"parameters-arguments":["Parameters & arguments","Parameters are the inputs a function declares; arguments are the values you pass when calling",
+ "Parameters make one function work for many inputs: monthlyPay(yearly: 30000) and monthlyPay(yearly: 45000).",
+ "func monthlyPay(yearly: Int) {\n  print(yearly / 12)\n}\nmonthlyPay(yearly: 30000)",
+ "Mixing up the order or labels of arguments when calling.",
+ "parameters arguments inputs pass values"],
+"return-values":["Return values","A function can send a result back to the caller with return",
+ "Declare the return type with -> and return a value. The caller can store or print the result.",
+ "func monthlyPay(yearly: Int) -> Int {\n  return yearly / 12\n}\nlet pay = monthlyPay(yearly: 30000)",
+ "Printing inside the function when the caller actually needs the value back.",
+ "return value result output arrow"],
+"argument-labels":["Argument labels","The names written at the call site that make function calls read like sentences",
+ "Labels like yearly: in monthlyPay(yearly: 30000) explain each argument. Use _ to hide a label.",
+ "func greet(_ name: String) { print(\"Hi \\(name)\") }\ngreet(\"Gopi\")",
+ "Forgetting a required label at the call site — Swift will insist on it.",
+ "argument labels external parameter names call site"],
+"optional":["Optionals","A value that either holds something or is nil, written with ? like String?",
+ "Optionals model missing data safely: a user may have no middle name. Swift forces you to handle the nil case.",
+ "var middleName: String? = nil\nmiddleName = \"K\"",
+ "Treating an Optional like the plain value — String? is not a String until unwrapped.",
+ "optional question mark maybe missing value"],
+"nil":["nil","The absence of a value, which only Optionals can hold",
+ "nil means 'nothing here'. Only Optionals can be nil, which is exactly why they exist.",
+ "var nickname: String? = nil\nif nickname == nil { print(\"No nickname\") }",
+ "Assigning nil to a non-optional — let name: String = nil does not compile.",
+ "nil nothing empty absence null"],
+"if-let":["if let (safe unwrapping)","Unwraps an Optional only if it holds a value, running a block with the unwrapped value",
+ "if let name = nickname { ... } gives you a real String inside the block, and skips it safely when nil.",
+ "if let name = nickname {\n  print(\"Hello, \\(name)\")\n}",
+ "Using the unwrapped value outside the if let block, where it does not exist.",
+ "if let unwrap safely optional binding"],
+"guard-let":["guard let (early exit)","Unwraps an Optional or exits the current scope immediately if it is nil",
+ "guard let keeps the happy path flat: handle the missing case first, then use the value for the rest of the function.",
+ "func greet(_ name: String?) {\n  guard let name else { return }\n  print(\"Hello, \\(name)\")\n}",
+ "Forgetting that guard must exit (return/throw/break) in its else block.",
+ "guard let early exit unwrap function"],
+"force-unwrap":["Force unwrapping (!)","Using ! to demand an Optional's value, crashing if it is nil",
+ "Force unwrapping says 'trust me, it is there'. If you are wrong, the app crashes — prefer if let or guard let.",
+ "let name: String? = \"Gopi\"\nprint(name!) // works, but risky",
+ "Force-unwrapping data from users or the network — a crash waiting to happen.",
+ "force unwrap exclamation crash dangerous"],
+"nil-coalescing":["Nil coalescing (??)","Provides a default value when an Optional is nil",
+ "nickname ?? \"Guest\" means: use the nickname if present, otherwise \"Guest\". Perfect for display text.",
+ "let displayName = nickname ?? \"Guest\"\nprint(displayName)",
+ "Using ?? with a default of the wrong type — it must match the wrapped type.",
+ "nil coalescing default fallback question marks"],
+"tuple":["Tuples","A lightweight grouping of a few related values into one compound value",
+ "Tuples bundle things like (title, salary) without defining a whole type. Great for returning two values from a function.",
+ "let job = (\"iOS Developer\", 35000)\nprint(job.0, job.1)",
+ "Using tuples for big, long-lived data — that is what structs are for.",
+ "tuple group pair compound values"],
+"tuple-labels":["Tuple labels","Names for tuple elements so you access them by meaning, not position",
+ "Labelled tuples read clearly: job.title and job.salary beat job.0 and job.1.",
+ "let job = (title: \"iOS Developer\", salary: 35000)\nprint(job.title)",
+ "Relying on .0/.1 everywhere until nobody remembers which is which.",
+ "tuple labels named elements access"],
+"tuple-destructuring":["Tuple destructuring","Splitting a tuple into separate constants in one line",
+ "let (title, salary) = job unpacks both values at once. Use _ to ignore an element.",
+ "let job = (title: \"iOS Developer\", salary: 35000)\nlet (title, salary) = job\nprint(title, salary)",
+ "Destructuring into the wrong number of names — it must match the tuple.",
+ "tuple destructuring unpack decompose split"],
+"object":["Objects (OOP)","A thing that bundles data (properties) with behaviour (methods)",
+ "Object-oriented programming models real things: a Tube train has a line and speed, and can depart and brake.",
+ "// A train object: properties + actions\n// line = \"Central\", speed = 0\n// depart(), brake()",
+ "Thinking OOP is only about screens — it is about modelling things and their behaviour.",
+ "object oop oriented programming thing model"],
+"property":["Properties","Values stored inside a struct or class, describing its state",
+ "Properties are the data an object carries: a Job has title, company and salary properties.",
+ "struct Job {\n  let title: String\n  var salary: Int\n}",
+ "Storing the same data in two objects so they disagree — keep one source of truth.",
+ "property stored value attribute field state"],
+"method":["Methods","Functions that belong to a type and act on its properties",
+ "Methods are behaviour: a Job might have a monthlyPay() method using its own salary property.",
+ "struct Job {\n  var salary: Int\n  func monthlyPay() -> Int { salary / 12 }\n}",
+ "Writing free functions that reach into an object's data instead of a method on the type.",
+ "method function behaviour action type"],
+"instance":["Instances","A concrete object created from a type, with its own property values",
+ "Job is the blueprint; Job(title: \"iOS Dev\", salary: 35000) is an instance. Many instances, one blueprint.",
+ "let job1 = Job(title: \"iOS Dev\", salary: 35000)\nlet job2 = Job(title: \"QA\", salary: 28000)",
+ "Confusing the type with an instance — you cannot print Job.salary, only job1.salary.",
+ "instance object created blueprint concrete"],
+"struct":["Structs","A value type that groups related properties and methods under one name",
+ "Structs model data: Job, Habit, User. SwiftUI views themselves are structs.",
+ "struct Job {\n  let title: String\n  var salary: Int\n}\nlet job = Job(title: \"iOS Dev\", salary: 35000)",
+ "Making everything a class out of habit — Swift prefers structs for data.",
+ "struct structure value type model data"],
+"value-type":["Value types","Types that are copied when assigned, so each copy is independent",
+ "Structs, enums, Int and String are value types. Changing a copy never changes the original — predictable and safe.",
+ "var a = Job(title: \"iOS Dev\", salary: 35000)\nvar b = a\nb.salary = 40000\nprint(a.salary) // still 35000",
+ "Expecting a struct copy to stay linked to the original — it does not; that is classes.",
+ "value type copy independent struct semantics"],
+"initializer":["Initializers (init)","The code that sets up a new instance's properties when it is created",
+ "Structs get a free memberwise initializer. Classes need you to write init and set every property.",
+ "struct Job {\n  let title: String\n  var salary: Int\n}\nlet job = Job(title: \"iOS Dev\", salary: 35000)",
+ "Leaving a stored property without a value in init — Swift insists every property starts valid.",
+ "initializer init create setup constructor memberwise"],
+"enum":["Enums","A type with a fixed set of named cases, so only valid values can exist",
+ "Enums model choices: application status, direction, difficulty. Invalid states become impossible.",
+ "enum Status {\n  case applied, interview, offer, rejected\n}\nlet s = Status.applied",
+ "Using Strings for status, where \"aplied\" compiles happily and breaks logic later.",
+ "enum enumeration cases fixed choices status"],
+"enum-cases":["Enum cases","The individual named options inside an enum",
+ "Each case is one allowed value. Switch over an enum and Swift checks you handled every case.",
+ "enum Status { case applied, interview, offer }\nlet current = Status.interview",
+ "Forgetting a case in a switch — the compiler will remind you, which is the point.",
+ "enum cases options values switch exhaustive"],
+"switch":["switch","Matches a value against cases and runs the first matching block",
+ "switch is perfect for enums: one case per option, and the compiler checks none are missing.",
+ "switch status {\ncase .applied: print(\"Waiting\")\ncase .interview: print(\"Prepare!\")\ncase .offer: print(\"Celebrate\")\ncase .rejected: print(\"Next one\")\n}",
+ "Writing long if/else chains comparing the same value — switch is clearer and exhaustive.",
+ "switch case match exhaustive branch"],
+"class":["Classes","A reference type that groups properties and methods, with inheritance",
+ "Classes model shared identity: one JobStore object every screen reads. SwiftUI models often use classes.",
+ "class JobStore {\n  var jobs: [String] = []\n}\nlet store = JobStore()",
+ "Using classes for plain data that should be copied — structs are safer there.",
+ "class reference type object shared"],
+"reference-type":["Reference types","Types where variables point at one shared object instead of copying it",
+ "Classes are reference types: two variables can reference the same object, so changes show through both.",
+ "let a = JobStore()\nlet b = a\nb.jobs.append(\"iOS Dev\")\nprint(a.jobs.count) // 1 — same object",
+ "Expecting a class assignment to copy the object — it shares it.",
+ "reference type shared pointer class semantics identity"],
+"inheritance":["Inheritance","A class building on another class, gaining its properties and methods",
+ "Subclasses specialise a parent: class Manager: Employee. Only classes inherit; structs use protocols instead.",
+ "class Employee { var name = \"\" }\nclass Manager: Employee { var teamSize = 0 }",
+ "Deep inheritance trees that tangle code — prefer composition and protocols.",
+ "inheritance subclass superclass extends parent"],
+"access-control":["Access control","Rules deciding which code is allowed to see and use each property or method",
+ "Access control protects your data: private details stay inside the type, public parts form its interface.",
+ "struct Account {\n  private var balance = 0\n  func showBalance() -> Int { balance }\n}",
+ "Making everything public, so any code can change anything and bugs hide anywhere.",
+ "access control private public internal visibility"],
+"private":["private","Restricts a property or method to inside its own type",
+ "private hides implementation details. Outside code must use the methods you chose to expose.",
+ "struct Account {\n  private var balance = 0\n}\n// account.balance  // error: private",
+ "Marking something private then fighting the compiler instead of adding a proper method.",
+ "private hide restricted internal only"],
+"public":["public","Makes a property or method available to code in other modules",
+ "Within one app, the default internal access is usually enough. public matters when you build frameworks.",
+ "public struct Job {\n  public let title: String\n}",
+ "Sprinkling public everywhere in an app — internal (the default) is the right level.",
+ "public open module framework visible"],
+"encapsulation":["Encapsulation","Bundling data with the methods that guard it, hiding internal details",
+ "Encapsulation means balance can only change through deposit() and withdraw(), never by direct edits.",
+ "struct Account {\n  private var balance = 0\n  mutating func deposit(_ amount: Int) { balance += amount }\n}",
+ "Exposing raw data and trusting every caller to behave — someone will not.",
+ "encapsulation hiding bundle guard protect data"],
+"array":["Arrays","An ordered list of values of one type, accessed by index starting at 0",
+ "Arrays hold collections in order: Tube lines, jobs, habits. Duplicates are allowed.",
+ "var lines = [\"Central\", \"Northern\", \"Victoria\"]\nprint(lines[0]) // Central",
+ "Accessing an index that does not exist — lines[10] crashes. Check count first.",
+ "array list ordered collection index"],
+"set":["Sets","A collection of unique values with no order",
+ "Sets guarantee uniqueness and check membership fast: visited zones, selected tags, skills.",
+ "var zones: Set<Int> = [1, 2, 2, 3]\nprint(zones.count) // 3 — duplicate removed",
+ "Expecting a Set to keep insertion order or duplicates — it does neither.",
+ "set unique unordered collection membership"],
+"array-indexing":["Array indexing & count","Reaching elements by position with [index], and counting with .count",
+ "Indexes start at 0, so the last element is at count - 1. first and last are safer when they exist.",
+ "let lines = [\"Central\", \"Northern\"]\nprint(lines.count) // 2\nprint(lines[1])    // Northern",
+ "Off-by-one errors: lines[lines.count] is always out of range.",
+ "index count first last position subscript"],
+"appending":["Appending & removing","Adding elements with append and removing with remove(at:)",
+ "Arrays grow and shrink: append adds to the end, remove(at:) deletes by index.",
+ "var lines = [\"Central\"]\nlines.append(\"Northern\")\nlines.remove(at: 0)\nprint(lines) // [\"Northern\"]",
+ "Appending to a let array — collections you change must be var.",
+ "append remove insert add delete array mutate"],
+"dictionary":["Dictionaries","Key–value pairs for looking data up by a name instead of a position",
+ "Dictionaries map keys to values: Tube line to zone, word to definition, id to job.",
+ "var zones = [\"Central\": 1, \"Northern\": 2]\nprint(zones[\"Central\"] ?? 0)",
+ "Expecting dictionary order to be stable — it is not; sort the keys if order matters.",
+ "dictionary key value map lookup pairs"],
+"key-value":["Keys & values","The lookup name (key) and the data stored under it (value) in a dictionary",
+ "Keys must be unique and hashable — usually Strings or Ints. Values can be any one type.",
+ "let salaries = [\"iOS Dev\": 35000, \"QA\": 28000]\nprint(salaries[\"iOS Dev\"] ?? 0)",
+ "Using two slightly different key spellings and wondering why lookups return nil.",
+ "key value pair dictionary entry hashable"],
+"dictionary-lookup":["Dictionary lookup (Optional)","Reading a dictionary returns an Optional because the key might not exist",
+ "zones[\"Piccadilly\"] might be nil, so unwrap safely with if let or provide a default with ??.",
+ "if let zone = zones[\"Central\"] {\n  print(\"Zone \\(zone)\")\n}",
+ "Force-unwrapping a lookup — a missing key then crashes the app.",
+ "dictionary lookup optional missing key nil"],
+"dictionary-update":["Updating dictionaries","Setting a value for a key adds it or replaces the existing value",
+ "zones[\"Victoria\"] = 1 adds or updates. Assigning nil removes the key entirely.",
+ "var zones = [\"Central\": 1]\nzones[\"Victoria\"] = 1\nzones[\"Central\"] = nil // removed",
+ "Forgetting that assigning nil deletes the entry — useful, but surprising if accidental.",
+ "dictionary update add remove assign nil"],
+"for-in":["for-in loops","Repeats a block of code once for each item in a collection or range",
+ "for line in lines { print(line) } visits every element in turn — no manual index counting.",
+ "let lines = [\"Central\", \"Northern\"]\nfor line in lines {\n  print(line)\n}",
+ "Modifying a collection while looping over it — collect changes and apply them after.",
+ "for loop iterate each repeat collection"],
+"range":["Ranges (1...5, 1..<5)","A sequence of numbers: ... includes the end, ..< excludes it",
+ "1...5 is 1,2,3,4,5. 1..<5 stops at 4 — perfect for indexes 0..<count.",
+ "for stop in 1...3 { print(stop) } // 1 2 3\nfor i in 0..<3 { print(i) }       // 0 1 2",
+ "Mixing up ... and ..< and looping one time too many.",
+ "range closed half open dots sequence numbers"],
+"enumerated":["enumerated()","Loops over a collection with both the index and the value",
+ "for (index, line) in lines.enumerated() gives position and item together — ideal for numbered lists.",
+ "for (index, line) in lines.enumerated() {\n  print(\"\\(index + 1). \\(line)\")\n}",
+ "Forgetting indexes start at 0 when displaying 'stop 1' to users — add 1 for display.",
+ "enumerated index offset loop numbered"],
+"filter":["filter","Keeps only the elements that pass a test, returning a new array",
+ "salaries.filter { $0 > 30000 } keeps the well-paid jobs. The original array is untouched.",
+ "let salaries = [24000, 31000, 45000]\nlet good = salaries.filter { $0 > 30000 }\nprint(good) // [31000, 45000]",
+ "Expecting filter to change the original array — it returns a new one; store the result.",
+ "filter keep matching higher order function"],
+"sorted":["sorted","Returns the elements in order, smallest first by default",
+ "sorted() gives a new ordered array. sorted(by: >) reverses it. The original stays as it was.",
+ "let salaries = [31000, 24000, 45000]\nprint(salaries.sorted()) // [24000, 31000, 45000]",
+ "Calling sorted() and ignoring the result, then wondering why nothing changed.",
+ "sorted sort order ascending descending"],
+"map":["map","Transforms every element into a new value, returning an array of the same length",
+ "map converts: yearly salaries to monthly, names to uppercase, jobs to titles.",
+ "let yearly = [24000, 36000]\nlet monthly = yearly.map { $0 / 12 }\nprint(monthly) // [2000, 3000]",
+ "Using map when you only want some elements — that is filter's job.",
+ "map transform convert each higher order"],
+"closure":["Closures","Self-contained blocks of code passed around like values, often written { $0 > 30000 }",
+ "Closures power filter, map and sorted. $0 is shorthand for the first argument passed in.",
+ "let good = salaries.filter { salary in\n  salary > 30000\n}",
+ "Writing a full function where a one-line closure with $0 would be clearer.",
+ "closure block shorthand dollar argument lambda"],
+"protocol":["Protocols","A contract of requirements that a type promises to fulfil",
+ "Protocols define what a type must provide, not how. View requires a body; Identifiable requires an id.",
+ "protocol Greetable {\n  func greet() -> String\n}",
+ "Trying to create an instance of a protocol — only conforming types can be instantiated.",
+ "protocol contract requirements interface conform"],
+"conformance":["Conformance","A type adopting a protocol and providing everything it requires",
+ "struct User: Greetable must implement greet(). The compiler checks the promise is kept.",
+ "struct User: Greetable {\n  func greet() -> String { \"Hello\" }\n}",
+ "Declaring conformance but missing a requirement — read the compiler error, it names the gap.",
+ "conformance adopt implement protocol promise"],
+"view-body":["View protocol & body","Every SwiftUI screen conforms to View by providing a body describing its UI",
+ "body is a computed property returning the screen's views. SwiftUI re-reads it whenever state changes.",
+ "struct ContentView: View {\n  var body: some View {\n    Text(\"Hello, London\")\n  }\n}",
+ "Putting logic and side effects in body — it should only describe the UI.",
+ "view body swiftui screen protocol some view"],
+"next-steps":["Your next steps","After Swift Basics: keep building — code practice, then your first SwiftUI screens",
+ "Basics plus building is how it sticks. Re-type examples from memory, note weak spots, and start Module 1 practice.",
+ "// Re-type one example from memory today.\n// Note what felt easy and what to revisit.",
+ "Stopping to memorise the whole Swift book before building anything.",
+ "next steps conclusion continue practice building"]
+};
+/* Concepts taught by each Swift Basics video — and only that video. */
+var VIDEO_CONCEPTS={
+ 0:["swift-language"],
+ 1:["print","naming-camelcase","comments"],
+ 2:["bool","string","int"],
+ 3:["let-constant","var-variable","type-inference"],
+ 4:["if-else","comparison-operators","logical-operators","arithmetic-operators"],
+ 5:["function-definition","parameters-arguments","return-values","argument-labels"],
+ 6:["optional","nil","if-let","guard-let","force-unwrap","nil-coalescing"],
+ 7:["tuple","tuple-labels","tuple-destructuring"],
+ 8:["object","property","method","instance"],
+ 9:["struct","value-type","initializer","property"],
+ 10:["enum","enum-cases","switch"],
+ 11:["class","reference-type","inheritance","initializer"],
+ 12:["access-control","private","public","encapsulation"],
+ 13:["array","set","array-indexing","appending"],
+ 14:["dictionary","key-value","dictionary-lookup","dictionary-update"],
+ 15:["for-in","range","enumerated"],
+ 16:["filter","sorted","map","closure"],
+ 17:["protocol","conformance","view-body"],
+ 18:["next-steps"]
+};
 /* Levels: every module belongs to exactly one level.
    Basics = Swift Basics videos + Modules 1-4 (language + first SwiftUI)
    Intermediate = Modules 5-12 (apps, data, networking, MVVM)
@@ -1015,13 +1636,26 @@ function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMo
 
 /* ---------------- State ---------------- */
 var LS_STATE="swift-study-state-v1";
-function blankState(){ return {v:2, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0, videos:{}, achievements:{}}; }
+function blankState(){ return {v:2, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0, videos:{}, achievements:{}, recap:{}, bonusQ:{}, chats:[], wallet:{ledger:[]}, stylePrefs:{}, resets:{tasks:"",full:""}}; }
 function normalizeState(s){
   var out=Object.assign(blankState(), (s&&typeof s==="object")?s:{});
-  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings","checks","bonus","videos","achievements"].forEach(function(k){
+  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings","checks","bonus","videos","achievements","recap","bonusQ"].forEach(function(k){
     if(!out[k]||typeof out[k]!=="object"||Array.isArray(out[k])) out[k]={};
   });
   if(!Array.isArray(out.studyDays)) out.studyDays=[];
+  if(!Array.isArray(out.chats)) out.chats=[];
+  if(!out.wallet||typeof out.wallet!=="object"||!Array.isArray(out.wallet.ledger)) out.wallet={ledger:[]};
+  var seenTx={};
+  out.wallet.ledger=out.wallet.ledger.filter(function(tx){
+    if(!tx||!tx.id||typeof tx.amount!=="number"||!isFinite(tx.amount)||tx.amount===0) return false;
+    if(seenTx[tx.id]) return false; seenTx[tx.id]=true; return true;
+  }).map(function(tx){ return {id:String(tx.id),at:String(tx.at||""),kind:tx.amount>0?"earn":"spend",
+    amount:Math.round(tx.amount),label:String(tx.label||""),ref:String(tx.ref||"")}; })
+    .sort(function(a,b){ return a.at<b.at?-1:(a.at>b.at?1:0); });
+  if(!out.stylePrefs||typeof out.stylePrefs!=="object"||Array.isArray(out.stylePrefs)) out.stylePrefs={};
+  if(!out.resets||typeof out.resets!=="object"||Array.isArray(out.resets)) out.resets={tasks:"",full:""};
+  out.resets={tasks:String(out.resets.tasks||""),full:String(out.resets.full||"")};
+  out.chats=out.chats.filter(function(c){return c&&c.id&&Array.isArray(c.messages);}).slice(0,20);
   if(!(typeof out.points==="number"&&out.points>=0)) out.points=0;
   return out;
 }
@@ -1318,7 +1952,7 @@ SWIFT_BASICS.forEach(function(v){
       title:"Swift Basics #"+v[0]+" — "+v[2].replace(/ \| Swift Basics #\d+$/,""),
       body:"Watch the full video here in the site, then practise for about 10 minutes: "+v[4],
       video:{n:v[0], id:v[1], title:v[2], secs:v[3], channel:"Swiftful Thinking",
-             courseUrl:SWIFT_BASICS_COURSE_URL},
+             courseUrl:SWIFT_BASICS_COURSE_URL, concepts:(VIDEO_CONCEPTS[v[0]]||[]).slice()},
       check:{prompt:v[5], correct:v[6], wrongs:v[7], hint:v[8], explanation:v[9]}}});
 });
 WEEKS.forEach(function(week,wi){
@@ -1516,11 +2150,14 @@ function videoPanelHTML(item){
     +'aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" data-video-bar-wrap>'
     +'<i data-video-bar style="width:'+pct+'%"></i></div>'
     +'<div class="video-meta" data-video-meta>Watched '+pct+'%'+resume
-    +' · Complete at 90% watched + check passed. Clicking play never ticks the task off.</div>'
+    +' · Complete at 90% watched + '+mandatoryQuestionCount(item)+' mandatory questions passed. '
+    +'Questions cover only this video\'s concepts: '
+    +esc((vid.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(", "))
+    +'. Clicking play never ticks the task off.</div>'
     +'<div class="video-actions">'
     +'<button type="button" class="btn" data-video-check="'+item.id+'" '
     +(watched&&!state.done[item.id]?"":"disabled")+'>'
-    +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Take the check")+'</button>'
+    +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Take the check ("+mandatoryQuestionCount(item)+" questions)")+'</button>'+'<button type="button" class="btn secondary" data-video-bonus="'+item.id+'"'+((passed||state.done[item.id])?"":" disabled title=\"Pass the mandatory check first\"")+'>🪙 Bonus questions · earn credits</button>'
     +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
     +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
     +'target="_blank" rel="noopener">Watch on YouTube</a>'
@@ -1552,12 +2189,16 @@ function refreshVideoPanel(id){
   var meta=panel.querySelector("[data-video-meta]");
   if(meta) meta.textContent="Watched "+pct+"%"
     +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"")
-    +" · Complete at 90% watched + check passed. Clicking play never ticks the task off.";
+    +" · Complete at 90% watched + "+mandatoryQuestionCount(item)
+      +" mandatory questions passed. Clicking play never ticks the task off.";
   var checkBtn=panel.querySelector("[data-video-check]");
   if(checkBtn){
     var passed=!!(state.checks[id]&&state.checks[id].passed);
     checkBtn.disabled=!(videoWatched(id)&&!state.done[id]);
-    checkBtn.textContent=state.done[id]?"Completed ✓":passed?"Mark complete ✓":"Take the check";
+    checkBtn.textContent=state.done[id]?"Completed ✓":passed?"Mark complete ✓"
+      :"Take the check ("+mandatoryQuestionCount(item)+" questions)";
+    var bonusBtn=panel.querySelector("[data-video-bonus]");
+    if(bonusBtn) bonusBtn.disabled=!(passed||state.done[id]);
   }
   var playLabel=panel.querySelector("[data-video-play-label]");
   if(playLabel&&pct>0) playLabel.textContent="Resume video · "+pct+"% watched"
@@ -1740,6 +2381,11 @@ function renderWeeks(){
                    :'<span class="chip module">'+esc(levelByKey(item.level).name)+' · Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>')
           +(t.video?'<span class="chip">Video '+fmtClock(t.video.secs)+' + 10 min practice · ≈'+t.mins+' min</span>'
                    :'<span class="chip">≈30 min</span>')
+          +(t.video?'<span class="chip questions">🎯 '+mandatoryQuestionCount(item)
+            +' mandatory questions after watching</span>'
+            +'<span class="chip concept">Concepts: '
+            +esc((t.video.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(" · "))
+            +'</span>':"")
           +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
           +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
           +(isNext?'<span class="chip next">▶ Next up — pass its check to tick it off</span>':"")
@@ -1910,6 +2556,7 @@ function refreshStats(){
   $("stTasksLabel").textContent="tasks done (goal: "+levelByKey(settings.goalLevel).name+")";
   $("stHours").textContent=fmtHours(minsDoneIn(goalList)/60);
   $("stPoints").textContent="⭐ "+totalPoints();
+  updateWalletUI();
   $("stHoursLeft").textContent=fmtHours((tasksMins(goalList)-minsDoneIn(goalList))/60);
   var curKey=currentLevelKey(), curList=levelTasks(curKey);
   var overallDone=doneIn(ALL_TASKS);
@@ -1945,7 +2592,7 @@ function refreshStats(){
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
 }
-function rerender(){ renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); }
+function rerender(){ renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); renderShop(); }
 
 /* ---------------- Availability controls (Version 2) ---------------- */
 var PRESETS=[
@@ -1960,6 +2607,10 @@ var PRESETS=[
    "Future updates" section at the bottom of the plan page.
    ============================================================ */
 var ROADMAP=[
+  {title:"More ways to spend bonus credits", status:"Planned",
+   detail:"Credits earned from bonus questions already unlock website styles in the Style shop. Future features may add more cosmetic and personalisation options to spend them on — save credits for future features if you like. Credits will never buy a pass, complete a task or skip watching."},
+  {title:"Optional in-browser AI model for Help me", status:"Considering",
+   detail:"Help me currently answers from the built-in concept knowledge base. An open-source model running in the browser (WebLLM / Transformers.js) could answer free-form questions, but only as an explicit opt-in with a clear download-size warning — it would be a very large download and heavy on phones, so it is not loaded by default."},
   {title:"Embedded videos for other courses", status:"Considering",
    detail:"Swift Basics now plays inside the site with watch tracking. If it works well, the same treatment can roll out to the SwiftUI course and other video lessons — one course at a time."},
   {title:"Choose your study weekdays", status:"Planned",
@@ -1983,7 +2634,7 @@ function updateHero(){
   var name=prettyName(s.displayName), done=doneCount(), hoursDone=minsDoneIn(ALL_TASKS)/60;
   var goalList=tasksUpToLevel(s.goalLevel), goalDone=doneIn(goalList);
   /* Personalised site name everywhere */
-  $("brandName").textContent=siteTitle();
+  $("brandName").textContent=flairIcon(activeStylePrefs())+siteTitle();
   document.title=siteTitle();
   var fb=$("footerBrand"); if(fb) fb.textContent=siteTitle();
   /* Greeting */
@@ -2004,6 +2655,7 @@ function updateHero(){
       +esc(next.task.video?next.task.title:WEEKS[next.module-1][4][next.session-1][0])
       +"</b> ("+(next.task.video?"Basics video":"Module "+next.module)+"), about "
       +(next.task.video?next.task.mins+" minutes":"30 minutes")+". "+esc(line)
+      +(creditBalance()>0?" You have <b>🪙 "+creditBalance()+" credits</b> to spend in the Style shop.":"")
       +(totalPoints()>0?" You've earned <b>⭐ "+totalPoints()+" points</b> so far"
         +(bonusCount()>0?" ("+bonusCount()+" bonus challenge"+(bonusCount()===1?"":"s")+" done)":"")+".":"");
   }else{
@@ -2580,13 +3232,254 @@ function bankQuestion(item,kind){
     hint:"Hint: look for the one thing that would stop this working as intended in Module "+item.module+" ("+WEEKS[item.module-1][0]+").",
     explanation:bank[4]+". "+bank[6]};
 }
-function checkQuestionsFor(item){
-  if(item.task.video){
-    var c=item.task.check;
-    return [{type:"Video check",code:"",prompt:c.prompt,
-      options:shuffledOptions(c.correct,c.wrongs,item.task.video.n*7+3),
-      hint:"Hint: "+c.hint,explanation:c.explanation}];
+/* ---------- Concept questions per video (Version 2.1) ----------
+   Owner rules:
+   - Every question is based ONLY on concepts from that particular video,
+     tagged to one of those concepts. Nothing is borrowed from other
+     videos/modules; when more questions are needed, variants of the same
+     concepts are generated (different values, names and code).
+   - Mandatory count = max(concept-based count, duration-based count),
+     where concept-based = clamp(concepts x 2, 2, 10) and any video of
+     30 minutes or longer asks at least 10 (+5 per extra 30 minutes,
+     capped at 20). Reusable for future video tasks. */
+function mandatoryQuestionCount(item){
+  if(!item||!item.task.video) return checkQuestionsFor(item).length;
+  var concepts=item.task.video.concepts||[];
+  var conceptBased=Math.max(2,Math.min(10,concepts.length*2));
+  var secs=item.task.video.secs||0, durationBased=0;
+  if(secs>=1800) durationBased=Math.min(20,10+5*Math.floor((secs-1800)/1800));
+  return Math.max(conceptBased,durationBased);
+}
+var CURATED_CONCEPT={16:"map",9:"struct",13:"array",14:"dictionary",17:"protocol",2:"bool"};
+var CONCEPT_WRONGS={
+ "swift-language":{def:["A design tool for drawing app screens without code",
+   "A database that stores user data on a server","A type of iPhone hardware chip"],
+  name:["Dark Mode","The Simulator","The App Store"],
+  mistake:["Writing code in Swift Playgrounds before buying a Mac",
+   "Printing values to check what code is doing","Naming variables in camelCase"]},
+ "next-steps":{def:["Memorising the entire Swift book before building anything",
+   "Waiting until you own a Mac before writing more code","Deleting all practice code and starting again"],
+  name:["Dark Mode","The Simulator","The App Store"],
+  mistake:["Re-typing an example from memory to check recall",
+   "Noting which topics felt weak so you can revisit them","Building a small project with what you learned"]}
+};
+function conceptWrongs(cid,siblings,field){
+  var vals=siblings.map(function(sid){return CONCEPTS[sid][field];});
+  if(vals.length<3&&CONCEPT_WRONGS[cid]){
+    var extra=field===1?CONCEPT_WRONGS[cid].def:field===0?CONCEPT_WRONGS[cid].name:CONCEPT_WRONGS[cid].mistake;
+    vals=vals.concat(extra||[]);
   }
+  return vals.slice(0,3);
+}
+var VARIANT_NAMES=["Gopi","Priya","Sam","Aisha","Tom","Meera"];
+var VARIANT_CITIES=["London","Leeds","Manchester","Bristol","Glasgow","Cardiff"];
+function variantQuestion(cid,seed){
+  var name=VARIANT_NAMES[Math.abs(seed)%VARIANT_NAMES.length];
+  var city=VARIANT_CITIES[Math.abs(seed*3+1)%VARIANT_CITIES.length];
+  var a=2+Math.abs(seed)%7, b=3+Math.abs(seed*2)%9;
+  function q(code,correct,wrongs,explanation){
+    return {type:"Predict the output",code:code,prompt:"What happens when this runs?",
+      options:shuffledOptions(String(correct),wrongs.map(String),seed),
+      hint:"Hint: trace it line by line, saying each value out loud before you choose.",
+      explanation:explanation,conceptId:cid,conceptName:CONCEPTS[cid][0]};
+  }
+  switch(cid){
+    case "print": return q('let city = "'+city+'"\nprint("Hello, \\(city)")',
+      "Hello, "+city,["Hello, city","city","It does not compile"],
+      "print writes the text to the console, and \\(city) inserts the value "+city+".");
+    case "string": return q('let name = "'+name+'"\nprint("Hi \\(name), welcome")',
+      "Hi "+name+", welcome",["Hi name, welcome","name","It does not compile"],
+      "String interpolation inserts the value of name inside the text.");
+    case "int": return q("let stops = "+a+"\nlet extra = "+b+"\nprint(stops + extra)",
+      a+b,[a*b,Math.abs(a-b),"It does not compile"],
+      "Int addition: "+a+" + "+b+" = "+(a+b)+".");
+    case "bool": return q("let isRaining = "+(seed%2===0?"true":"false")+"\nprint(!isRaining)",
+      seed%2===0?"false":"true",[seed%2===0?"true":"false","nil","It does not compile"],
+      "! flips a Bool: true becomes false and false becomes true.");
+    case "var-variable": return q("var score = "+a+"\nscore += "+b+"\nprint(score)",
+      a+b,[a,b,"It does not compile"],
+      "var can change: score starts at "+a+" and += "+b+" makes it "+(a+b)+".");
+    case "let-constant": return q("let salary = "+(a*10000)+"\nsalary = "+(b*10000),
+      "It does not compile — salary is a constant",
+      [b*10000,a*10000,"It prints "+(b*10000)],
+      "let creates a constant; reassigning it is a compile error. Use var if it must change.");
+    case "arithmetic-operators": return q("print("+(a+b)+" % "+a+")",
+      (a+b)%a,[Math.floor((a+b)/a),a+b,"It does not compile"],
+      "% gives the remainder after division: "+(a+b)+" % "+a+" = "+((a+b)%a)+".");
+    case "comparison-operators": return q("print("+(a*10000)+" > "+(b*10000)+")",
+      a>b?"true":"false",[a>b?"false":"true","nil","It does not compile"],
+      "Comparison operators produce a Bool: "+(a*10000)+" > "+(b*10000)+" is "+(a>b)+".");
+    case "logical-operators": return q("let hasJob = true\nlet salary = "+(a*10000)+"\nprint(hasJob && salary > 25000)",
+      a*10000>25000?"true":"false",[a*10000>25000?"false":"true","nil","It does not compile"],
+      "&& needs both sides true: hasJob is true and salary > 25000 is "+(a*10000>25000)+".");
+    case "if-else": return q("let salary = "+(a*10000)+"\nif salary > 30000 {\n  print(\"Above\")\n} else {\n  print(\"Below\")\n}",
+      a*10000>30000?"Above":"Below",[a*10000>30000?"Below":"Above","Both print","Nothing prints"],
+      "Exactly one branch runs, chosen by whether salary > 30000 is true.");
+    case "return-values": case "function-definition":
+    case "parameters-arguments": case "argument-labels":
+      return q("func monthlyPay(yearly: Int) -> Int {\n  return yearly / 12\n}\nprint(monthlyPay(yearly: "+(a*12000)+"))",
+      a*1000,[a*12000,a*100,"It does not compile"],
+      "The function returns yearly / 12 = "+(a*1000)+", and print shows the returned value.");
+    case "optional": case "nil": case "if-let": case "guard-let":
+      return q('var nickname: String? = '+(seed%2===0?'"'+name+'"':"nil")
+        +'\nif let nickname {\n  print("Hello, \\(nickname)")\n} else {\n  print("Hello, guest")\n}',
+        seed%2===0?"Hello, "+name:"Hello, guest",
+        [seed%2===0?"Hello, guest":"Hello, "+name,"It crashes","Hello, nil"],
+        "if let unwraps safely: the first branch runs only when the Optional holds a value.");
+    case "force-unwrap": return q("let age: Int? = nil\nprint(age!)",
+      "It crashes",["nil","0","It does not compile"],
+      "Force-unwrapping nil crashes the app. Use if let, guard let or ?? instead.");
+    case "nil-coalescing": return q('var nickname: String? = '+(seed%2===0?"nil":'"'+name+'"')
+      +'\nprint(nickname ?? "Guest")',
+      seed%2===0?"Guest":name,[seed%2===0?name:"Guest","nil","It crashes"],
+      "?? uses the default only when the Optional is nil.");
+    case "tuple": case "tuple-labels": case "tuple-destructuring":
+      return q('let job = (title: "iOS Developer", salary: '+(a*10000)+')\nprint(job.salary)',
+        a*10000,["iOS Developer","job","It does not compile"],
+        "Labelled tuple elements are accessed by name: job.salary is "+(a*10000)+".");
+    case "struct": case "value-type": case "property": case "instance":
+      return q("struct Job { var salary: Int }\nvar a = Job(salary: "+(a*10000)+")\nvar b = a\nb.salary = "+(b*10000)+"\nprint(a.salary)",
+        a*10000,[b*10000,"nil","It does not compile"],
+        "Structs are value types: b is an independent copy, so a.salary stays "+(a*10000)+".");
+    case "class": case "reference-type":
+      return q("class Store { var count = 0 }\nlet a = Store()\nlet b = a\nb.count = "+a+"\nprint(a.count)",
+        a,[0,"nil","It does not compile"],
+        "Classes are reference types: a and b point at the same object, so a.count is "+a+".");
+    case "enum": case "enum-cases": case "switch":
+      return q('enum Status { case applied, interview, offer }\nlet s = Status.interview\nswitch s {\ncase .applied: print("Waiting")\ncase .interview: print("Prepare")\ncase .offer: print("Celebrate")\n}',
+        "Prepare",["Waiting","Celebrate","Nothing prints"],
+        "switch runs the case matching the enum value, and the compiler checks every case is handled.");
+    case "array": case "array-indexing":
+      return q('let lines = ["Central", "Northern", "'+city+'"]\nprint(lines[1])',
+        "Northern",["Central",city,"It crashes"],
+        "Indexes start at 0, so lines[1] is the second element, Northern.");
+    case "appending": return q('var lines = ["Central"]\nlines.append("Northern")\nprint(lines.count)',
+        2,[1,3,"It does not compile"],
+        "append adds one element, so count grows from 1 to 2.");
+    case "set": return q("var zones: Set<Int> = [1, "+a+", "+a+", "+b+"]\nprint(zones.count)",
+      (a===1||b===1||a===b)?2:3,[4,1,"It does not compile"],
+      "Sets store unique values only, so the duplicate "+a+" is kept once.");
+    case "dictionary": case "key-value": case "dictionary-lookup": case "dictionary-update":
+      return q('var zones = ["Central": 1, "'+city+'": '+a+']\nprint(zones["'+city+'"] ?? 0)',
+        a,[0,1,"It crashes"],
+        "The lookup finds "+a+"; ?? 0 would only be used if the key were missing.");
+    case "for-in": case "range":
+      return q("var total = 0\nfor n in 1..."+a+" { total += n }\nprint(total)",
+        a*(a+1)/2,[a*a,a,"It does not compile"],
+        "The loop adds 1 through "+a+", giving "+(a*(a+1)/2)+".");
+    case "enumerated": return q('let lines = ["Central", "Northern"]\nfor (index, line) in lines.enumerated() {\n  print(index, line)\n}',
+      "0 Central, then 1 Northern",["1 Central, then 2 Northern","Central, then Northern","It does not compile"],
+      "enumerated() gives index and value together, and indexes start at 0.");
+    case "filter": return q("let salaries = ["+(a*10000)+", 45000, 28000]\nprint(salaries.filter { $0 > 30000 }.count)",
+      (a*10000>30000?2:1),[3,0,"It does not compile"],
+      "filter keeps only salaries above 30000 and returns a new array.");
+    case "map": return q("let yearly = ["+(a*12000)+", 24000]\nprint(yearly.map { $0 / 12 })",
+      "["+(a*1000)+", 2000]",["[24000, 12000]","["+(a*12000)+", 24000]","It does not compile"],
+      "map transforms every element: each yearly salary becomes monthly.");
+    case "sorted": return q("let salaries = [31000, "+(a*10000)+", 45000]\nprint(salaries.sorted().first ?? 0)",
+      Math.min(31000,a*10000,45000),[45000,31000,"It does not compile"],
+      "sorted() returns smallest first, so .first is the minimum salary.");
+    case "closure": return q("let salaries = [24000, "+(a*10000)+"]\nlet good = salaries.filter { salary in salary > 30000 }\nprint(good.count)",
+      a*10000>30000?1:0,[2,a*10000>30000?0:1,"It does not compile"],
+      "The closure is the test filter applies to each element.");
+    case "private": case "access-control": case "encapsulation":
+      return q("struct Account {\n  private var balance = "+(a*100)+"\n}\nlet account = Account()\nprint(account.balance)",
+        "It does not compile — balance is private",[a*100,"0","nil"],
+        "private hides balance inside Account; outside code needs a method you expose.");
+    case "protocol": case "conformance": case "view-body":
+      return q('struct User: Greetable {\n  func greet() -> String { "Hello, '+name+'" }\n}\nprint(User().greet())',
+        "Hello, "+name,["Greetable","It does not compile","nil"],
+        "Conforming to a protocol means providing its requirements — here greet().");
+    default: return null;
+  }
+}
+var CONCEPT_TOKENS={"let-constant":"let","var-variable":"var","if-else":"if","for-in":"for",
+ "filter":"filter","map":"map","sorted":"sorted","guard-let":"guard","private":"private",
+ "public":"public","enum":"enum","switch":"switch","struct":"struct","class":"class",
+ "protocol":"protocol","print":"print","bool":"Bool","string":"String","int":"Int",
+ "nil":"nil","inheritance":"class","optional":"?","force-unwrap":"!","nil-coalescing":"??",
+ "return-values":"return","function-definition":"func","dictionary":"[","array":"[",
+ "set":"Set","tuple":"(","closure":"{","comments":"//","range":"..."};
+function conceptQuestionFrom(cid,siblings,kind,seed){
+  var c=CONCEPTS[cid], name=c[0], def=c[1];
+  function base(type,prompt,correct,wrongs,code,explanation){
+    return {type:type,code:code||"",prompt:prompt,
+      options:shuffledOptions(correct,wrongs,seed),
+      hint:"Hint: think about “"+name+"” from this video. "+def+".",
+      explanation:explanation||(name+" — "+def),conceptId:cid,conceptName:name};
+  }
+  if(kind==="predict"){
+    var v=variantQuestion(cid,seed);
+    if(v) return v;
+    kind="def";
+  }
+  if(kind==="def") return base("Multiple choice","What best describes “"+name+"”?",
+    def,conceptWrongs(cid,siblings,1));
+  if(kind==="fill") return base("Fill in the blank",
+    "Fill in the blank — which concept fits this description? “_____ : "+def+"”",
+    name,conceptWrongs(cid,siblings,0));
+  if(kind==="apply") return base("Apply it",
+    "You need this in your code: "+def.charAt(0).toLowerCase()+def.slice(1)+". Which concept from this video do you reach for?",
+    name,conceptWrongs(cid,siblings,0));
+  if(kind==="mistake") return base("Spot the mistake",
+    "Which is a common mistake with "+name+"?",
+    c[4],conceptWrongs(cid,siblings,4),"",name+" — "+c[2]+" Common mistake: "+c[4]);
+  if(kind==="code") return base("Read the code",
+    "Which concept from this video does this code demonstrate?",
+    name,conceptWrongs(cid,siblings,0),c[3],name+" — "+c[2]);
+  if(kind==="codeblank"){
+    var token=CONCEPT_TOKENS[cid];
+    if(token&&c[3].indexOf(token)!==-1){
+      return base("Fill in the code","Which concept completes this code from the video?",
+        name,conceptWrongs(cid,siblings,0),
+        c[3].replace(token,"_____"),name+" — "+c[2]);
+    }
+    return conceptQuestionFrom(cid,siblings,"apply",seed);
+  }
+  /* true / false, alternating truthful and swapped statements */
+  var truthful=Math.abs(seed)%2===0;
+  var shown=truthful||!siblings.length?def:CONCEPTS[siblings[Math.abs(seed)%siblings.length]][1];
+  if(!truthful&&shown===def) truthful=true;
+  return base("True or false","True or false? “"+name+"” means: "+shown,
+    truthful?"True":"False",[truthful?"False":"True"],"",
+    (truthful?"True. ":"False. ")+name+" — "+def);
+}
+function mandatoryQuestions(item,seedOffset){
+  var vid=item.task.video, concepts=vid.concepts||[];
+  var count=mandatoryQuestionCount(item), seedBase=vid.n*100+(seedOffset||0)*37;
+  var curatedCid=CURATED_CONCEPT[vid.n]||concepts[0];
+  var c=item.task.check;
+  var questions=[{type:"Video check",code:"",prompt:c.prompt,
+    options:shuffledOptions(c.correct,c.wrongs,seedBase+3),
+    hint:"Hint: "+c.hint,explanation:c.explanation,
+    conceptId:curatedCid,conceptName:CONCEPTS[curatedCid]?CONCEPTS[curatedCid][0]:""}];
+  var kinds=["predict","def","code","fill","mistake","tf","apply","codeblank","predict","def"];
+  var used={}; used[c.prompt]=true;
+  var slot=0, guard=0;
+  while(questions.length<count&&guard++<200){
+    var cid=concepts[slot%concepts.length];
+    var siblings=concepts.filter(function(x){return x!==cid;});
+    var kind=kinds[(slot+(seedOffset||0))%kinds.length];
+    var q=conceptQuestionFrom(cid,siblings,kind,seedBase+slot*7+questions.length);
+    if(used[q.prompt]){
+      q=conceptQuestionFrom(cid,siblings,kinds[(slot+3)%kinds.length],seedBase+slot*11+5);
+    }
+    if(!used[q.prompt]){ questions.push(q); used[q.prompt]=true; }
+    slot++;
+  }
+  return questions;
+}
+function bonusQuestionFor(item,index){
+  var concepts=item.task.video.concepts||[];
+  var cid=concepts[index%concepts.length];
+  var siblings=concepts.filter(function(x){return x!==cid;});
+  var kinds=["predict","fill","code","tf","mistake","def","apply","codeblank"];
+  var kind=kinds[Math.floor(index/concepts.length)%kinds.length]||"predict";
+  if(index%3===0) kind="predict";
+  return conceptQuestionFrom(cid,siblings,kind,item.task.video.n*1000+index*13+7);
+}
+function checkQuestionsFor(item){
+  if(item.task.video) return mandatoryQuestions(item,0);
   var s=item.session;
   if(item.ti===0) return [conceptQuestion(item,s-1,"mc")];                    /* Watch: 1 */
   if(item.ti===3) return [conceptQuestion(item,s+2,"tf")];                    /* Recall: 1 */
@@ -2607,7 +3500,11 @@ function passedCheckCount(){
   return Object.keys(state.checks||{}).filter(function(id){
     return state.checks[id]&&state.checks[id].passed&&TASK_INDEX[id]!=null; }).length;
 }
-function totalPoints(){ return bonusCount()*10+passedCheckCount()*2; }
+function bonusQuestionPoints(){
+  return Object.keys(state.bonusQ||{}).reduce(function(a,id){
+    return a+((state.bonusQ[id]&&state.bonusQ[id].correct)||0); },0);
+}
+function totalPoints(){ return bonusCount()*10+passedCheckCount()*2+bonusQuestionPoints(); }
 function syncPoints(){ state.points=totalPoints(); }
 function bonusHTML(module){
   var b=bonusFor(module), done=!!(state.bonus&&state.bonus[module]);
@@ -2618,14 +3515,243 @@ function bonusHTML(module){
     +'" data-bonus="'+module+'" aria-pressed="'+done+'">'
     +(done?"✓ Bonus done — tap to undo":"Complete bonus +"+b.points+" ⭐")+'</button></div></div>';
 }
+
+/* ---------------- Bonus credits wallet + Style shop ----------------
+   Questions beyond the mandatory set are bonus tasks:
+   1 correct bonus answer = 1 credit. No streaks, no multipliers.
+   Mandatory questions earn points only. Credits are spendable on
+   cosmetic website styles (and saved for future features); they can
+   never buy a pass, complete a task or skip watching.
+   The wallet is a ledger of transactions with unique ids. The balance
+   is always derived by summing the ledger, and sync merges ledgers by
+   union on transaction id, so earning or spending can never be
+   double-counted across devices. Owned styles are derived from the
+   spend transactions, so ownership syncs the same way. */
+var STYLE_CATALOG=[
+ {cat:"palette",title:"Colour palettes",note:"Recolour the whole site. Works in both light and dark mode.",items:[
+  {id:"default",name:"Swift Orange (default)",price:0,desc:"The original look.",sw:["#e85d1f","#eef1f6","#141a26"]},
+  {id:"ocean",name:"Ocean",price:20,desc:"Calm blues, like a focused morning by the sea.",sw:["#0077b6","#e6f2f7","#0d2b3a"]},
+  {id:"sunset",name:"Sunset",price:35,desc:"Warm amber and terracotta evenings.",sw:["#d9480f","#fdf0e4","#3a2113"]},
+  {id:"forest",name:"Forest",price:35,desc:"Fresh greens for steady, patient growth.",sw:["#1e7a3c","#e9f4ea","#17301d"]},
+  {id:"royal",name:"Royal Purple",price:50,desc:"Rich purple — for when the code finally compiles.",sw:["#6d28d9","#efeafd","#27154d"]},
+  {id:"mono",name:"Mono",price:50,desc:"Black and white, zero distraction.",sw:["#171717","#f2f2f2","#8a8a8a"]}]},
+ {cat:"accent",title:"Accent colours",note:"Change just the highlight colour, on top of any palette.",items:[
+  {id:"default",name:"Palette accent (default)",price:0,desc:"Use the palette's own accent.",sw:["#e85d1f"]},
+  {id:"teal",name:"Teal accent",price:20,desc:"A cool teal highlight.",sw:["#0f766e"]},
+  {id:"violet",name:"Violet accent",price:20,desc:"A bright violet highlight.",sw:["#7c3aed"]},
+  {id:"gold",name:"Gold accent",price:35,desc:"A winner's gold highlight.",sw:["#a16207"]},
+  {id:"rose",name:"Rose accent",price:35,desc:"A warm rose highlight.",sw:["#be185d"]}]},
+ {cat:"font",title:"Fonts",note:"Change the typeface across the whole site.",items:[
+  {id:"default",name:"Clean sans (default)",price:0,desc:"The original readable sans.",sample:"Aa"},
+  {id:"rounded",name:"Rounded & friendly",price:20,desc:"Soft rounded letterforms.",sample:"Aa",font:"ui-rounded,'SF Pro Rounded',system-ui,sans-serif"},
+  {id:"serif",name:"Classic serif",price:35,desc:"Book-like reading for long sessions.",sample:"Aa",font:"Georgia,'Times New Roman',serif"},
+  {id:"mono",name:"Code mono",price:50,desc:"Everything looks like code. For the committed.",sample:"Aa",font:"ui-monospace,Menlo,Consolas,monospace"}]},
+ {cat:"cards",title:"Card styles & pattern",note:"Reshape the cards, or add a subtle dot pattern behind everything.",items:[
+  {id:"default",name:"Standard cards (default)",price:0,desc:"The original cards.",sample:"▭"},
+  {id:"soft",name:"Soft & round",price:20,desc:"Rounder corners with a gentle shadow.",sample:"◠"},
+  {id:"outline",name:"Sharp outline",price:35,desc:"Crisp corners and bold borders.",sample:"▢"},
+  {id:"pattern",name:"Dot pattern",price:50,desc:"A subtle dot grid behind the whole site.",sample:"⁚"}]},
+ {cat:"flair",title:"Name flair",note:"A small badge beside your study-plan name in the header.",items:[
+  {id:"default",name:"No flair (default)",price:0,desc:"Just your name.",sample:"—"},
+  {id:"star",name:"Star flair",price:20,desc:"⭐ beside your name.",sample:"⭐"},
+  {id:"crown",name:"Crown flair",price:35,desc:"👑 beside your name.",sample:"👑"},
+  {id:"rocket",name:"Rocket flair",price:50,desc:"🚀 beside your name — rapid advancement.",sample:"🚀"}]}
+];
+var FLAIR_ICONS={star:"⭐ ",crown:"👑 ",rocket:"🚀 "};
+function styleItem(cat,id){
+  for(var i=0;i<STYLE_CATALOG.length;i++) if(STYLE_CATALOG[i].cat===cat)
+    for(var j=0;j<STYLE_CATALOG[i].items.length;j++)
+      if(STYLE_CATALOG[i].items[j].id===id) return STYLE_CATALOG[i].items[j];
+  return null;
+}
+function creditLedger(){ return (state.wallet&&state.wallet.ledger)||[]; }
+function creditBalance(){
+  return creditLedger().reduce(function(a,tx){ return a+tx.amount; },0);
+}
+function creditTotals(){
+  var earned=0,spent=0;
+  creditLedger().forEach(function(tx){ if(tx.amount>0) earned+=tx.amount; else spent-=tx.amount; });
+  return {earned:earned,spent:spent};
+}
+var txCounter=0;
+function addCreditTx(amount,label,ref){
+  if(!state.wallet||!Array.isArray(state.wallet.ledger)) state.wallet={ledger:[]};
+  var tx={id:"tx-"+Date.now().toString(36)+"-"+(++txCounter).toString(36)
+      +"-"+Math.floor(Math.random()*1e9).toString(36),
+    at:nowISO(),kind:amount>0?"earn":"spend",amount:amount,label:label,ref:ref||""};
+  state.wallet.ledger.push(tx);
+  return tx;
+}
+function ownsStyle(cat,id){
+  if(id==="default") return true;
+  var ref=cat+":"+id;
+  return creditLedger().some(function(tx){ return tx.amount<0&&tx.ref===ref; });
+}
+function activeStylePrefs(){
+  var raw=state.stylePrefs||{}, out={};
+  STYLE_CATALOG.forEach(function(group){
+    var id=raw[group.cat];
+    out[group.cat]=(id&&styleItem(group.cat,id)&&ownsStyle(group.cat,id))?id:"default";
+  });
+  return out;
+}
+function flairIcon(prefs){ return FLAIR_ICONS[prefs.flair]||""; }
+var stylePreview=null; /* {cat,id} while previewing, never saved */
+function applyStyleAttrs(prefs){
+  var root=document.documentElement;
+  ["palette","accent","font","cards","flair"].forEach(function(k){
+    root.setAttribute("data-"+k,prefs[k]||"default");
+  });
+  var brand=$("brandName");
+  if(brand) brand.textContent=flairIcon(prefs)+siteTitle();
+}
+function applyActiveStyles(){
+  var prefs=activeStylePrefs();
+  applyStyleAttrs(prefs);
+  try{ localStorage.setItem("swift-style",JSON.stringify(prefs)); }catch(e){}
+}
+function setActiveStyle(cat,id){
+  if(!state.stylePrefs||typeof state.stylePrefs!=="object") state.stylePrefs={};
+  state.stylePrefs[cat]=id;
+  state.stylePrefs.updatedAt=nowISO();
+  stylePreview=null;
+  applyActiveStyles();
+  touch(); rerender();
+}
+function updateWalletUI(){
+  var bal=creditBalance();
+  var pill=$("walletPill"); if(pill) pill.textContent="🪙 "+bal;
+  var hero=$("stCredits"); if(hero) hero.textContent="🪙 "+bal;
+  var big=$("walletBalance"); if(big) big.textContent="🪙 "+bal;
+}
+function shopMessage(text,kind){
+  var el=$("shopMsg"); if(!el) return;
+  el.textContent=text||""; el.className="msg"+(text?" show "+(kind||""):"");
+}
+function buyStyle(cat,id){
+  var item=styleItem(cat,id); if(!item) return;
+  if(ownsStyle(cat,id)){ setActiveStyle(cat,id);
+    shopMessage(item.name+" is now in use — switching owned styles is always free.","ok"); return; }
+  var bal=creditBalance();
+  if(bal<item.price){
+    shopMessage("Not enough credits yet: "+item.name+" costs 🪙 "+item.price
+      +" and you have 🪙 "+bal+" — you need "+(item.price-bal)+" more. "
+      +"Earn them with bonus questions: pass a video check, tap “Bonus questions”, "
+      +"1 correct bonus answer = 1 credit.","err");
+    return;
+  }
+  addCreditTx(-item.price,"Unlocked "+item.name,cat+":"+id);
+  setActiveStyle(cat,id);
+  shopMessage("Unlocked and applied: "+item.name+" for 🪙 "+item.price
+    +". It is yours forever — switch back any time for free. Balance: 🪙 "+creditBalance()+".","ok");
+}
+function previewStyle(cat,id){
+  var item=styleItem(cat,id); if(!item) return;
+  stylePreview={cat:cat,id:id};
+  var prefs=activeStylePrefs(); prefs[cat]=id;
+  applyStyleAttrs(prefs);
+  renderShop();
+  var bar=$("previewBar");
+  if(bar){ bar.classList.remove("hidden");
+    $("previewText").innerHTML="<b>Previewing "+esc(item.name)+"</b> — this is only a preview, nothing is saved or spent. "
+      +(ownsStyle(cat,id)?"Tap “Use this style” to keep it.":"Tap “Unlock” on its card to keep it for 🪙 "+item.price+".");
+    bar.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+function cancelStylePreview(){
+  if(!stylePreview) return;
+  stylePreview=null;
+  applyActiveStyles();
+  var bar=$("previewBar"); if(bar) bar.classList.add("hidden");
+  renderShop();
+}
+function renderShop(){
+  var catalog=$("shopCatalog"); if(!catalog) return;
+  updateWalletUI();
+  var totals=creditTotals(), bal=creditBalance();
+  $("walletSummary").innerHTML="Earned so far: <b>🪙 "+totals.earned+"</b> · Spent: <b>🪙 "+totals.spent
+    +"</b><br>⭐ "+totalPoints()+" points (achievement — never spent)"
+    +"<br><span class=\"muted\">Save credits for future features, or spend them below.</span>";
+  var ledger=creditLedger().slice().reverse();
+  $("ledgerEmpty").style.display=ledger.length?"none":"";
+  $("ledgerList").innerHTML=ledger.slice(0,30).map(function(tx){
+    var when=tx.at?new Date(tx.at).toLocaleString("en-GB",
+      {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+    return '<li><div>'+esc(tx.label||(tx.amount>0?"Credits earned":"Credits spent"))
+      +(when?'<small>'+esc(when)+'</small>':"")+'</div>'
+      +'<span class="amt '+(tx.amount>0?"plus":"minus")+'">'
+      +(tx.amount>0?"+":"−")+"🪙 "+Math.abs(tx.amount)+"</span></li>";
+  }).join("")
+    +(ledger.length>30?'<li class="small muted">…and '+(ledger.length-30)+' earlier entries, all kept in your synced wallet.</li>':"");
+  if(!stylePreview){ var pbar=$("previewBar"); if(pbar) pbar.classList.add("hidden"); }
+  var prefs=activeStylePrefs();
+  catalog.innerHTML=STYLE_CATALOG.map(function(group){
+    return '<h3 style="margin:22px 0 4px">'+esc(group.title)+'</h3>'
+      +'<p class="small muted" style="margin:0">'+esc(group.note)+'</p>'
+      +'<div class="shop-grid">'+group.items.map(function(item){
+        var owned=ownsStyle(group.cat,item.id), active=prefs[group.cat]===item.id;
+        var previewing=stylePreview&&stylePreview.cat===group.cat&&stylePreview.id===item.id;
+        var sample=item.sw
+          ? item.sw.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("")
+          : '<span'+(item.font?' style="font-family:'+item.font+'"':"")+'>'+esc(item.sample||"Aa")+"</span>";
+        var priceLine=active?'<span class="owned-tag">In use ✓</span>'
+          :owned?'<span class="owned-tag">Owned — switch free</span>'
+          :'<span class="price-tag">🪙 '+item.price+" credits</span>"
+            +(bal<item.price?' <span class="small muted">(need '+(item.price-bal)+' more)</span>':"");
+        return '<div class="shop-item'+(active?" active-item":"")+'">'
+          +'<div class="shop-preview" aria-hidden="true">'+sample+"</div>"
+          +"<h4>"+esc(item.name)+"</h4><p>"+esc(item.desc)+"</p>"
+          +'<p>'+priceLine+"</p>"
+          +'<div class="shop-actions">'
+          +'<button type="button" class="btn secondary" data-style-preview="'+group.cat+":"+item.id+'"'
+          +(previewing?" disabled":"")+">"+(previewing?"Previewing…":"Preview")+"</button>"
+          +(active
+            ? '<button type="button" class="btn" disabled>In use ✓</button>'
+            : owned
+              ? '<button type="button" class="btn" data-style-buy="'+group.cat+":"+item.id+'">Use this style</button>'
+              : '<button type="button" class="btn" data-style-buy="'+group.cat+":"+item.id+'">Unlock 🪙 '+item.price+"</button>")
+          +"</div></div>";
+      }).join("")+"</div>";
+  }).join("");
+}
+(function initShop(){
+  document.addEventListener("click",function(ev){
+    var prev=ev.target.closest("[data-style-preview]");
+    if(prev){ var pp=prev.getAttribute("data-style-preview").split(":");
+      previewStyle(pp[0],pp[1]); return; }
+    var buy=ev.target.closest("[data-style-buy]");
+    if(buy){ var bp=buy.getAttribute("data-style-buy").split(":");
+      buyStyle(bp[0],bp[1]); return; }
+  });
+  var pill=$("walletPill");
+  if(pill) pill.addEventListener("click",function(){ showView("shop"); });
+  var go=$("goShopBtn");
+  if(go) go.addEventListener("click",function(){ showView("shop"); });
+  var exit=$("previewExitBtn");
+  if(exit) exit.addEventListener("click",cancelStylePreview);
+  applyActiveStyles(); /* catalog is defined by now; head script pre-applied it */
+})();
+
 function completeTask(id){
   state.done[id]=true; state.doneAt[id]=nowISO(); delete state.deletedTasks[id];
   var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
   syncPoints(); touch(); rerender(); reopenAround(id);
 }
 var currentCheck=null;
-function openCheck(item){
-  currentCheck={item:item,questions:checkQuestionsFor(item),qi:0,wrong:0,assisted:false};
+function openCheck(item,seedOffset){
+  var isVideo=!!item.task.video;
+  currentCheck={item:item,mode:isVideo?"mandatory":"legacy",
+    questions:isVideo?mandatoryQuestions(item,seedOffset||0):checkQuestionsFor(item),
+    qi:0,wrong:0,assisted:false,seedOffset:seedOffset||0,
+    firstTryCorrect:0,answered:[],bonusIndex:0,bonusCorrect:0,bonusAnswered:0,
+    bonusCredits:0,bonusReturn:null,results:null};
+  $("checkOverlay").classList.remove("hidden");
+  renderCheckQuestion();
+}
+function openBonus(item){
+  currentCheck={item:item,mode:"bonus",questions:[bonusQuestionFor(item,0)],
+    qi:0,wrong:0,assisted:false,seedOffset:0,firstTryCorrect:0,answered:[],
+    bonusIndex:0,bonusCorrect:0,bonusAnswered:0,bonusCredits:0,bonusReturn:"close",results:null};
   $("checkOverlay").classList.remove("hidden");
   renderCheckQuestion();
 }
@@ -2633,13 +3759,35 @@ function closeCheck(){ currentCheck=null; $("checkOverlay").classList.add("hidde
 function renderCheckQuestion(){
   var c=currentCheck, q=c.questions[c.qi];
   c.wrong=0;
-  $("checkStepLabel").textContent="Quick check · question "+(c.qi+1)+" of "+c.questions.length+" · "+q.type;
+  $("checkResults").classList.add("hidden"); $("checkResults").innerHTML="";
+  $("checkPrompt").classList.remove("hidden"); $("checkOpts").classList.remove("hidden");
+  if(c.mode==="mandatory"){
+    $("checkStepLabel").textContent="Mandatory question "+(c.qi+1)+" of "+c.questions.length
+      +" · "+(q.conceptName||"")+" · "+q.type;
+    $("checkTitle").textContent=c.questions.length+" questions — Swift Basics #"+c.item.task.video.n;
+    $("checkTaskLine").textContent="Basics · Swift Basics #"+c.item.task.video.n+" · watched ✓ · "
+      +"Every question is about this video's concepts only: "
+      +(c.item.task.video.concepts||[]).map(function(cid){return CONCEPTS[cid][0];}).join(", ")
+      +". Score 50% or more (first-try answers) to complete. Wrong answers give a hint, then the reason — no penalty for trying.";
+    $("checkCancel").textContent="Not yet";
+  }else if(c.mode==="bonus"){
+    $("checkStepLabel").textContent="Bonus round · question "+(c.bonusIndex+1)
+      +" · "+(q.conceptName||"")+" · "+q.type
+      +" · 🪙 "+c.bonusCredits+" credits earned this round";
+    $("checkTitle").textContent="🪙 Bonus round — as many as you want";
+    $("checkTaskLine").textContent="Optional bonus questions on this video's concepts only. "
+      +"1 correct bonus answer = 1 ⭐ point and 1 🪙 credit to spend in the Style shop. "
+      +"Your balance: 🪙 "+creditBalance()
+      +". Stop any time — bonus never blocks your progress.";
+    $("checkCancel").textContent="Stop bonus round";
+  }else{
+    $("checkStepLabel").textContent="Quick check · question "+(c.qi+1)+" of "+c.questions.length+" · "+q.type;
+    $("checkTitle").textContent=c.item.task.kind+" check";
+    $("checkTaskLine").textContent="Module "+c.item.module+" · "+WEEKS[c.item.module-1][0]
+      +" — pass this to tick off “"+c.item.task.title+"”. Wrong answers just give you a hint; no penalty.";
+    $("checkCancel").textContent="Not yet";
+  }
   $("checkDiff").textContent=difficultyFor(c.item.module);
-  $("checkTitle").textContent=c.item.task.kind+" check";
-  $("checkTaskLine").textContent=(c.item.task.video
-      ?"Basics · Swift Basics #"+c.item.task.video.n+" · watched ✓"
-      :"Module "+c.item.module+" · "+WEEKS[c.item.module-1][0])
-    +" — pass this to tick off “"+c.item.task.title+"”. Wrong answers just give you a hint; no penalty.";
   $("checkPrompt").textContent=q.prompt;
   var code=$("checkCode");
   code.textContent=q.code||""; code.classList.toggle("hidden",!q.code);
@@ -2656,17 +3804,46 @@ function recordCheckAttempt(id,passed,assisted){
     if(assisted) state.checks[id].assisted=true; }
   syncPoints(); touch();
 }
+function awardBonusPoint(item){
+  var id=item.id;
+  if(!state.bonusQ[id]) state.bonusQ[id]={correct:0,answered:0};
+  state.bonusQ[id].correct=(state.bonusQ[id].correct||0)+1;
+  state.bonusQ[id].answered=(state.bonusQ[id].answered||0)+1;
+  state.bonusQ[id].updatedAt=nowISO();
+  var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+  /* Bonus questions earn spendable credits (mandatory questions do not).
+     1 correct bonus answer = 1 credit. No streaks, no multipliers. */
+  var where=item.task.title;
+  addCreditTx(1,"Bonus question correct — "+where,"bonus:"+id);
+  syncPoints(); touch();
+  var pts=$("stPoints"); if(pts) pts.textContent="⭐ "+totalPoints();
+  updateWalletUI();
+  return {earned:1};
+}
 function checkAnswered(optIdx,btn){
   var c=currentCheck; if(!c) return;
   var q=c.questions[c.qi], opt=q.options[optIdx];
   var fb=$("checkFeedback"), cont=$("checkContinue");
   if(opt.correct){
+    var firstTry=c.wrong===0;
     btn.classList.add("correct");
     Array.prototype.forEach.call($("checkOpts").children,function(b){ b.disabled=true; });
     recordCheckAttempt(c.item.id,false,false);
+    if(c.mode==="mandatory"){
+      if(firstTry) c.firstTryCorrect++;
+      c.answered.push({q:q,firstTry:firstTry,chosen:opt.text});
+    }else if(c.mode==="bonus"){
+      c.bonusAnswered++; c.bonusCorrect++;
+      var award=awardBonusPoint(c.item); c.bonusCredits+=award.earned;
+      c.lastAward=award;
+    }
     fb.className="check-feedback show good";
-    fb.innerHTML="<b>Correct — nicely done.</b> "+esc(q.explanation);
-    cont.textContent=c.qi+1<c.questions.length?"Next question":"Mark task complete ✓";
+    fb.innerHTML="<b>Correct"+(c.mode==="bonus"
+        ?" — +1 ⭐ point · +1 🪙 credit · balance 🪙 "+creditBalance()
+        :"")+" — nicely done.</b> "+esc(q.explanation);
+    cont.textContent=c.mode==="bonus"?"Next bonus question"
+      :c.qi+1<c.questions.length?"Next question"
+      :c.mode==="mandatory"?"See my score":"Mark task complete ✓";
     cont.classList.remove("hidden"); cont.focus();
     return;
   }
@@ -2678,36 +3855,570 @@ function checkAnswered(optIdx,btn){
     Array.prototype.forEach.call($("checkOpts").children,function(b,i){
       b.disabled=true; if(q.options[i].correct) b.classList.add("correct");
     });
+    if(c.mode==="mandatory") c.answered.push({q:q,firstTry:false,chosen:opt.text});
+    if(c.mode==="bonus"){ c.bonusAnswered++;
+      if(!state.bonusQ[c.item.id]) state.bonusQ[c.item.id]={correct:0,answered:0};
+      state.bonusQ[c.item.id].answered++; state.bonusQ[c.item.id].updatedAt=nowISO(); touch(); }
     fb.className="check-feedback show hint";
-    fb.innerHTML="<b>No stress — here's the idea:</b> "+esc(q.explanation)
-      +" Read it, make sure it clicks, then continue. You'll meet this again in the module quiz.";
-    cont.textContent=c.qi+1<c.questions.length?"Got it — next question":"Got it — mark complete ✓";
+    fb.innerHTML="<b>No stress — here's the reason:</b> "+esc(q.explanation)
+      +(q.conceptId?' <button type="button" class="btn secondary" data-result-action="review" data-concept="'
+        +esc(q.conceptId)+'" style="padding:6px 12px">Recap: '+esc(q.conceptName||"")+"</button>":"")
+      +" Read it, make sure it clicks, then continue.";
+    cont.textContent=c.mode==="bonus"?"Next bonus question"
+      :c.qi+1<c.questions.length?"Got it — next question"
+      :c.mode==="mandatory"?"Got it — see my score":"Got it — mark complete ✓";
     cont.classList.remove("hidden"); cont.focus();
   }else{
     fb.className="check-feedback show hint";
     fb.innerHTML="<b>Not quite — try again.</b> "+esc(q.hint);
   }
 }
+function showCheckResults(){
+  var c=currentCheck, item=c.item, id=item.id;
+  if(!c.results){
+    var total=c.questions.length;
+    var pct=Math.round(c.firstTryCorrect/total*100);
+    if(!state.checks[id]) state.checks[id]={passed:false,attempts:0};
+    var chk=state.checks[id];
+    var prevBest=(typeof chk.bestScore==="number")?chk.bestScore:null;
+    var wasPassed=!!chk.passed;
+    chk.runs=(chk.runs||0)+1;
+    chk.lastScore=pct; chk.lastAt=nowISO();
+    if(prevBest==null||pct>prevBest) chk.bestScore=pct;
+    var prevTarget=chk.targetPct||50;
+    if(pct>=50){
+      chk.passed=true; chk.passedAt=nowISO();
+      if(c.assisted) chk.assisted=true;
+      chk.targetPct=Math.min(90,Math.max(prevTarget,Math.floor(pct/10)*10));
+    }
+    c.results={pct:pct,total:total,correct:c.firstTryCorrect,prevBest:prevBest,
+      wasPassed:wasPassed,passed:pct>=50||wasPassed,target:chk.targetPct||50,
+      wrong:c.answered.filter(function(a){return !a.firstTry;})};
+    syncPoints(); touch(); refreshVideoPanel(id);
+  }
+  var r=c.results, name=prettyName(getSettings().displayName);
+  $("checkStepLabel").textContent="Your score · Swift Basics #"+item.task.video.n;
+  $("checkTitle").textContent=r.passed?"Check passed 🎉":"Keep going — retake when ready";
+  $("checkTaskLine").textContent="Mandatory questions for “"+item.task.title+"” — this video's concepts only.";
+  $("checkPrompt").classList.add("hidden"); $("checkCode").classList.add("hidden");
+  $("checkOpts").classList.add("hidden"); $("checkOpts").innerHTML="";
+  $("checkFeedback").className="check-feedback"; $("checkFeedback").innerHTML="";
+  $("checkContinue").classList.add("hidden");
+  $("checkCancel").textContent="Close";
+  var headline;
+  if(r.prevBest!=null&&r.pct>r.prevBest)
+    headline="<b>You did better than before"+(name?", "+esc(name):"")+" — "+r.prevBest+"% → "+r.pct
+      +"%. You can do it now!</b> Your personal pass target rises to "+r.target+"% for next time.";
+  else if(r.pct>=80) headline="<b>Excellent"+(name?", "+esc(name):"")+" — that video's concepts are sticking.</b>";
+  else if(r.pct>=50) headline="<b>Passed.</b> Review the reasons below, then try the bonus round to lock it in.";
+  else headline="<b>Below 50% — please retake.</b> Read the reasons below, recap the concepts, then retake with fresh variant questions. No penalty, and your watch progress is saved.";
+  var wrongHtml=r.wrong.length
+    ?'<h3>Review these ('+r.wrong.length+')</h3><ul class="wrong-list">'
+      +r.wrong.map(function(a){
+        return "<li><b>"+esc(a.q.conceptName||"")+"</b> — "+esc(a.q.prompt)
+          +"<br><span class=\"muted\">Reason:</span> "+esc(a.q.explanation)
+          +(a.q.conceptId?' <button type="button" class="btn secondary" data-result-action="review" data-concept="'
+            +esc(a.q.conceptId)+'" style="padding:6px 12px">Recap card</button>':"")
+          +"</li>"; }).join("")+"</ul>"
+    :"<p><b>Every question correct first try.</b> Bonus round?</p>";
+  var box=$("checkResults");
+  box.classList.remove("hidden");
+  box.innerHTML='<div class="score-big">'+r.correct+" / "+r.total+" · "+r.pct+"%</div>"
+    +"<p>"+headline+"</p>"
+    +(r.prevBest!=null?"<p class=\"small muted\">Previous best: "+r.prevBest+"% · Best now: "
+      +Math.max(r.prevBest,r.pct)+"% · Pass mark: 50%</p>":"<p class=\"small muted\">Pass mark: 50% · first-try answers count</p>")
+    +wrongHtml
+    +'<div class="row" style="margin-top:14px">'
+    +(r.passed?'<button type="button" class="btn" data-result-action="finish">Finish — mark task complete ✓</button>'
+              :'<button type="button" class="btn" data-result-action="retake">Retake the '+r.total+' questions</button>')
+    +'<button type="button" class="btn secondary" data-result-action="bonus">🪙 Bonus round — earn credits</button>'
+    +(r.passed?'<button type="button" class="btn ghost" data-result-action="retake">Retake to beat my best</button>':"")
+    +"</div>"
+    +(c.bonusAnswered?"<p class=\"small muted\">Bonus round so far: "+c.bonusCorrect+" ⭐ points and 🪙 "
+      +c.bonusCredits+" credits from "+c.bonusAnswered+" bonus questions. Balance: 🪙 "+creditBalance()
+      +" — spend credits in the Style shop, or save them for future features.</p>"
+      :"<p class=\"small muted\">Mandatory questions earn ⭐ points. Go beyond them: the bonus round earns 🪙 credits for the Style shop.</p>");
+}
+function stopBonusRound(){
+  var c=currentCheck; if(!c) return;
+  if(c.bonusReturn==="results"&&c.results){ c.mode="mandatory"; showCheckResults(); return; }
+  closeCheck(); refreshStats(); updateHero(); renderShop();
+}
 (function initCheck(){
   $("checkOpts").addEventListener("click",function(ev){
     var b=ev.target.closest("[data-check-opt]");
     if(b&&!b.disabled) checkAnswered(Number(b.getAttribute("data-check-opt")),b);
   });
+  $("checkResults").addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-result-action]"); if(!b||!currentCheck) return;
+    var action=b.getAttribute("data-result-action"), c=currentCheck;
+    if(action==="finish"){
+      var id=c.item.id;
+      if(c.item.task.video&&!videoWatched(id)){ closeCheck(); return; }
+      closeCheck(); completeTask(id);
+    }else if(action==="retake"){
+      openCheck(c.item,(c.seedOffset||0)+1);
+    }else if(action==="bonus"){
+      c.mode="bonus"; c.bonusReturn="results"; c.bonusIndex=0;
+      c.bonusCorrect=0; c.bonusAnswered=0; c.bonusCredits=0;
+      c.questions=[bonusQuestionFor(c.item,0)]; c.qi=0;
+      renderCheckQuestion();
+    }else if(action==="review"){
+      var cid=b.getAttribute("data-concept");
+      closeCheck();
+      if(typeof openRecapConcept==="function") openRecapConcept(cid);
+    }
+  });
+  $("checkFeedback").addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-result-action='review']");
+    if(b){ closeCheck(); if(typeof openRecapConcept==="function") openRecapConcept(b.getAttribute("data-concept")); }
+  });
   $("checkContinue").addEventListener("click",function(){
     var c=currentCheck; if(!c) return;
+    if(c.mode==="bonus"){
+      c.bonusIndex++;
+      c.questions=[bonusQuestionFor(c.item,c.bonusIndex)]; c.qi=0;
+      renderCheckQuestion(); return;
+    }
     if(c.qi+1<c.questions.length){ c.qi++; renderCheckQuestion(); return; }
+    if(c.mode==="mandatory"){ showCheckResults(); return; }
     var id=c.item.id, assisted=c.assisted;
-    if(c.item.task.video&&!videoWatched(id)){ closeCheck(); return; }
     if(!state.checks[id]) state.checks[id]={passed:false,attempts:0};
     state.checks[id].passed=true; state.checks[id].passedAt=nowISO();
     if(assisted) state.checks[id].assisted=true;
     closeCheck();
     completeTask(id);
   });
-  $("checkClose").addEventListener("click",closeCheck);
-  $("checkCancel").addEventListener("click",closeCheck);
+  $("checkClose").addEventListener("click",function(){
+    if(currentCheck&&currentCheck.mode==="bonus") stopBonusRound(); else closeCheck();
+  });
+  $("checkCancel").addEventListener("click",function(){
+    if(currentCheck&&currentCheck.mode==="bonus") stopBonusRound(); else closeCheck();
+  });
   document.addEventListener("keydown",function(ev){
     if(ev.key==="Escape"&&!$("checkOverlay").classList.contains("hidden")) closeCheck();
+  });
+})();
+
+/* ---------------- Recap library + Help me (Version 2.1) ----------------
+   Recap cards are built from the same concept library that powers the
+   video questions, plus every module's concepts. Help me answers from
+   that built-in knowledge base: instant, free, offline, and honestly not
+   a live AI model. Chats, reviewed marks and bonus points live in state,
+   so they save locally and sync through Google Drive. */
+var recapCache=null;
+function recapConcepts(){
+  if(recapCache) return recapCache;
+  var list=[];
+  Object.keys(CONCEPTS).forEach(function(cid){
+    var c=CONCEPTS[cid], videoN=null;
+    Object.keys(VIDEO_CONCEPTS).forEach(function(n){
+      if(videoN==null&&VIDEO_CONCEPTS[n].indexOf(cid)!==-1) videoN=Number(n);
+    });
+    list.push({id:cid,name:c[0],def:c[1],summary:c[2],code:c[3],mistake:c[4],
+      keywords:c[5],level:"basics",module:1,videoN:videoN,
+      taskId:videoN==null?null:"sb-"+videoN,
+      source:videoN==null?"Basics":"Swift Basics #"+videoN});
+  });
+  WEEKS.forEach(function(week,wi){
+    var m=wi+1;
+    week[5].forEach(function(concept,i){
+      list.push({id:"m"+m+"-"+i,name:concept[0],def:concept[1],summary:concept[1],
+        code:CHECK_BANK[m-1][0],mistake:CHECK_BANK[m-1][4],
+        keywords:(concept[0]+" "+week[0]+" "+week[4].map(function(s){return s[0];}).join(" ")).toLowerCase(),
+        level:LEVELS[levelIndexForModule(m)].key,module:m,videoN:null,
+        taskId:m===1?"1-1-1":m+"-1-0",
+        source:"Module "+m+" · "+week[0]});
+    });
+  });
+  recapCache=list;
+  return list;
+}
+function recapConceptById(id){
+  var list=recapConcepts();
+  for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i];
+  return null;
+}
+function gotoTask(taskId){
+  var item=ALL_TASKS[TASK_INDEX[taskId]];
+  if(!item) return;
+  var goalList=tasksUpToLevel(getSettings().goalLevel);
+  if(goalList.indexOf(item)===-1){
+    var empty=$("recapEmpty");
+    showView("recap");
+    empty.style.display="block";
+    empty.innerHTML="That lesson is in <b>"+esc(levelByKey(item.level).name)
+      +"</b>, beyond your current goal (<b>"+esc(levelByKey(getSettings().goalLevel).name)
+      +"</b>). Change your goal in <b>My plan</b> whenever you are ready — your progress is never lost.";
+    empty.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  showView("home");
+  var wk=$("week-"+planWeekForTaskId(taskId));
+  if(wk) wk.classList.add("open");
+  setTimeout(function(){
+    var panel=$("video-panel-"+taskId);
+    var el=panel||document.querySelector('[data-task="'+taskId+'"]');
+    if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+  },60);
+}
+function renderRecap(){
+  var grid=$("recapGrid"); if(!grid) return;
+  var q=($("recapSearch").value||"").trim().toLowerCase();
+  var level=$("recapLevel").value, module=$("recapModule").value;
+  var reviewed=Object.keys(state.recap||{}).length;
+  var matches=recapConcepts().filter(function(c){
+    if(level!=="all"&&c.level!==level) return false;
+    if(module!=="all"&&String(c.module)!==module) return false;
+    if(!q) return true;
+    var hay=(c.name+" "+c.def+" "+c.summary+" "+c.keywords+" "+c.source).toLowerCase();
+    return q.split(/\s+/).every(function(w){return hay.indexOf(w)!==-1;});
+  });
+  $("recapCount").textContent=matches.length+" concept"+(matches.length===1?"":"s")
+    +" shown · "+reviewed+" marked reviewed · search, filter, test yourself, jump back to the exact lesson.";
+  $("recapEmpty").style.display=matches.length?"none":"block";
+  if(!matches.length) $("recapEmpty").textContent="No concepts match that search yet. Try a shorter keyword — for example “optional”, “loop” or “struct” — or ask in Help me.";
+  grid.innerHTML=matches.slice(0,72).map(function(c){
+    var done=!!(state.recap&&state.recap[c.id]);
+    return '<article class="recap-card'+(done?" reviewed":"")+'" id="recap-card-'+esc(c.id)+'">'
+      +'<h3>'+esc(c.name)+(done?' <span class="chip check">✓ Reviewed</span>':"")+'</h3>'
+      +'<div class="chips"><span class="chip module">'+esc(levelByKey(c.level).name)+'</span>'
+      +'<span class="chip">'+esc(c.source)+'</span></div>'
+      +'<p>'+esc(c.summary)+'</p>'
+      +'<div class="check-code">'+esc(c.code)+'</div>'
+      +'<div class="recap-mistake"><b>Common mistake:</b> '+esc(c.mistake)+'</div>'
+      +'<div class="recap-actions">'
+      +(c.taskId?'<button type="button" class="btn secondary" data-recap-goto="'+esc(c.taskId)+'">'
+        +(c.videoN!=null?"▶ Watch Swift Basics #"+c.videoN:"Go to Module "+c.module)+'</button>':"")
+      +'<button type="button" class="btn secondary" data-recap-test="'+esc(c.id)+'">Test me</button>'
+      +'<button type="button" class="btn '+(done?"secondary":"ghost")+'" data-recap-reviewed="'+esc(c.id)
+      +'" aria-pressed="'+done+'">'+(done?"✓ Reviewed — undo":"Mark reviewed")+'</button>'
+      +'</div><div class="recap-test hidden" id="recap-test-'+esc(c.id)+'"></div></article>';
+  }).join("")
+  +(matches.length>72?'<p class="small muted">Showing the first 72 — refine your search or filter to see the rest.</p>':"");
+}
+function openRecapConcept(cid){
+  var c=recapConceptById(cid);
+  showView("recap");
+  if(c){
+    $("recapLevel").value=c.level;
+    $("recapModule").value="all";
+    $("recapSearch").value=c.name;
+  }
+  renderRecap();
+  setTimeout(function(){
+    var el=$("recap-card-"+cid);
+    if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+  },60);
+}
+function recapTestQuestion(c){
+  if(CONCEPTS[c.id]){
+    var siblings=(VIDEO_CONCEPTS[c.videoN]||[]).filter(function(x){return x!==c.id;});
+    var kinds=["predict","def","fill","code","mistake"];
+    var seed=c.id.length*7+new Date().getDate();
+    return conceptQuestionFrom(c.id,siblings,kinds[seed%kinds.length],seed);
+  }
+  var week=WEEKS[c.module-1], idx=Number(c.id.split("-")[1]);
+  var others=week[5].filter(function(x,i){return i!==idx;});
+  return {type:"Multiple choice",code:"",prompt:"What best describes “"+c.name+"”?",
+    options:shuffledOptions(c.def,others.map(function(x){return x[1];}),c.module*13+idx),
+    hint:"Hint: think back to Module "+c.module+" ("+week[0]+").",
+    explanation:c.name+" — "+c.def,conceptId:c.id,conceptName:c.name};
+}
+(function initRecap(){
+  var sel=$("recapModule");
+  WEEKS.forEach(function(week,i){
+    var o=document.createElement("option");
+    o.value=String(i+1); o.textContent="Module "+(i+1)+" · "+week[0];
+    sel.appendChild(o);
+  });
+  $("recapLevel").value=getSettings().goalLevel;
+  ["recapSearch","recapLevel","recapModule"].forEach(function(id){
+    $(id).addEventListener("input",renderRecap);
+    $(id).addEventListener("change",renderRecap);
+  });
+  document.addEventListener("click",function(ev){
+    var go=ev.target.closest("[data-recap-goto]");
+    if(go){ gotoTask(go.getAttribute("data-recap-goto")); return; }
+    var rev=ev.target.closest("[data-recap-reviewed]");
+    if(rev){
+      var rid=rev.getAttribute("data-recap-reviewed");
+      if(state.recap[rid]) delete state.recap[rid]; else state.recap[rid]=nowISO();
+      var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+      touch(); renderRecap(); return;
+    }
+    var test=ev.target.closest("[data-recap-test]");
+    if(test){
+      var cid=test.getAttribute("data-recap-test"), c=recapConceptById(cid);
+      var box=$("recap-test-"+cid); if(!c||!box) return;
+      var q=recapTestQuestion(c);
+      box.classList.remove("hidden");
+      box.innerHTML="<p><b>"+esc(q.type)+":</b> "+esc(q.prompt)+"</p>"
+        +(q.code?'<div class="check-code">'+esc(q.code)+"</div>":"")
+        +'<div class="opts">'+q.options.map(function(opt,i){
+          return '<button type="button" class="opt" data-recap-opt="'+i+'">'+esc(opt.text)+"</button>";
+        }).join("")+'</div><div class="explain" data-recap-feedback></div>';
+      box._q=q;
+      return;
+    }
+    var optBtn=ev.target.closest("[data-recap-opt]");
+    if(optBtn&&!optBtn.disabled){
+      var testBox=optBtn.closest(".recap-test"), q2=testBox&&testBox._q;
+      if(!q2) return;
+      var chosen=q2.options[Number(optBtn.getAttribute("data-recap-opt"))];
+      Array.prototype.forEach.call(testBox.querySelectorAll("[data-recap-opt]"),function(b,i){
+        b.disabled=true;
+        if(q2.options[i].correct) b.classList.add("correct");
+      });
+      if(!chosen.correct) optBtn.classList.add("wrong");
+      var fb=testBox.querySelector("[data-recap-feedback]");
+      fb.className="explain show";
+      fb.innerHTML=(chosen.correct?"<b>Correct.</b> ":"<b>Not quite.</b> ")+esc(q2.explanation)
+        +(chosen.correct?" Mark it reviewed above when it feels solid.":"");
+    }
+  });
+})();
+
+/* ---- Help me chat ---- */
+var activeChatId=null;
+function chatWelcome(){
+  var name=prettyName(getSettings().displayName);
+  return {role:"assistant",at:nowISO(),
+    text:"Hi"+(name?" "+name:"")+" — ask me about any Swift topic and I'll explain it from your course concepts, with a code example and the exact video to revisit. Try “Explain optionals simply” or “Quiz me on loops”."};
+}
+function ensureChat(){
+  if(!Array.isArray(state.chats)) state.chats=[];
+  var chat=null;
+  state.chats.forEach(function(c){ if(c.id===activeChatId) chat=c; });
+  if(!chat) chat=state.chats[0]||null;
+  if(!chat){
+    chat={id:"chat-"+Date.now(),title:"New chat",createdAt:nowISO(),updatedAt:nowISO(),
+      messages:[chatWelcome()]};
+    state.chats.unshift(chat);
+  }
+  activeChatId=chat.id;
+  return chat;
+}
+function saveChat(chat){
+  chat.updatedAt=nowISO();
+  chat.messages=chat.messages.slice(-100);
+  state.chats.sort(function(a,b){return (b.updatedAt||"")<(a.updatedAt||"")?-1:1;});
+  state.chats=state.chats.slice(0,20);
+  touch();
+}
+function suggestedPrompts(){
+  var next=nextTaskItem(), prompts=["Explain optionals simply","var vs let?","Quiz me on loops"];
+  if(next&&next.task.video&&(next.task.video.concepts||[]).length){
+    var cid=next.task.video.concepts[0];
+    if(CONCEPTS[cid]) prompts.unshift("Explain "+CONCEPTS[cid][0]+" simply");
+  }
+  return prompts.slice(0,4);
+}
+function renderChat(){
+  var list=$("chatList"); if(!list) return;
+  var chat=ensureChat();
+  list.innerHTML=state.chats.map(function(c){
+    return '<button type="button" class="chat-item'+(c.id===chat.id?" active":"")
+      +'" data-chat-open="'+esc(c.id)+'">'+esc(c.title||"Chat")
+      +"<small>"+new Date(c.updatedAt||c.createdAt).toLocaleString("en-GB",
+        {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})
+      +" · "+c.messages.length+" messages</small></button>";
+  }).join("");
+  $("chatSuggested").innerHTML=suggestedPrompts().map(function(p){
+    return '<button type="button" data-chat-suggest="'+esc(p)+'">'+esc(p)+"</button>";
+  }).join("");
+  var box=$("chatMessages");
+  box.innerHTML=chat.messages.map(function(m,mi){
+    var html='<div class="msg-bubble '+m.role+'">'+esc(m.text);
+    if(m.code) html+='<div class="check-code">'+esc(m.code)+"</div>";
+    if(m.type==="quiz"&&m.options){
+      html+='<div class="opts" style="margin-top:10px">'+m.options.map(function(opt,i){
+        var cls="opt";
+        if(m.answered!=null){ if(i===m.correctIdx) cls+=" correct"; else if(i===m.answered) cls+=" wrong"; }
+        return '<button type="button" class="'+cls+'" data-chat-quiz="'+mi+":"+i+'"'
+          +(m.answered!=null?" disabled":"")+">"+esc(opt)+"</button>";
+      }).join("")+"</div>";
+    }
+    if(m.actions&&m.actions.length){
+      html+='<div class="msg-actions">'+m.actions.map(function(a){
+        return '<button type="button" class="btn secondary" data-chat-action="'+esc(a.action)
+          +'" data-chat-target="'+esc(a.target||"")+'">'+esc(a.label)+"</button>";
+      }).join("")+"</div>";
+    }
+    return html+"</div>";
+  }).join("");
+  box.scrollTop=box.scrollHeight;
+}
+var HELP_STOP={explain:1,what:1,is:1,the:1,a:1,an:1,how:1,do:1,does:1,i:1,me:1,please:1,
+  simply:1,simple:1,about:1,tell:1,can:1,you:1,help:1,understand:1,mean:1,means:1,
+  difference:1,between:1,vs:1,versus:1,quiz:1,test:1,on:1,of:1,in:1,swift:1,code:1};
+function findConcepts(query){
+  var q=String(query||"").toLowerCase();
+  var tokens=q.split(/[^a-z0-9?]+/).filter(function(t){return t.length>1&&!HELP_STOP[t];});
+  var scored=recapConcepts().map(function(c){
+    var name=c.name.toLowerCase(), score=0;
+    if(q.indexOf(name)!==-1) score+=40;
+    tokens.forEach(function(t){
+      var stem=t.replace(/s$/,"");
+      if(name.indexOf(t)!==-1||name.indexOf(stem)!==-1) score+=12;
+      if(c.keywords.indexOf(t)!==-1||c.keywords.indexOf(stem)!==-1) score+=6;
+      if(c.def.toLowerCase().indexOf(t)!==-1) score+=2;
+    });
+    /* Basics concepts win ties: they are what most learners ask about. */
+    if(c.level==="basics") score+=1;
+    return {concept:c,score:score};
+  }).filter(function(x){return x.score>3;})
+    .sort(function(a,b){return b.score-a.score;});
+  return scored.map(function(x){return x.concept;});
+}
+function levelTip(){
+  var goal=getSettings().goalLevel;
+  if(goal==="basics") return "Basics tip: try it yourself first, then check — you type every line.";
+  if(goal==="intermediate") return "Intermediate tip: use AI as a pair-programmer, then verify by running and testing it.";
+  return "Advanced tip: think about trade-offs, performance and how you'd defend this in an interview.";
+}
+function conceptAnswer(c,query){
+  var name=prettyName(getSettings().displayName);
+  var text=(name?name+", here's ":"Here's ")+c.name+" in simple words:\n\n"+c.summary
+    +"\n\nCommon mistake: "+c.mistake+"\n\n"+levelTip();
+  var actions=[{label:"Recap card",action:"recap",target:c.id},
+               {label:"Quiz me on this",action:"quiz",target:c.id}];
+  if(c.taskId) actions.unshift({label:c.videoN!=null?"▶ Watch Swift Basics #"+c.videoN:"Go to Module "+c.module,
+    action:"goto",target:c.taskId});
+  return {role:"assistant",at:nowISO(),text:text,code:c.code,actions:actions};
+}
+function quizMessage(c){
+  var q=recapTestQuestion(c);
+  var correctIdx=0;
+  q.options.forEach(function(o,i){ if(o.correct) correctIdx=i; });
+  return {role:"assistant",at:nowISO(),type:"quiz",conceptId:c.id,
+    text:"Quiz — "+c.name+" ("+q.type+"):\n"+q.prompt,code:q.code||"",
+    options:q.options.map(function(o){return o.text;}),
+    correctIdx:correctIdx,explanation:q.explanation,answered:null};
+}
+function helpAnswer(query){
+  var q=String(query||"").trim(), lower=q.toLowerCase();
+  var name=prettyName(getSettings().displayName);
+  if(/^(hi|hello|hey)\b/.test(lower))
+    return {role:"assistant",at:nowISO(),text:"Hi"+(name?" "+name:"")
+      +"! Ask me about any topic from your plan — for example “Explain optionals simply”, “var vs let?” or “Quiz me on loops”."};
+  if(/thank/.test(lower))
+    return {role:"assistant",at:nowISO(),text:"You're welcome"+(name?", "+name:"")
+      +" — now go and type that example yourself. That's where it sticks."};
+  if(/what can you do|who are you|are you (an )?ai|gemini|chatgpt/.test(lower))
+    return {role:"assistant",at:nowISO(),text:"I'm this site's built-in Swift knowledge base — not a live AI model like Gemini or ChatGPT. "
+      +"I answer instantly and offline from your course concepts, with code examples and links to the exact video. "
+      +"For a full AI answer, use the “Copy prompt & open Gemini / ChatGPT” buttons below: they copy a ready-made prompt with your question and level."};
+  var found=findConcepts(q);
+  if(/quiz|test me/.test(lower)){
+    if(found.length) return quizMessage(found[0]);
+    return {role:"assistant",at:nowISO(),text:"Happy to quiz you — on which topic? Try “Quiz me on loops”, “Quiz me on optionals” or “Quiz me on structs”."};
+  }
+  if(/vs|versus|difference between/.test(lower)&&found.length>=2){
+    var a=found[0], b=found[1];
+    return {role:"assistant",at:nowISO(),
+      text:a.name+" vs "+b.name+":\n\n• "+a.name+" — "+a.def+".\n• "+b.name+" — "+b.def
+        +".\n\n"+levelTip(),
+      code:a.code+"\n\n"+b.code,
+      actions:[{label:"Recap: "+a.name,action:"recap",target:a.id},
+               {label:"Recap: "+b.name,action:"recap",target:b.id},
+               {label:"Quiz me on "+a.name,action:"quiz",target:a.id}]};
+  }
+  if(/crash|error|force|unwrap|nil/.test(lower)){
+    var crash=findConcepts("force unwrap optional nil")[0];
+    if(crash) return conceptAnswer(crash,q);
+  }
+  if(found.length) return conceptAnswer(found[0],q);
+  return {role:"assistant",at:nowISO(),
+    text:"I couldn't find that in your course concepts yet"+(name?", "+name:"")
+      +". I'm a built-in knowledge base, not a live AI, so I only answer topics from your plan. "
+      +"Try a keyword like “optionals”, “loops”, “struct” or “filter” — or copy your question into Gemini / ChatGPT with the buttons below for a full AI answer.",
+    actions:[{label:"Browse Recap",action:"recap",target:""},
+             {label:"Quiz me on loops",action:"quiz",target:"for-in"}]};
+}
+function sendChat(text){
+  text=String(text||"").trim().slice(0,2000);
+  if(!text) return;
+  var chat=ensureChat();
+  chat.messages.push({role:"user",at:nowISO(),text:text});
+  if(chat.title==="New chat") chat.title=text.slice(0,42);
+  saveChat(chat); renderChat();
+  setTimeout(function(){
+    chat.messages.push(helpAnswer(text));
+    saveChat(chat); renderChat();
+  },350);
+}
+function aiPromptForQuestion(question){
+  var s=getSettings(), next=nextTaskItem();
+  var topic=next?(next.task.video?next.task.title:WEEKS[next.module-1][4][next.session-1][0]):"Swift";
+  return "I am learning Swift for iOS development. My current level goal is "
+    +levelByKey(s.goalLevel).name+" and my current topic is: "+topic+".\n\n"
+    +"My question: "+(question||"Explain my current topic simply.")+"\n\n"
+    +"Please: 1) explain simply, like I'm a beginner, 2) give one small Swift code example, "
+    +"3) warn me about the common mistake, 4) quiz me with one question and wait for my answer. "
+    +"Do not give me a big project to copy-paste — I want to type the code myself.";
+}
+(function initHelp(){
+  $("chatSendBtn").addEventListener("click",function(){
+    var v=$("chatInput").value; $("chatInput").value=""; sendChat(v);
+  });
+  $("chatInput").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"&&!ev.shiftKey){ ev.preventDefault();
+      var v=this.value; this.value=""; sendChat(v); }
+  });
+  $("newChatBtn").addEventListener("click",function(){
+    var chat={id:"chat-"+Date.now(),title:"New chat",createdAt:nowISO(),updatedAt:nowISO(),
+      messages:[chatWelcome()]};
+    state.chats.unshift(chat); activeChatId=chat.id;
+    saveChat(chat); renderChat(); $("chatInput").focus();
+  });
+  $("clearChatBtn").addEventListener("click",function(){
+    var chat=ensureChat();
+    chat.messages=[chatWelcome()]; chat.title="New chat";
+    saveChat(chat); renderChat();
+  });
+  function copyPrompt(){
+    var chat=ensureChat(), lastUser="";
+    chat.messages.forEach(function(m){ if(m.role==="user") lastUser=m.text; });
+    var q=$("chatInput").value.trim()||lastUser;
+    copyText(aiPromptForQuestion(q),$("chatCopyMsg"));
+  }
+  $("copyGeminiBtn").addEventListener("click",copyPrompt);
+  $("copyChatgptBtn").addEventListener("click",copyPrompt);
+  $("helpFab").addEventListener("click",function(){ showView("help"); });
+  document.addEventListener("click",function(ev){
+    var open=ev.target.closest("[data-chat-open]");
+    if(open){ activeChatId=open.getAttribute("data-chat-open"); renderChat(); return; }
+    var sug=ev.target.closest("[data-chat-suggest]");
+    if(sug){ sendChat(sug.getAttribute("data-chat-suggest")); return; }
+    var act=ev.target.closest("[data-chat-action]");
+    if(act){
+      var action=act.getAttribute("data-chat-action"), target=act.getAttribute("data-chat-target");
+      if(action==="goto") gotoTask(target);
+      else if(action==="recap"){ if(target) openRecapConcept(target); else showView("recap"); }
+      else if(action==="quiz"){
+        var c=recapConceptById(target), chat=ensureChat();
+        if(c){ chat.messages.push({role:"user",at:nowISO(),text:"Quiz me on "+c.name});
+          chat.messages.push(quizMessage(c)); saveChat(chat); renderChat(); }
+      }
+      return;
+    }
+    var quizBtn=ev.target.closest("[data-chat-quiz]");
+    if(quizBtn&&!quizBtn.disabled){
+      var parts=quizBtn.getAttribute("data-chat-quiz").split(":").map(Number);
+      var chat2=ensureChat(), msg=chat2.messages[parts[0]];
+      if(!msg||msg.answered!=null) return;
+      msg.answered=parts[1];
+      var correct=parts[1]===msg.correctIdx;
+      chat2.messages.push({role:"assistant",at:nowISO(),
+        text:(correct?"Correct — nicely done. ":"Not quite — here's the reason. ")
+          +(msg.explanation||"")
+          +(correct?" Want another? Ask “Quiz me on …” any topic."
+                    :" Recap the concept, then quiz yourself again."),
+        actions:msg.conceptId?[{label:"Recap card",action:"recap",target:msg.conceptId},
+          {label:"Quiz me again",action:"quiz",target:msg.conceptId}]:[]});
+      saveChat(chat2); renderChat();
+    }
   });
 })();
 
@@ -2727,6 +4438,8 @@ document.addEventListener("click",function(ev){
   if(manualBtn){ var mid=manualBtn.getAttribute("data-video-manual");
     var mv=videoState(mid); mv.manual=true; mv.completed=true;
     persistVideo(mid,true); refreshVideoPanel(mid); return; }
+  var vBonusBtn=ev.target.closest("[data-video-bonus]");
+  if(vBonusBtn&&!vBonusBtn.disabled){ openBonus(ALL_TASKS[TASK_INDEX[vBonusBtn.getAttribute("data-video-bonus")]]); return; }
   var vCheckBtn=ev.target.closest("[data-video-check]");
   if(vCheckBtn){ var vid2=vCheckBtn.getAttribute("data-video-check");
     if(state.done[vid2]||!videoWatched(vid2)) return;
@@ -2833,13 +4546,18 @@ $("continueBtn").addEventListener("click",function(){
 });
 var currentView="home", viewScroll={};
 function showView(which){
-  if(["home","plan","sync","future"].indexOf(which)===-1) which="home";
+  if(["home","plan","sync","future","recap","help","shop","developer"].indexOf(which)===-1) which="home";
+  if(which!=="shop"&&typeof cancelStylePreview==="function") cancelStylePreview();
   viewScroll[currentView]=window.scrollY||0;
   currentView=which;
-  ["home","plan","sync","future"].forEach(function(v){
+  ["home","plan","sync","future","recap","help","shop","developer"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden",v!==which);
     $("tab-"+v).setAttribute("aria-selected",v===which);
   });
+  if(which==="recap") renderRecap();
+  if(which==="shop") renderShop();
+  if(which==="help") renderChat();
+  $("helpFab").classList.toggle("hidden",which==="help");
   $("menuPanel").classList.remove("open");
   $("menuBtn").setAttribute("aria-expanded","false");
   window.scrollTo({top:viewScroll[which]||0});
@@ -3044,9 +4762,57 @@ function taskEvent(s,id){
   if(s.done[id]) return {time:doneAt||"1970-01-01T00:00:00.000Z",done:true};
   return {time:"",done:false};
 }
+/* A reset records a timestamp marker in state.resets. When merging,
+   anything from before the latest marker is dropped, so a reset done
+   on one device clears the same data on every device at next sync,
+   while progress made after the reset (newer timestamps) survives. */
+function applyResetMarkers(s,taskResetAt,fullResetAt){
+  function after(ts,mark){ return !!ts && ts>mark; }
+  if(taskResetAt){
+    var ids={};
+    Object.keys(s.done).concat(Object.keys(s.deletedTasks)).forEach(function(id){ ids[id]=true; });
+    Object.keys(ids).forEach(function(id){
+      var t=[s.doneAt[id]||"",s.deletedTasks[id]||""].sort().pop();
+      if(!after(t,taskResetAt)){ delete s.done[id]; delete s.doneAt[id]; delete s.deletedTasks[id]; }
+    });
+    Object.keys(s.quiz).forEach(function(w){
+      if(!after((s.quiz[w]||{}).updatedAt,taskResetAt)) delete s.quiz[w]; });
+    Object.keys(s.checks).forEach(function(id){
+      var c=s.checks[id]||{};
+      if(!after([c.lastAt||"",c.passedAt||""].sort().pop(),taskResetAt)) delete s.checks[id]; });
+    Object.keys(s.bonus).forEach(function(m){
+      if(!after(s.bonus[m],taskResetAt)) delete s.bonus[m]; });
+    Object.keys(s.bonusQ).forEach(function(id){
+      if(!after((s.bonusQ[id]||{}).updatedAt,taskResetAt)) delete s.bonusQ[id]; });
+    Object.keys(s.videos).forEach(function(id){
+      if(!after((s.videos[id]||{}).updatedAt,taskResetAt)) delete s.videos[id]; });
+    Object.keys(s.achievements).forEach(function(k){
+      if(!after(s.achievements[k],taskResetAt)) delete s.achievements[k]; });
+    s.studyDays=(s.studyDays||[]).filter(function(d){ return d>=taskResetAt.slice(0,10); });
+    s.points=0; /* points are re-derived from post-reset checks/bonus */
+  }
+  if(fullResetAt){
+    if(!after((s.settings||{}).settingsUpdatedAt,fullResetAt)) s.settings={};
+    Object.keys(s.notes).forEach(function(w){
+      if(!after(s.notesAt[w],fullResetAt)){ delete s.notes[w]; delete s.notesAt[w]; } });
+    Object.keys(s.recap).forEach(function(id){
+      if(!after(s.recap[id],fullResetAt)) delete s.recap[id]; });
+    s.chats=(s.chats||[]).filter(function(c){ return after(c.updatedAt,fullResetAt); });
+    s.wallet={ledger:((s.wallet||{}).ledger||[]).filter(function(tx){
+      return after(tx.at,fullResetAt); })};
+    if(!after((s.stylePrefs||{}).updatedAt,fullResetAt)) s.stylePrefs={};
+  }
+  return s;
+}
 function mergeStates(local,cloud){
   local=normalizeState(local); cloud=normalizeState(cloud);
+  var taskResetAt=[local.resets.tasks,cloud.resets.tasks,
+    local.resets.full,cloud.resets.full].sort().pop()||"";
+  var fullResetAt=[local.resets.full,cloud.resets.full].sort().pop()||"";
+  local=applyResetMarkers(local,taskResetAt,fullResetAt);
+  cloud=applyResetMarkers(cloud,taskResetAt,fullResetAt);
   var out=blankState();
+  out.resets={tasks:taskResetAt,full:fullResetAt};
   out.updatedAt=[local.updatedAt||"",cloud.updatedAt||""].sort().pop();
   var localSettings=local.settings||{}, cloudSettings=cloud.settings||{};
   out.settings=((localSettings.settingsUpdatedAt||local.updatedAt||"")
@@ -3106,7 +4872,12 @@ function mergeStates(local,cloud){
     out.checks[id]={passed:!!(a.passed||b.passed),
       attempts:Math.max(a.attempts||0,b.attempts||0),
       passedAt:[a.passedAt||"",b.passedAt||""].sort().pop()||undefined,
-      assisted:!!(a.assisted||b.assisted)||undefined};
+      assisted:!!(a.assisted||b.assisted)||undefined,
+      bestScore:Math.max(a.bestScore||0,b.bestScore||0)||undefined,
+      lastScore:((a.lastAt||"")>=(b.lastAt||"")?a.lastScore:b.lastScore),
+      lastAt:[a.lastAt||"",b.lastAt||""].sort().pop()||undefined,
+      targetPct:Math.max(a.targetPct||0,b.targetPct||0)||undefined,
+      runs:Math.max(a.runs||0,b.runs||0)||undefined};
   });
   Object.keys(local.bonus||{}).concat(Object.keys(cloud.bonus||{})).forEach(function(m){
     var a=(local.bonus||{})[m], b=(cloud.bonus||{})[m];
@@ -3138,8 +4909,39 @@ function mergeStates(local,cloud){
     var a=(local.achievements||{})[k], b=(cloud.achievements||{})[k];
     out.achievements[k]=a&&b?[a,b].sort()[0]:(a||b);
   });
+  Object.keys(local.bonusQ||{}).concat(Object.keys(cloud.bonusQ||{})).forEach(function(id){
+    var a=(local.bonusQ||{})[id]||{}, b=(cloud.bonusQ||{})[id]||{};
+    out.bonusQ[id]={correct:Math.max(a.correct||0,b.correct||0),
+      answered:Math.max(a.answered||0,b.answered||0),
+      updatedAt:[a.updatedAt||"",b.updatedAt||""].sort().pop()||undefined};
+  });
+  Object.keys(local.recap||{}).concat(Object.keys(cloud.recap||{})).forEach(function(id){
+    var a=(local.recap||{})[id], b=(cloud.recap||{})[id];
+    out.recap[id]=a&&b?[a,b].sort()[0]:(a||b);
+  });
+  var chatById={};
+  (local.chats||[]).concat(cloud.chats||[]).forEach(function(c){
+    if(!c||!c.id||!Array.isArray(c.messages)) return;
+    var prev=chatById[c.id];
+    if(!prev||(c.updatedAt||"")>=(prev.updatedAt||"")) chatById[c.id]=c;
+  });
+  out.chats=Object.keys(chatById).map(function(id){return chatById[id];})
+    .sort(function(a,b){return (b.updatedAt||"")<(a.updatedAt||"")?-1:1;}).slice(0,20);
+  /* Wallet: union the ledgers by transaction id — balance is derived
+     from the merged ledger, so nothing can be double-counted. */
+  var txById={};
+  (local.wallet.ledger||[]).concat(cloud.wallet.ledger||[]).forEach(function(tx){
+    if(!tx||!tx.id) return;
+    var prev=txById[tx.id];
+    if(!prev||(tx.at||"")<(prev.at||"")) txById[tx.id]=tx;
+  });
+  out.wallet={ledger:Object.keys(txById).map(function(id){return txById[id];})
+    .sort(function(a,b){ return (a.at||"")<(b.at||"")?-1:1; })};
+  var localStyle=local.stylePrefs||{}, cloudStyle=cloud.stylePrefs||{};
+  out.stylePrefs=((localStyle.updatedAt||"")>=(cloudStyle.updatedAt||""))?localStyle:cloudStyle;
   var derived=Object.keys(out.bonus).length*10
-    +Object.keys(out.checks).filter(function(id){return out.checks[id].passed;}).length*2;
+    +Object.keys(out.checks).filter(function(id){return out.checks[id].passed;}).length*2
+    +Object.keys(out.bonusQ).reduce(function(acc,id){return acc+(out.bonusQ[id].correct||0);},0);
   out.points=Math.max(local.points||0,cloud.points||0,derived);
   return out;
 }
@@ -3148,8 +4950,12 @@ function adoptState(incoming){
   state=normalizeState(incoming);
   migrateLegacyVideoProgress();
   saveLocal(); rerender();
+  if(typeof renderRecap==="function") renderRecap();
+  if(typeof renderChat==="function") renderChat();
   if(getSettings().profileSetupDone||getSettings().displayName) closeWizard();
   applyTheme(getSettings().theme||"system",true);
+  if(typeof applyActiveStyles==="function") applyActiveStyles();
+  if(typeof renderShop==="function") renderShop();
   openWeeks.forEach(function(id){ var el=$(id); if(el) el.classList.add("open"); });
 }
 
@@ -3263,7 +5069,13 @@ function importState(text){
     if(!parsed||typeof parsed!=="object"||!("done" in parsed)) throw new Error("shape");
     state=normalizeState(parsed);
     migrateLegacyVideoProgress();
-    state.updatedAt=nowISO(); saveLocal(); rerender(); applyTheme(getSettings().theme||"system",true); scheduleSync();
+    state.updatedAt=nowISO(); saveLocal(); rerender();
+    if(typeof renderRecap==="function") renderRecap();
+    if(typeof renderChat==="function") renderChat();
+    applyTheme(getSettings().theme||"system",true);
+    if(typeof applyActiveStyles==="function") applyActiveStyles();
+    if(typeof renderShop==="function") renderShop();
+    scheduleSync();
     showMsg("importMsg","Backup restored. "+Object.keys(state.done).length+" completed tasks are back"+(signedIn?" and saving to your Google Drive.":". Sign in to save them to your Google Drive."),"ok");
   }catch(e){ showMsg("importMsg","That does not look like a backup from this site. Paste the full JSON text and try again.","err"); }
 }
@@ -3275,6 +5087,149 @@ $("importFile").addEventListener("change",function(ev){
   reader.readAsText(f);
 });
 
+/* ---------------- Developer options: password lock + reset ----------------
+   The owner password is never stored in this file — only its SHA-256
+   hash is compared. On a static site this is a casual lock against
+   accidental taps, not real security (the UI says so honestly).
+   Unlock lasts for this page session only; reloading re-locks. */
+var DEV_PASSWORD_SHA256="15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225";
+var devUnlocked=false;
+function sha256Hex(input){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+  var utf=unescape(encodeURIComponent(String(input))), bytes=[], i, t;
+  for(i=0;i<utf.length;i++) bytes.push(utf.charCodeAt(i));
+  var bitLen=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  bytes.push(0,0,0,0,(bitLen>>>24)&255,(bitLen>>>16)&255,(bitLen>>>8)&255,bitLen&255);
+  for(var chunk=0;chunk<bytes.length;chunk+=64){
+    var w=new Array(64);
+    for(t=0;t<16;t++){ var j=chunk+t*4;
+      w[t]=(bytes[j]<<24)|(bytes[j+1]<<16)|(bytes[j+2]<<8)|bytes[j+3]; }
+    for(t=16;t<64;t++){
+      var s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);
+      var s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25), ch=(e&f)^(~e&g);
+      var temp1=(h+S1+ch+K[t]+w[t])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22), maj=(a&b)^(a&c)^(b&c);
+      var temp2=(S0+maj)|0;
+      h=g; g=f; f=e; e=(d+temp1)|0; d=c; c=b; b=a; a=(temp1+temp2)|0;
+    }
+    H=[(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,
+       (H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(function(x){
+    var hex=(x>>>0).toString(16);
+    while(hex.length<8) hex="0"+hex;
+    return hex;
+  }).join("");
+}
+function setDevUnlocked(v){
+  devUnlocked=!!v;
+  $("devLocked").classList.toggle("hidden",devUnlocked);
+  $("devUnlocked").classList.toggle("hidden",!devUnlocked);
+  if(!devUnlocked){ $("devPassword").value=""; showMsg("devLockMsg","",""); }
+}
+$("devUnlockForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var entered=$("devPassword").value;
+  if(entered && sha256Hex(entered)===DEV_PASSWORD_SHA256){
+    setDevUnlocked(true);
+    $("devPassword").value="";
+  }else{
+    setDevUnlocked(false);
+    showMsg("devLockMsg","Wrong password — Developer options stay locked. Check the password and try again.","err");
+    $("devPassword").focus();
+  }
+});
+$("devLockBtn").addEventListener("click",function(){ setDevUnlocked(false); });
+
+function openResetDialog(){
+  if(!devUnlocked) return;
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="resetKind"]'),
+    function(r){ r.checked=false; });
+  var confirm=$("resetConfirm");
+  confirm.disabled=true; confirm.textContent="Choose an option first";
+  $("resetOverlay").classList.remove("hidden");
+  $("resetCancel").focus();
+}
+function closeResetDialog(){ $("resetOverlay").classList.add("hidden"); }
+$("openResetBtn").addEventListener("click",openResetDialog);
+$("resetCancel").addEventListener("click",closeResetDialog);
+$("resetClose").addEventListener("click",closeResetDialog);
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&!$("resetOverlay").classList.contains("hidden")) closeResetDialog();
+});
+Array.prototype.forEach.call(document.querySelectorAll('input[name="resetKind"]'),
+  function(r){
+    r.addEventListener("change",function(){
+      var confirm=$("resetConfirm");
+      confirm.disabled=false;
+      confirm.textContent=r.value==="full"
+        ?"Full reset — delete everything"
+        :"Reset task progress only";
+    });
+  });
+function performReset(kind){
+  if(!devUnlocked) return;
+  if(typeof destroyActivePlayer==="function") destroyActivePlayer(false);
+  if(typeof closeCheck==="function") closeCheck();
+  var now=nowISO();
+  if(kind==="full"){
+    state=blankState();
+    state.resets={tasks:now,full:now};
+    try{
+      localStorage.removeItem("swift-theme");
+      localStorage.removeItem("swift-style");
+      localStorage.removeItem("swift-last-visit");
+    }catch(e){}
+    window.__visitedBefore=false;
+    activeChatId=null;
+    if(typeof closeWizard==="function") closeWizard();
+  }else{
+    state.done={}; state.doneAt={}; state.deletedTasks={};
+    state.quiz={}; state.checks={}; state.bonus={}; state.bonusQ={};
+    state.videos={}; state.achievements={}; state.studyDays=[];
+    state.points=0;
+    if(!state.resets||typeof state.resets!=="object") state.resets={tasks:"",full:""};
+    state.resets.tasks=now;
+  }
+  state.updatedAt=now;
+  saveLocal();
+  applyTheme(getSettings().theme||"system",true);
+  if(typeof applyActiveStyles==="function") applyActiveStyles();
+  rerender(); renderRecap(); renderChat(); renderShop();
+  touch(); /* saves locally and schedules Drive sync */
+  if(signedIn) syncWithCloud(true); /* push the cleared state now */
+  showMsg("resetMsg",
+    (kind==="full"
+      ?"Full reset done — everything is cleared, like a brand-new learner. "
+      :"Task progress reset — tasks, watch tracking, check scores and bonus attempts are cleared. Your profile, credits, styles, chats and Recap marks are kept. ")
+    +(signedIn
+      ?"Saving the cleared state to your Google Drive now; your other devices will match when they next sync."
+      :"Saved on this device. Sign in with Google to sync the cleared state to your Drive so other devices match."),
+    "ok");
+}
+$("resetConfirm").addEventListener("click",function(){
+  var chosen=document.querySelector('input[name="resetKind"]:checked');
+  if(!chosen||!devUnlocked) return;
+  closeResetDialog();
+  performReset(chosen.value);
+});
+
 /* ---------------- Init ---------------- */
 try{
   var lastVisit=localStorage.getItem("swift-last-visit");
@@ -3283,6 +5238,7 @@ try{
 }catch(e){}
 migrateLegacyVideoProgress();
 rerender();
+renderRecap();
 maybeShowWizard();
 if(cameFromSetupLink && config){
   showView("sync");
