@@ -1,10 +1,19 @@
 # Swift Study Plan
 
-A free, open-source 24-week Swift + AI/vibe-coding study plan for becoming job-ready as a junior iOS developer in the UK. Built for 4 study days per week, 2 hours per day (96 sessions, 384 bite-size tasks, weekly quizzes).
+A free, open-source Swift + AI/vibe-coding study plan for becoming job-ready as a junior iOS developer in the UK.
+
+**Live site:** https://ngkannan7-del.github.io/swift-study-plan/
+
+## Version 2
+
+- **Personalised availability** — set your study days per week (1–7) and hours per day (0.5–8). The same 192-hour curriculum (384 bite-size tasks, quizzes, notes, milestones) reshapes into your own schedule: 4 days × 2h finishes in 24 weeks, 7 days × 5h in about 6 weeks, 3 days × 1h in 64 weeks. Changing pace never loses progress.
+- **Simple sign-in** — one "Continue with Google" button, like social apps. No technical setup for learners.
+- **Light / Dark / System theme** toggle, remembered and synced.
+- **Future updates** roadmap section in the site, ready for the next version.
 
 ## Use it
 
-Open the GitHub Pages site for this repository, then sign in with your own Gmail account. Your progress (tasks, quiz answers, notes) is saved as `swift-study-plan-progress.json` in the hidden application data folder of **your own Google Drive**. The site requests only the non-sensitive `drive.appdata` scope, so it cannot see your other Drive files, and the project owner cannot see your progress.
+Open the live site, set your availability, and tap **Continue with Google**. Your progress (tasks, quiz answers, notes, availability and theme settings) is saved as `swift-study-plan-progress.json` in the hidden application data folder of **your own Google Drive**. The site requests only the non-sensitive `drive.appdata` scope, so it cannot see your other Drive files, and the project owner cannot see your progress.
 
 Works on Windows, iPad and iPhone from the same link. Progress also works offline on one device before you sign in, with JSON export/import as a backup.
 
@@ -16,7 +25,7 @@ Works on Windows, iPad and iPhone from the same link. Progress also works offlin
 4. Create an OAuth **Web application** client. Add authorised JavaScript origins:
    - `https://YOUR-USERNAME.github.io`
    - `http://localhost` (for local testing)
-5. Paste the Client ID into the site's Cloud sync tab, or set `DEFAULT_GOOGLE_CLIENT_ID` in `index.html` and commit. A Client ID is a public identifier, not a secret. Never commit a client secret.
+5. Set `DEFAULT_GOOGLE_CLIENT_ID` in `index.html` to your Client ID and commit. A Client ID is a public identifier, not a secret. Never commit a client secret.
 
 ## Privacy
 

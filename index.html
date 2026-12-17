@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
+<script>
+/* Apply the saved theme before first paint, so there is no flash. */
+(function(){
+  try{
+    var t=localStorage.getItem("swift-theme")||"system";
+    var dark=t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+    document.documentElement.setAttribute("data-theme-choice",t);
+  }catch(e){}
+})();
+</script>
 <title>Swift Study Plan — Google Drive Sync</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -15,8 +26,19 @@
   --bad:#b3261e; --bad-soft:#fbe7e5; --chip:#e7ecf4; --code-bg:#141a26; --code-ink:#e8edf5;
   --radius:14px;
 }
+/* Dark palette: applied when the toggle (or system, via the head script)
+   sets data-theme="dark". The media query below is the no-JavaScript
+   fallback following the system preference. Keep both blocks in sync. */
+:root[data-theme="dark"]{
+  --bg:#0d1119; --card:#171d2a; --ink:#eef1f7; --muted:#9aa5b8; --line:#2a3347;
+  --accent:#ff7a3c; --accent-ink:#1a0e05; --accent-soft:#33200f;
+  --good:#4cc38a; --good-soft:#12291d; --warn:#e5b85c; --warn-soft:#2e2410;
+  --bad:#ff8a80; --bad-soft:#331714; --chip:#232c3f; --code-bg:#0a0e16; --code-ink:#e8edf5;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme]){
     --bg:#0d1119; --card:#171d2a; --ink:#eef1f7; --muted:#9aa5b8; --line:#2a3347;
     --accent:#ff7a3c; --accent-ink:#1a0e05; --accent-soft:#33200f;
     --good:#4cc38a; --good-soft:#12291d; --warn:#e5b85c; --warn-soft:#2e2410;
@@ -117,25 +139,65 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 code{background:var(--chip);padding:2px 7px;border-radius:6px;word-break:break-all;font-size:.92em}
 .footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 2px 8px;color:var(--muted);font-size:.88rem;line-height:1.65}
 .footer b{color:var(--ink)}
-@media(max-width:720px){.grid2{grid-template-columns:1fr}.status{margin-left:0}}
+.v2badge{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:2px 10px;font-size:.72rem;font-weight:800;vertical-align:middle;letter-spacing:.02em}
+.brand .v2badge{color:var(--accent-ink)}
+.chip.module{background:var(--accent-soft);color:var(--accent)}
+select,input[type=date]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 4px}
+.preset{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;text-align:left;color:var(--ink)}
+.preset b{display:block;font-size:1rem}
+.preset span{font-size:.85rem;opacity:.85}
+.preset.active,.daybtn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.avail-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:6px}
+.daybtns{display:flex;gap:6px;flex-wrap:wrap}
+.daybtn{flex:1;min-width:38px;border:1px solid var(--line);background:var(--bg);border-radius:10px;
+  font-weight:800;padding:10px 0;color:var(--ink)}
+.stat b.small-b{font-size:1.02rem;padding-top:.45rem;line-height:1.25}
+.roadmap{line-height:1.6;padding-left:1.2rem}
+.roadmap li{margin:10px 0}
+.roadmap .status-tag{font-size:.72rem;font-weight:800;background:var(--chip);color:var(--muted);
+  border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.theme-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.theme-toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;
+  font-size:.8rem;padding:8px 12px;min-height:40px}
+.theme-toggle button.active{background:var(--ink);color:var(--bg)}
+.signin-btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.signin-card{max-width:560px;margin:20px auto;text-align:left}
+.signin-card h2{font-size:1.5rem;margin-bottom:6px}
+.btn-google.big{width:100%;justify-content:center;padding:16px 20px;font-size:1.05rem;border-radius:999px;margin:14px 0 6px}
+.btn-google.big:disabled{opacity:.55;cursor:not-allowed}
+.privacy-line{color:var(--muted);font-size:.85rem;line-height:1.55;margin-top:10px}
+.connected-line{font-size:1.1rem;font-weight:800;color:var(--good)}
+details.card summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:6px 0;list-style-position:outside}
+details.card summary:hover{color:var(--accent)}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.status{margin-left:0}.avail-grid{grid-template-columns:1fr}
+  .tab{padding:8px 12px}.theme-toggle button{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <div class="brand">Swift <span>Study Plan</span></div>
+  <div class="brand">Swift <span>Study Plan</span> <span class="v2badge">v2</span></div>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" id="tab-plan" role="tab" aria-selected="true">Study plan</button>
     <button class="tab" id="tab-sync" role="tab" aria-selected="false">Cloud sync</button>
+    <button class="tab" id="tab-avail" type="button">My availability</button>
   </nav>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice-btn="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-choice-btn="system" aria-pressed="false">System</button>
+    <button type="button" data-theme-choice-btn="dark" aria-pressed="false">Dark</button>
+  </div>
+  <button class="tab signin-btn" id="headerSignInBtn" type="button">Sign in</button>
   <div class="status" id="syncStatus">Checking sync…</div>
 </div></header>
 
 <main class="wrap">
 <section id="view-plan">
   <div class="hero">
-    <h1>Beginner to UK junior iOS developer, 4 sessions a week.</h1>
-    <p>Built for a Windows laptop for videos, Git and AI tools · iPad Swift Playgrounds for building · iPhone for testing. 24 weeks, 96 sessions, 384 bite-size tasks, 192 hours. Every session is Watch → Code → AI/vibe-code → Recall = 120 minutes. Weeks 1–12 need no Mac.</p>
+    <h1 id="heroTitle">Beginner to UK junior iOS developer, at your pace.</h1>
+    <p id="heroSub">The same 24-module curriculum — 384 bite-size tasks, 192 hours — reshaped around the time you actually have. The standard pace (4 days × 2 hours) takes 24 weeks; study 7 days × 5 hours and it takes about 6. Set your availability below.</p>
     <div class="bar" aria-label="Overall progress"><i id="overallBar" style="width:0%"></i></div>
     <div class="stats">
       <div class="stat"><b id="stPct">0%</b><span>overall complete</span></div>
@@ -150,28 +212,95 @@ code{background:var(--chip);padding:2px 7px;border-radius:6px;word-break:break-a
     </div>
     <div class="banner" id="syncBanner"></div>
   </div>
+  <section class="card" id="availability" aria-labelledby="availTitle">
+    <h2 id="availTitle">My availability <span class="v2badge">Version 2</span></h2>
+    <p class="small muted">Customise my plan: tell it how many days a week you can study and for how long, and the whole schedule is rebuilt around you. The curriculum never changes — 24 modules, 384 bite-size tasks, 192 hours, each task about 30 minutes — only how it is sliced into study days and weeks. Changing your pace never loses completed tasks, quiz scores or notes, and your settings sync with your progress through Google Drive.</p>
+    <div class="presets" id="presetRow" role="group" aria-label="Pace presets"></div>
+    <div class="avail-grid">
+      <div>
+        <label class="field" id="daysLabel">Study days per week</label>
+        <div class="daybtns" id="dayBtns" role="group" aria-labelledby="daysLabel"></div>
+      </div>
+      <div>
+        <label class="field" for="hoursSel">Hours per study day</label>
+        <select id="hoursSel"></select>
+      </div>
+      <div>
+        <label class="field" for="startDate">Start date</label>
+        <input type="date" id="startDate">
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="avHoursWeek">8h</b><span>hours per week</span></div>
+      <div class="stat"><b id="avWeeks">24</b><span>weeks to finish</span></div>
+      <div class="stat"><b id="avSessions">96</b><span>study sessions</span></div>
+      <div class="stat"><b class="small-b" id="avFinish">—</b><span>estimated finish date</span></div>
+    </div>
+    <p class="small" id="availSummary" aria-live="polite"></p>
+    <div class="banner hidden" id="availWarn"></div>
+    <p class="small muted">Study days run from your start date, with rest days at the end of each week — so starting on a Monday at 4 days a week means Monday to Thursday. “Your Week” headings below are your personal plan weeks; “Module” labels show where each task sits in the 24-module curriculum, and each module quiz appears when you finish that module's content.</p>
+  </section>
   <div id="weeks"></div>
+  <section class="card" id="roadmap" aria-labelledby="roadmapTitle">
+    <h2 id="roadmapTitle">Version 2 · what's new &amp; future updates</h2>
+    <h3>Changelog</h3>
+    <ul class="roadmap">
+      <li><b>v2 — personalised availability plan, simple Google sign-in, and Light/Dark/System themes.</b> Choose 1–7 study days a week and 0.5–8 hours a day (or a preset), set a start date, and the schedule, session sizes, week count and finish estimate rebuild around you. Progress, quizzes, notes and settings carry over and sync via Google Drive.</li>
+      <li><b>v1 — Google Drive sync.</b> Sign in with Gmail; progress lives in your own Drive app data folder. Open source under the MIT Licence.</li>
+    </ul>
+    <h3>Future updates</h3>
+    <p class="small muted">Ideas the owner is considering for later versions — nothing here is promised yet:</p>
+    <ul class="roadmap" id="roadmapList"></ul>
+  </section>
 </section>
 
 <section id="view-sync" class="hidden">
-  <div class="hero">
-    <h1>Sign in with Google. Your progress lives in your own Drive.</h1>
-    <p>No new password to invent and no server in the middle. You sign in with your Gmail, and your progress is saved as one small file in a hidden app folder inside <b>your own</b> Google Drive. Sign in with the same Google account on Windows, iPad and iPhone and everything follows you. Anyone can use this site, and anyone can fork it — each person's progress stays in their own Drive, and the site owner cannot see anyone else's.</p>
+  <div class="card signin-card">
+    <div id="authSignedOut">
+      <h2>Save your progress</h2>
+      <p class="small">Use your Gmail. Your progress saves to your own Google Drive and follows you on phone, tablet and computer.</p>
+      <div class="banner hidden" id="signinSetupNote"><b>Sign-in is being set up by the site owner.</b>
+      You can still use the full plan right now — your progress saves on this device, and it will carry over when sign-in is ready.</div>
+      <button class="btn btn-google big" id="googleSignInBtn"><span class="gmark" aria-hidden="true">G</span> Continue with Google</button>
+      <div class="msg" id="authMsg"></div>
+      <p class="privacy-line">We never see your password. Only this app's progress file is stored, in your own Google Drive — nobody else can see it, not even the site owner.</p>
+    </div>
+    <div id="authSignedIn" class="hidden">
+      <h2>You're signed in</h2>
+      <p class="connected-line">Connected ✓</p>
+      <p class="small muted" id="cloudDetail">Your progress is saved to your own Google Drive and follows you on phone, tablet and computer.</p>
+      <p class="small muted" id="lastSynced">Your progress saves automatically.</p>
+      <div class="row">
+        <button class="btn secondary" id="syncNowBtn">Save now</button>
+        <button class="btn ghost" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+    <div class="msg" id="syncMsg"></div>
+    <div class="row"><button class="btn secondary hidden" id="retryBtn">Try saving again</button></div>
   </div>
 
-  <div class="card">
-    <h2>Using it (learners)</h2>
-    <ol class="steps">
-      <li>Open this site and come to this <b>Cloud sync</b> tab.</li>
-      <li>Tap <b>Sign in with Google</b> and choose your Gmail account. Google will ask permission for this app to store its own data in your Drive — that is the only permission it asks for. It cannot see your photos, documents or any other Drive files.</li>
-      <li>Tick tasks, answer quizzes and write notes as normal. Changes save to your Drive automatically a moment after you make them. On another device, open the site, sign in with the same Google account, and your progress appears.</li>
-    </ol>
-    <p class="small muted">Not signed in yet? No problem — progress is saved on this device only, so you can start Week 1 today and sign in later. When you first sign in, progress from this device and progress already in your Drive are merged together, so nothing you have completed is lost.</p>
-  </div>
+  <details class="card" id="backupDetails">
+    <summary>Backup your progress (optional)</summary>
+    <p class="small muted">Download a backup file of your progress, quiz scores and notes, or restore one. Handy before changing phones.</p>
+    <div class="row">
+      <button class="btn secondary" id="exportBtn">Download backup</button>
+      <button class="btn secondary" id="copyExportBtn">Copy backup text</button>
+      <span class="muted small" id="exportMsg"></span>
+    </div>
+    <label class="field" for="importText">Restore a backup (paste it here, or choose the file)</label>
+    <textarea id="importText" placeholder='{"done":{…},"notes":{…}}'></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="importBtn">Restore pasted backup</button>
+      <label class="btn secondary" style="display:inline-flex;align-items:center">Choose backup file
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </label>
+    </div>
+    <div class="msg" id="importMsg"></div>
+  </details>
 
-  <div class="card">
-    <h2>One-time setup (site owner, about 10 minutes)</h2>
-    <p class="small muted">Google requires every website that uses Google sign-in to register itself once. This is free. You only do this for your own copy of the site — if you fork this project, you do the same steps with your own Google account and your own web address.</p>
+  <details class="card" id="ownerSetup">
+    <summary>Site owner setup (advanced)</summary>
+    <p class="small muted">Learners never need this section. It is the one-time, free Google setup for whoever owns this copy of the site. Once the Client ID is committed as the site default (step 9), Continue with Google just works for everyone and this section can stay closed forever. Forks do the same steps with their own Google account and web address.</p>
     <ol class="steps">
       <li>Go to the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, sign in with your Gmail, and create a new project called <b>swift-study-plan</b>.</li>
       <li>Enable the Google Drive API: open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">APIs &amp; Services → Library → Google Drive API</a> and click <b>Enable</b>.</li>
@@ -180,84 +309,35 @@ code{background:var(--chip);padding:2px 7px;border-radius:6px;word-break:break-a
       <li>While the app is in <b>Testing</b> mode, add your own Gmail under <b>Test users</b> so you can sign in. When you are ready for anyone to use it, click <b>Publish app</b> — with only this non-sensitive scope, Google verification review is not normally required.</li>
       <li>Create the sign-in key: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">APIs &amp; Services → Credentials → Create credentials → OAuth client ID</a>. Choose application type <b>Web application</b>.</li>
       <li>Under <b>Authorised JavaScript origins</b>, add the address where the site is hosted — the origin only, with no page path after it. For GitHub Pages that is <code>https://USERNAME.github.io</code> (replace USERNAME with your GitHub username; this still applies even though the page itself lives at <code>https://USERNAME.github.io/swift-study-plan/</code>). For testing on your own computer, also add <code>http://localhost</code> — and if your local server uses a port, add that exact origin too, for example <code>http://localhost:8000</code>. You do <b>not</b> need to add any authorised redirect URI; browser sign-in does not use one.</li>
-      <li>Click <b>Create</b> and copy the <b>Client ID</b> (it ends in <code>.apps.googleusercontent.com</code>). Paste it into the box below and save, then sign in with Google to test it.</li>
-      <li>So visitors never have to paste anything: open <code>index.html</code>, find <code>DEFAULT_GOOGLE_CLIENT_ID</code> in the config section of the script, paste your Client ID between the quotes, and commit that change to GitHub. Forks of this project must do the same with <b>their own</b> Client ID and their own authorised origin — a Client ID only works on the origins registered for it.</li>
+      <li>Click <b>Create</b> and copy the <b>Client ID</b> (it ends in <code>.apps.googleusercontent.com</code>). Paste it into the box below and save, then use Continue with Google above to test it.</li>
+      <li>So visitors never have to paste anything: open <code>index.html</code>, find <code>DEFAULT_GOOGLE_CLIENT_ID</code> in the config section of the script, paste your Client ID between the quotes, and commit that change to GitHub. Forks must do the same with <b>their own</b> Client ID and their own authorised origin — a Client ID only works on the origins registered for it.</li>
     </ol>
     <div class="banner"><b>The Client ID is a public identifier, not a secret.</b>
     It is safe to commit to a public GitHub repository and safe for visitors to see — Google checks the website address, not secrecy. Never paste a <b>client secret</b> (it starts with <code>GOCSPX-</code>) into this site or into GitHub; this site does not need one and will refuse it.</div>
-    <p class="small muted">Where the data goes: each signed-in user's progress is one JSON file (<code>swift-study-plan-progress.json</code>) in the hidden application data folder of <b>their own</b> Google Drive. It does not show up in their normal Drive view, only this app can access it, it counts against their own Drive storage (it is tiny), and they can revoke the app's access at any time from their Google Account permissions. The site owner has no access to any user's file.</p>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h2>1 · Google Client ID</h2>
-      <p class="small muted">Site owners: paste your OAuth Web Client ID here to test before committing it as the default. Learners: if the site owner has already set this up, you can skip this box and just sign in. The ID is stored only on this device.</p>
-      <label class="field" for="cfgClientId">Google OAuth Web Client ID</label>
-      <input type="text" id="cfgClientId" placeholder="123456789012-abc123….apps.googleusercontent.com" autocomplete="off">
-      <div class="msg" id="cfgMsg"></div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn" id="saveCfgBtn">Save Client ID</button>
-        <button class="btn ghost" id="clearCfgBtn">Remove from this device</button>
-      </div>
-      <h3>Use it on iPad / iPhone / another computer</h3>
-      <p class="small muted">If you are testing with a pasted Client ID, copy your setup code, open this site on the other device, and paste the code there. Once the Client ID is committed as the site default, no code is needed on any device — just sign in.</p>
-      <div class="row"><button class="btn secondary" id="copySetupBtn">Copy my setup code</button><span class="muted small" id="copySetupMsg"></span></div>
-      <label class="field" for="setupCodeIn">Paste a setup code from another device</label>
-      <input type="text" id="setupCodeIn" placeholder="#setup=…" autocomplete="off">
-      <div class="row" style="margin-top:12px"><button class="btn secondary" id="applySetupBtn">Apply setup code</button></div>
+    <p class="small muted">Where the data goes: each signed-in user's progress is one JSON file (<code>swift-study-plan-progress.json</code>) in the hidden application data folder of <b>their own</b> Google Drive. It does not show up in their normal Drive view, only this app can access it, it counts against their own Drive storage (it is tiny), and they can revoke the app's access at any time from their Google Account permissions. The site owner has no access to any user's file. There is no server behind this site, no database, no analytics and no tracking.</p>
+    <h3>Google Client ID (test on this device)</h3>
+    <p class="small muted">Paste your OAuth Web Client ID here to test before committing it as the default. It is stored only on this device.</p>
+    <label class="field" for="cfgClientId">Google OAuth Web Client ID</label>
+    <input type="text" id="cfgClientId" placeholder="123456789012-abc123….apps.googleusercontent.com" autocomplete="off">
+    <div class="msg" id="cfgMsg"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="saveCfgBtn">Save Client ID</button>
+      <button class="btn ghost" id="clearCfgBtn">Remove from this device</button>
     </div>
-
-    <div class="card">
-      <h2>2 · Sign in with Google</h2>
-      <div id="authSignedOut">
-        <p class="small muted">Google will ask for one permission only: storing this app's own data file in your Drive (<code>drive.appdata</code>). No access to your other Drive files, no password is ever typed into this site, and the sign-in token is kept in memory only — you may be asked to sign in again after reloading the page or after about an hour.</p>
-        <div class="msg" id="authMsg"></div>
-        <div class="row" style="margin-top:14px">
-          <button class="btn btn-google" id="googleSignInBtn"><span class="gmark" aria-hidden="true">G</span> Sign in with Google</button>
-        </div>
-      </div>
-      <div id="authSignedIn" class="hidden">
-        <p><b>Signed in with Google.</b></p>
-        <p class="small muted" id="cloudDetail">Progress file: <code>swift-study-plan-progress.json</code> in your Drive app data folder.</p>
-        <p class="small muted" id="lastSynced">Not synced yet in this session.</p>
-        <div class="row">
-          <button class="btn secondary" id="syncNowBtn">Sync now</button>
-          <button class="btn ghost" id="signOutBtn">Sign out</button>
-        </div>
-      </div>
-      <div class="msg" id="syncMsg"></div>
-      <div class="row"><button class="btn secondary hidden" id="retryBtn">Retry sync</button></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Backup safety net</h2>
-    <p class="small muted">Export a JSON backup of all progress, quiz scores and notes. Import it on any device to restore. Useful before changing phones or if anything ever goes wrong.</p>
-    <div class="row">
-      <button class="btn secondary" id="exportBtn">Download backup</button>
-      <button class="btn secondary" id="copyExportBtn">Copy backup text</button>
-      <span class="muted small" id="exportMsg"></span>
-    </div>
-    <label class="field" for="importText">Import backup (paste JSON, or choose the file)</label>
-    <textarea id="importText" placeholder='{"done":{…},"notes":{…}}'></textarea>
-    <div class="row" style="margin-top:12px">
-      <button class="btn" id="importBtn">Import pasted backup</button>
-      <label class="btn secondary" style="display:inline-flex;align-items:center">Choose backup file
-        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
-      </label>
-    </div>
-    <div class="msg" id="importMsg"></div>
-  </div>
-
-  <div class="card">
-    <h2>Open source &amp; privacy</h2>
-    <p class="small muted">This is an open-source project, released under the <b>MIT Licence</b>: use it, copy it, change it, fork it. Source code: <code>github.com/USERNAME/swift-study-plan</code> (site owner: replace USERNAME with your GitHub username once the repository is public). If you fork it, register your own Google Cloud project and Client ID for your own web address, as described above — your users' progress will then live in their own Drives, under your app registration.</p>
-    <p class="small muted">Privacy, plainly: there is no server behind this site, no database, no analytics and no tracking. The only Google permission requested is <code>https://www.googleapis.com/auth/drive.appdata</code> — access to this app's own hidden data folder in your Drive. Your progress file never passes through the site owner's hands.</p>
-  </div>
+    <h3>Use a pasted Client ID on another device</h3>
+    <p class="small muted">Copy your setup code, open this site on the other device, and paste the code there. Once the Client ID is committed as the site default, no code is needed on any device.</p>
+    <div class="row"><button class="btn secondary" id="copySetupBtn">Copy my setup code</button><span class="muted small" id="copySetupMsg"></span></div>
+    <label class="field" for="setupCodeIn">Paste a setup code from another device</label>
+    <input type="text" id="setupCodeIn" placeholder="#setup=…" autocomplete="off">
+    <div class="row" style="margin-top:12px"><button class="btn secondary" id="applySetupBtn">Apply setup code</button></div>
+    <h3>Open source</h3>
+    <p class="small muted">This is an open-source project, released under the <b>MIT Licence</b>: use it, copy it, change it, fork it. Source code: <code>github.com/USERNAME/swift-study-plan</code> (site owner: replace USERNAME with your GitHub username once the repository is public).</p>
+  </details>
 
 </section>
 <footer class="footer">
-  <b>Swift Study Plan</b> — an open-source 24-week plan from beginner to UK junior iOS developer, released under the MIT Licence.
+  <b>Swift Study Plan v2</b> — an open-source, personalised plan from beginner to UK junior iOS developer (24 weeks at the standard 4 days × 2 hours pace; faster or slower if your availability says so), released under the MIT Licence.
+  v2 changelog: personalised availability plan — study days, hours per day, start date, presets and a finish-date estimate, with progress preserved across pace changes.
   Sign in with Google and your progress is stored in your own Google Drive app data folder; no server, no tracking, and the site owner cannot see your progress.
   Source: <code>github.com/USERNAME/swift-study-plan</code>
 </footer>
@@ -378,7 +458,7 @@ var WEEKS = [
  [["Git properly","Branches, commits, merging and resolving a conflict on purpose."],
   ["Pull requests","Open a PR for a feature branch; review your own diff like a teammate."],
   ["Portfolio tidy","Pin best repos, write profile README, remove tutorial-only clutter."],
-  ["Mac decision session","Compare used M1/M2 Mac vs cloud Mac for Weeks 13+; decide and write down the plan and budget."]],
+  ["Mac decision session","Compare used M1/M2 Mac vs cloud Mac for Modules 13+; decide and write down the plan and budget."]],
  [["Branch","An independent line of development you merge back when ready."],
   ["Pull request","A proposal to merge a branch, with review and discussion."],
   ["Merge conflict","Git cannot auto-combine two changes to the same lines; you resolve manually."],
@@ -493,8 +573,8 @@ var WEEKS = [
   ["Feedback loop","Acting on critique, then re-testing to confirm improvement."]]]
 ];
 var CHECKPOINTS = {
- 3:"<b>Checkpoint — Week 3:</b> Is Swift Playgrounds on iPad enough so far? It should be. If you are loving Swift already, start watching used M1/M2 Mac mini and MacBook Air prices (16GB RAM if you can; never Intel) — but do not buy yet.",
- 12:"<b>Checkpoint — Week 12, the Mac decision:</b> Weeks 13+ need Xcode, which needs macOS. Options: a used/refurbished M1 or M2 Mac mini or MacBook Air (best long-term value), or rent a cloud Mac for a month as a bridge. Decide this week so Week 13 starts on time."
+ 3:"<b>Checkpoint — Module 3:</b> Is Swift Playgrounds on iPad enough so far? It should be. If you are loving Swift already, start watching used M1/M2 Mac mini and MacBook Air prices (16GB RAM if you can; never Intel) — but do not buy yet.",
+ 12:"<b>Checkpoint — Module 12, the Mac decision:</b> Modules 13+ need Xcode, which needs macOS. Options: a used/refurbished M1 or M2 Mac mini or MacBook Air (best long-term value), or rent a cloud Mac for a month as a bridge. Decide now so Module 13 starts on time, whenever your pace reaches it."
 };
 </script>
 <script>
@@ -606,68 +686,331 @@ function quizOptions(w,q){
   if((w+q)%2) rotated.reverse();
   return rotated.map(function(idx){ return {idx:idx, text:concepts[idx][1]}; });
 }
+/* ---------------- Version 2: personalised availability ----------------
+   The curriculum is fixed: 24 modules, 384 bite-size tasks, 192 hours.
+   Each task counts as ~30 minutes. The learner's availability decides how
+   tasks are chunked into study sessions (days) and personal plan weeks:
+     tasks per session = hours per day x 2  (5h = 10 tasks, 1h = 2, 0.5h = 1)
+     sessions per week = study days per week
+   Task IDs never change, so completed tasks, quiz answers and notes survive
+   any pace change. Settings live in state.settings, so they are saved
+   locally, included in backup export/import, and synced via Google Drive. */
+function defaultSettings(){
+  return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:""};
+}
+function getSettings(){
+  var raw=(state.settings&&typeof state.settings==="object")?state.settings:{};
+  var days=parseInt(raw.daysPerWeek,10);
+  if(!(days>=1&&days<=7)) days=4;
+  var hours=parseFloat(raw.hoursPerDay);
+  if(!(hours>=0.5&&hours<=8)) hours=2;
+  hours=Math.round(hours*2)/2;
+  var start=/^\d{4}-\d{2}-\d{2}$/.test(raw.startDate||"")?raw.startDate:todayKey();
+  var theme=["light","dark","system"].indexOf(raw.theme)!==-1?raw.theme:"system";
+  return {daysPerWeek:days, hoursPerDay:hours, startDate:start, theme:theme,
+          settingsUpdatedAt:raw.settingsUpdatedAt||""};
+}
+function fmtHours(h){ return (h%1===0?String(h):h.toFixed(1))+"h"; }
+function addDays(key,n){
+  var p=key.split("-").map(Number);
+  return new Date(p[0],p[1]-1,p[2]+n);
+}
+function fmtDate(d){
+  return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+var ALL_TASKS=[], TASK_INDEX={};
+WEEKS.forEach(function(week,wi){
+  week[4].forEach(function(sess,si){
+    taskList(wi+1,si+1).forEach(function(t,ti){
+      var id=(wi+1)+"-"+(si+1)+"-"+ti;
+      TASK_INDEX[id]=ALL_TASKS.length;
+      ALL_TASKS.push({id:id, module:wi+1, session:si+1, ti:ti, task:t});
+    });
+  });
+});
+function buildSchedule(settings){
+  var perSession=Math.max(1,Math.round(settings.hoursPerDay*2));
+  var sessions=[];
+  for(var i=0;i<ALL_TASKS.length;i+=perSession){
+    var chunk=ALL_TASKS.slice(i,i+perSession);
+    var idx=sessions.length;
+    var weekIdx=Math.floor(idx/settings.daysPerWeek);
+    var dayIdx=idx%settings.daysPerWeek;
+    sessions.push({index:idx, week:weekIdx+1, day:dayIdx+1,
+      date:addDays(settings.startDate, weekIdx*7+dayIdx),
+      tasks:chunk, hours:chunk.length/2});
+  }
+  var weeks=[];
+  sessions.forEach(function(sess){
+    if(!weeks[sess.week-1]) weeks[sess.week-1]={week:sess.week, sessions:[]};
+    weeks[sess.week-1].sessions.push(sess);
+  });
+  return {perSession:perSession, sessions:sessions, weeks:weeks,
+          totalWeeks:weeks.length,
+          finishDate:sessions.length?sessions[sessions.length-1].date:null};
+}
+function planWeekForTaskId(id){
+  var settings=getSettings();
+  var perSession=Math.max(1,Math.round(settings.hoursPerDay*2));
+  var sessionIdx=Math.floor((TASK_INDEX[id]||0)/perSession);
+  return Math.floor(sessionIdx/settings.daysPerWeek)+1;
+}
+function quizHTML(w){
+  var week=WEEKS[w-1], qz=state.quiz[w]||{answers:{},best:null}, html="";
+  html+='<div class="checkpoint"><b>Module '+w+' milestone:</b> '+esc(week[2])+'</div>';
+  html+='<div class="quiz"><h4>Module '+w+' quiz — '+esc(week[0])+'</h4><div class="muted small">Four questions. '
+    +(qz.best!=null?"Best score so far: <b>"+qz.best+" / 4</b>.":"Answer all four to set your score.")+'</div>';
+  week[5].forEach(function(concept,qi){
+    var chosen=qz.answers[qi];
+    html+='<div class="q"><p>'+(qi+1)+'. What best describes “'+esc(concept[0])+'”?</p><div class="opts">';
+    quizOptions(w,qi).forEach(function(opt){
+      var cls="opt";
+      if(chosen!=null){ if(opt.idx===qi) cls+=" correct"; else if(opt.idx===chosen) cls+=" wrong"; }
+      html+='<button class="'+cls+'" data-quiz="'+w+":"+qi+":"+opt.idx+'">'+esc(opt.text)+'</button>';
+    });
+    html+='</div><div class="explain'+(chosen!=null?" show":"")+'">'+(chosen===qi?"Correct. ":"")
+      +esc(concept[0])+" — "+esc(concept[1])+'</div></div>';
+  });
+  html+='</div>';
+  html+='<label class="field" for="notes-'+w+'">Module '+w+' notes</label>'
+    +'<textarea id="notes-'+w+'" data-notes="'+w+'" placeholder="What clicked, what is still fuzzy, links to your repos…">'
+    +esc(state.notes[w]||"")+'</textarea>';
+  return html;
+}
 function renderWeeks(){
-  var html="";
-  WEEKS.forEach(function(week,wi){
-    var w=wi+1;
-    html+='<div class="week" id="week-'+w+'"><button class="week-head" data-week-toggle="'+w+'" aria-expanded="false">'
-      +'<span class="wnum">'+w+'</span><span class="t"><b>'+esc(week[0])+'</b><span>'+esc(week[1])+' · Milestone: '+esc(week[2])+'</span></span>'
-      +'<span class="wpct" id="wpct-'+w+'">0%</span></button><div class="week-body">';
-    if(CHECKPOINTS[w]) html+='<div class="checkpoint">'+CHECKPOINTS[w]+'</div>';
-    if(w>12) html+='<div class="checkpoint"><b>Mac / cloud Mac week.</b> Coding tasks now assume Xcode access from your Week 12 decision. Watching, AI and recall still work on Windows/iPhone.</div>';
-    week[4].forEach(function(sess,si){
-      var s=si+1;
-      html+='<div class="session" id="session-'+w+'-'+s+'"><h4>Session '+s+': '+esc(sess[0])+'</h4>'
-        +'<div class="sub">2 hours · Watch 25 → Code 60 → AI 20 → Recall 15</div>';
-      taskList(w,s).forEach(function(t,ti){
-        var id=w+"-"+s+"-"+ti, done=!!state.done[id];
-        html+='<button class="task'+(done?" done":"")+'" data-task="'+id+'" aria-pressed="'+done+'">'
-          +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" · "+t.mins+" min — "+esc(t.title)+'</b>'
+  var settings=getSettings(), schedule=buildSchedule(settings), html="";
+  schedule.weeks.forEach(function(pw){
+    var modules=[];
+    pw.sessions.forEach(function(sess){
+      sess.tasks.forEach(function(t){ if(modules.indexOf(t.module)===-1) modules.push(t.module); });
+    });
+    var modLabel=modules.length===1
+      ? "Module "+modules[0]+" · "+WEEKS[modules[0]-1][0]
+      : "Modules "+modules[0]+"–"+modules[modules.length-1]+" · "
+        +WEEKS[modules[0]-1][0]+" → "+WEEKS[modules[modules.length-1]-1][0];
+    var first=pw.sessions[0], last=pw.sessions[pw.sessions.length-1];
+    html+='<div class="week" id="week-'+pw.week+'"><button class="week-head" data-week-toggle="'+pw.week+'" aria-expanded="false">'
+      +'<span class="wnum">'+pw.week+'</span><span class="t"><b>Your Week '+pw.week+'</b><span>'
+      +esc(modLabel)+' · '+fmtDate(first.date)
+      +(pw.sessions.length>1?" – "+fmtDate(last.date):"")
+      +'</span></span><span class="wpct" id="wpct-'+pw.week+'">0%</span></button><div class="week-body">';
+    pw.sessions.forEach(function(sess){
+      html+='<div class="session" id="plan-session-'+sess.index+'"><h4>Day '+sess.day+' · '+fmtDate(sess.date)+'</h4>'
+        +'<div class="sub">'+fmtHours(sess.hours)+' · '+sess.tasks.length+' task'+(sess.tasks.length===1?"":"s")
+        +' · Watch → Code → AI/vibe-code → Recall, in curriculum order</div>';
+      [3,12].forEach(function(m){
+        var starts=sess.tasks.some(function(t){return t.module===m&&t.session===1&&t.ti===0;});
+        if(starts&&CHECKPOINTS[m]) html+='<div class="checkpoint">'+CHECKPOINTS[m]+'</div>';
+      });
+      sess.tasks.forEach(function(item){
+        var t=item.task, done=!!state.done[item.id];
+        html+='<button class="task'+(done?" done":"")+'" data-task="'+item.id+'" aria-pressed="'+done+'">'
+          +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" — "+esc(t.title)+'</b>'
           +esc(t.body)
           +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
-          +'<span class="chips"><span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
-          +(w<=12?'<span class="chip">No Mac needed</span>':'')+'</span></span></button>';
+          +'<span class="chips"><span class="chip module">Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>'
+          +'<span class="chip">≈30 min</span>'
+          +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
+          +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
+          +'</span></span></button>';
       });
+      var completedModules=[];
+      sess.tasks.forEach(function(t){ if(t.session===4&&t.ti===3) completedModules.push(t.module); });
+      completedModules.forEach(function(m){ html+=quizHTML(m); });
       html+='</div>';
     });
-    /* quiz */
-    var qz=state.quiz[w]||{answers:{},best:null};
-    html+='<div class="quiz"><h4>Week '+w+' quiz</h4><div class="muted small">Four questions. '+(qz.best!=null?"Best score so far: <b>"+qz.best+" / 4</b>.":"Answer all four to set your score.")+'</div>';
-    week[5].forEach(function(concept,qi){
-      var chosen=qz.answers[qi];
-      html+='<div class="q"><p>'+(qi+1)+'. What best describes “'+esc(concept[0])+'”?</p><div class="opts">';
-      quizOptions(w,qi).forEach(function(opt){
-        var cls="opt";
-        if(chosen!=null){ if(opt.idx===qi) cls+=" correct"; else if(opt.idx===chosen) cls+=" wrong"; }
-        html+='<button class="'+cls+'" data-quiz="'+w+":"+qi+":"+opt.idx+'">'+esc(opt.text)+'</button>';
-      });
-      html+='</div><div class="explain'+(chosen!=null?" show":"")+'">'+(chosen===qi?"Correct. ":"")+esc(concept[0])+" — "+esc(concept[1])+'</div></div>';
-    });
-    html+='</div>';
-    html+='<label class="field" for="notes-'+w+'">Week '+w+' notes</label>'
-      +'<textarea id="notes-'+w+'" data-notes="'+w+'" placeholder="What clicked, what is still fuzzy, links to your repos…">'+esc(state.notes[w]||"")+'</textarea>';
     html+='</div></div>';
   });
   $("weeks").innerHTML=html;
 }
 function refreshStats(){
-  var total=0,done=0,sessionsDone=0;
-  WEEKS.forEach(function(week,wi){ var w=wi+1,wd=0;
-    week[4].forEach(function(sess,si){ var sd=0;
-      for(var ti=0;ti<4;ti++){ total++; if(state.done[w+"-"+(si+1)+"-"+ti]){done++;wd++;sd++;} }
-      if(sd===4) sessionsDone++;
-    });
-    var el=$("wpct-"+w); if(el) el.textContent=Math.round(wd/16*100)+"%";
+  var settings=getSettings(), schedule=buildSchedule(settings);
+  var done=0;
+  ALL_TASKS.forEach(function(t){ if(state.done[t.id]) done++; });
+  var sessionsDone=0;
+  schedule.sessions.forEach(function(sess){
+    if(sess.tasks.every(function(t){return state.done[t.id];})) sessionsDone++;
   });
-  var pct=total?Math.round(done/total*100):0;
+  schedule.weeks.forEach(function(pw){
+    var total=0, wd=0;
+    pw.sessions.forEach(function(sess){
+      sess.tasks.forEach(function(t){ total++; if(state.done[t.id]) wd++; });
+    });
+    var el=$("wpct-"+pw.week);
+    if(el) el.textContent=(total?Math.round(wd/total*100):0)+"%";
+  });
+  var pct=ALL_TASKS.length?Math.round(done/ALL_TASKS.length*100):0;
   $("stPct").textContent=pct+"%"; $("overallBar").style.width=pct+"%";
-  $("stTasks").textContent=done+" / "+total;
-  $("stSessions").textContent=sessionsDone+" / 96";
+  $("stTasks").textContent=done+" / "+ALL_TASKS.length;
+  $("stSessions").textContent=sessionsDone+" / "+schedule.sessions.length;
   $("stDays").textContent=(state.studyDays||[]).length;
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
 }
-function rerender(){ renderWeeks(); refreshStats(); }
+function rerender(){ renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); }
+
+/* ---------------- Availability controls (Version 2) ---------------- */
+var PRESETS=[
+  {name:"Light",     days:3, hours:1},
+  {name:"Standard",  days:4, hours:2},
+  {name:"Focused",   days:5, hours:3},
+  {name:"Intensive", days:7, hours:5}
+];
+/* ============================================================
+   OWNER: FUTURE UPDATES / ROADMAP — edit this list freely.
+   Each item: {title, detail, status}. It renders in the
+   "Future updates" section at the bottom of the plan page.
+   ============================================================ */
+var ROADMAP=[
+  {title:"Choose your study weekdays", status:"Planned",
+   detail:"Pick exact days (for example Monday, Wednesday, Friday) instead of the first days of each week, with optional reminder times."},
+  {title:"Streaks and gentle reminders", status:"Planned",
+   detail:"A study streak, rest-day awareness, and a nudge when a planned study day is about to slip."},
+  {title:"More learning tracks", status:"Considering",
+   detail:"The same availability-based planner for other paths, such as Android/Kotlin or web development."},
+  {title:"Shareable progress", status:"Considering",
+   detail:"An opt-in public progress page or badge for GitHub and LinkedIn, without exposing notes."}
+];
+function updateHero(){
+  var s=getSettings(), schedule=buildSchedule(s);
+  $("heroTitle").textContent="Beginner to UK junior iOS developer, at your pace.";
+  $("heroSub").innerHTML="Your plan: <b>"+s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" a week × "
+    +fmtHours(s.hoursPerDay)+"</b> — "+schedule.totalWeeks+" weeks, "+schedule.sessions.length
+    +" sessions, 384 bite-size tasks (192 hours), finishing around "+fmtDate(schedule.finishDate)
+    +". Built for a Windows laptop for videos, Git and AI tools · iPad Swift Playgrounds for building · "
+    +"iPhone for testing. Modules 1–12 need no Mac. Change your pace any time in My availability below — "
+    +"your progress stays put.";
+}
+function syncAvailabilityUI(){
+  var s=getSettings(), schedule=buildSchedule(s), hpw=s.daysPerWeek*s.hoursPerDay;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(b){
+    var active=Number(b.getAttribute("data-days"))===s.daysPerWeek;
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",active);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
+    var p=b.getAttribute("data-preset").split(",").map(Number);
+    b.classList.toggle("active",p[0]===s.daysPerWeek&&p[1]===s.hoursPerDay);
+  });
+  if(document.activeElement!==$("hoursSel")) $("hoursSel").value=String(s.hoursPerDay);
+  if(document.activeElement!==$("startDate")) $("startDate").value=s.startDate;
+  $("avHoursWeek").textContent=fmtHours(hpw);
+  $("avWeeks").textContent=schedule.totalWeeks;
+  $("avSessions").textContent=schedule.sessions.length;
+  $("avFinish").textContent=schedule.finishDate?fmtDate(schedule.finishDate):"—";
+  $("availSummary").innerHTML="At <b>"+s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" × "
+    +fmtHours(s.hoursPerDay)+"</b> ("+fmtHours(hpw)+" a week) you cover the full curriculum — "
+    +"<b>384 tasks, 192 hours</b> — in <b>"+schedule.totalWeeks+" weeks</b> ("
+    +schedule.sessions.length+" study sessions), finishing around <b>"+fmtDate(schedule.finishDate)
+    +"</b> if you start "+fmtDate(addDays(s.startDate,0))+" and keep the pace. "
+    +"Changing pace never loses completed tasks, quizzes or notes.";
+  var warn=$("availWarn");
+  if(hpw>25){
+    warn.className="banner";
+    warn.innerHTML="<b>That's an intensive pace ("+fmtHours(hpw)+" a week).</b> It can work for a short "
+      +"sprint, but protect your sleep, take real breaks between tasks, and consider a rest day — "
+      +"consistency and recall beat raw speed when interview time comes.";
+  }else if(schedule.totalWeeks>40){
+    warn.className="banner";
+    warn.innerHTML="<b>That's a gentle pace — about "+schedule.totalWeeks+" weeks.</b> Perfectly fine: "
+      +"short, regular sessions build strong habits. Protect your study days, tick tasks as you go, and "
+      +"revisit earlier modules now and then so the early topics stay fresh.";
+  }else{
+    warn.className="banner hidden";
+    warn.innerHTML="";
+  }
+}
+function updateSettings(patch){
+  var s=getSettings();
+  Object.keys(patch).forEach(function(k){ s[k]=patch[k]; });
+  s.settingsUpdatedAt=nowISO();
+  state.settings=s;
+  touch(); /* saves locally and schedules Google Drive sync */
+  rerender();
+}
+(function initAvailability(){
+  var dayHtml="";
+  for(var d=1;d<=7;d++)
+    dayHtml+='<button type="button" class="daybtn" data-days="'+d+'" aria-pressed="false">'+d+'</button>';
+  $("dayBtns").innerHTML=dayHtml;
+  var opt="";
+  for(var h=0.5;h<=8.01;h+=0.5)
+    opt+='<option value="'+h+'">'+fmtHours(h)+' per study day</option>';
+  $("hoursSel").innerHTML=opt;
+  $("presetRow").innerHTML=PRESETS.map(function(p){
+    return '<button type="button" class="preset" data-preset="'+p.days+","+p.hours+'"><b>'
+      +esc(p.name)+'</b><span>'+p.days+" days × "+fmtHours(p.hours)+"</span></button>";
+  }).join("");
+  $("roadmapList").innerHTML=ROADMAP.map(function(item){
+    return "<li><b>"+esc(item.title)+"</b>"
+      +(item.status?'<span class="status-tag">'+esc(item.status)+"</span>":"")
+      +"<br>"+esc(item.detail)+"</li>";
+  }).join("");
+  document.addEventListener("click",function(ev){
+    var db=ev.target.closest("[data-days]");
+    if(db){ updateSettings({daysPerWeek:Number(db.getAttribute("data-days"))}); return; }
+    var pb=ev.target.closest("[data-preset]");
+    if(pb){
+      var p=pb.getAttribute("data-preset").split(",").map(Number);
+      updateSettings({daysPerWeek:p[0], hoursPerDay:p[1]});
+    }
+  });
+  $("hoursSel").addEventListener("change",function(){
+    updateSettings({hoursPerDay:parseFloat(this.value)});
+  });
+  $("startDate").addEventListener("change",function(){
+    if(this.value) updateSettings({startDate:this.value});
+  });
+  /* Anchor a start date for existing users (default 4 x 2, unchanged plan).
+     settingsUpdatedAt stays empty so real settings from another device win
+     the sync merge over this untouched default. */
+  if(!state.settings||!state.settings.daysPerWeek){
+    state.settings=defaultSettings();
+    saveLocal();
+  }
+})();
+
+/* ---------------- Theme: Light / Dark / System ----------------
+   The head script applies the saved choice before first paint. The choice
+   is kept in localStorage for this device and in state.settings so it also
+   syncs through Google Drive and backup export/import. */
+function applyTheme(choice,persist){
+  if(["light","dark","system"].indexOf(choice)===-1) choice="system";
+  var dark=choice==="dark"||(choice!=="light"&&window.matchMedia
+    &&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  document.documentElement.setAttribute("data-theme-choice",choice);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme-choice-btn]"),function(b){
+    var active=b.getAttribute("data-theme-choice-btn")===choice;
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",active);
+  });
+  if(persist){ try{ localStorage.setItem("swift-theme",choice); }catch(e){} }
+}
+function setTheme(choice){
+  applyTheme(choice,true);
+  var s=getSettings(); s.theme=choice; s.settingsUpdatedAt=nowISO();
+  state.settings=s;
+  touch(); /* saves locally and schedules Google Drive sync */
+}
+(function initTheme(){
+  var stored=null;
+  try{ stored=localStorage.getItem("swift-theme"); }catch(e){}
+  applyTheme(stored||getSettings().theme||"system",false);
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-theme-choice-btn]");
+    if(b) setTheme(b.getAttribute("data-theme-choice-btn"));
+  });
+  if(window.matchMedia){
+    var mq=matchMedia("(prefers-color-scheme: dark)");
+    var onChange=function(){
+      if(document.documentElement.getAttribute("data-theme-choice")==="system")
+        applyTheme("system",false);
+    };
+    if(mq.addEventListener) mq.addEventListener("change",onChange);
+    else if(mq.addListener) mq.addListener(onChange);
+  }
+})();
 
 /* ---------------- Interactions ---------------- */
 document.addEventListener("click",function(ev){
@@ -692,18 +1035,22 @@ document.addEventListener("click",function(ev){
       var score=[0,1,2,3].filter(function(i){return ans[i]===i;}).length;
       if(state.quiz[w].best==null||score>state.quiz[w].best) state.quiz[w].best=score;
     }
-    touch(); rerender(); $("week-"+w).classList.add("open"); return; }
+    touch(); rerender(); $("week-"+planWeekForTaskId(w+"-4-3")).classList.add("open"); return; }
 });
-function reopenAround(taskId){ var w=taskId.split("-")[0]; var el=$("week-"+w); if(el) el.classList.add("open"); }
+function reopenAround(taskId){ var el=$("week-"+planWeekForTaskId(taskId)); if(el) el.classList.add("open"); }
 document.addEventListener("change",function(ev){
   var n=ev.target.closest("[data-notes]");
   if(n){ state.notes[n.getAttribute("data-notes")]=n.value; state.notesAt[n.getAttribute("data-notes")]=nowISO(); touch(); }
 });
 $("continueBtn").addEventListener("click",function(){
-  for(var w=1;w<=24;w++) for(var s=1;s<=4;s++){
-    var complete=[0,1,2,3].every(function(ti){return state.done[w+"-"+s+"-"+ti];});
-    if(!complete){ $("week-"+w).classList.add("open");
-      $("session-"+w+"-"+s).scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  var schedule=buildSchedule(getSettings());
+  for(var i=0;i<ALL_TASKS.length;i++){
+    if(!state.done[ALL_TASKS[i].id]){
+      var sess=schedule.sessions[Math.floor(i/schedule.perSession)];
+      $("week-"+sess.week).classList.add("open");
+      $("plan-session-"+sess.index).scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
   }
   window.scrollTo({top:0,behavior:"smooth"});
 });
@@ -717,6 +1064,10 @@ function showView(which){
 $("tab-plan").addEventListener("click",function(){showView("plan");});
 $("tab-sync").addEventListener("click",function(){showView("sync");});
 $("goSyncBtn").addEventListener("click",function(){showView("sync");});
+$("tab-avail").addEventListener("click",function(){
+  showView("plan");
+  $("availability").scrollIntoView({behavior:"smooth",block:"start"});
+});
 </script>
 <script>
 "use strict";
@@ -748,11 +1099,11 @@ var tokenClient=null, tokenClientForId="";
 function setStatus(text,kind){
   var el=$("syncStatus"); el.textContent=text; el.className="status"+(kind?" "+kind:"");
   var banner=$("syncBanner");
-  if(kind==="ok"){ banner.className="banner ok"; banner.innerHTML="<b>Google Drive sync is on.</b> "+esc(text)+". Sign in with the same Google account on your iPad, iPhone or another computer and your progress will be there."; }
-  else if(sessionExpired){ banner.className="banner"; banner.innerHTML="<b>Your Google session expired.</b> Your progress is safe on this device — open the Cloud sync tab and sign in with Google again to resume syncing."; }
-  else if(signedIn){ banner.className="banner"; banner.innerHTML="<b>Signed in, but sync needs attention.</b> "+esc(text)+". Your progress is still saved on this device — use Retry in the Cloud sync tab."; }
-  else if(effectiveClientId()){ banner.className="banner"; banner.innerHTML="<b>Almost there:</b> open the Cloud sync tab and sign in with Google to turn sync on. Until then, progress is saved on this device only."; }
-  else { banner.className="banner"; banner.innerHTML="<b>Google sync is not set up yet.</b> Progress is saved on this device only, so you can start Week 1 today. Site owner: open the Cloud sync tab for the one-time Google setup — then anyone can sign in with their Gmail on Windows, iPad and iPhone."; }
+  if(kind==="ok"){ banner.className="banner ok"; banner.innerHTML="<b>Your progress is saved.</b> Sign in with the same Gmail on your phone, tablet or another computer and everything will be there."; }
+  else if(sessionExpired){ banner.className="banner"; banner.innerHTML="<b>Please sign in again.</b> Your progress is safe on this device — tap Sign in to keep saving to your Google Drive."; }
+  else if(signedIn){ banner.className="banner"; banner.innerHTML="<b>Signed in, but saving needs attention.</b> Your progress is still saved on this device — open Cloud sync and tap Try saving again."; }
+  else if(effectiveClientId()){ banner.className="banner"; banner.innerHTML="<b>Save your progress everywhere:</b> tap Sign in and continue with Google. Until then, progress is saved on this device only."; }
+  else { banner.className="banner"; banner.innerHTML="<b>Sign-in is being set up by the site owner.</b> You can still use the full plan — progress is saved on this device and will carry over when sign-in is ready."; }
   $("retryBtn").classList.toggle("hidden", !(signedIn && lastSyncError));
 }
 function timeNow(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -763,8 +1114,12 @@ function updateAuthUI(){
   var last="";
   try{ last=localStorage.getItem(LS_LAST_SYNC)||""; }catch(e){}
   $("lastSynced").textContent = last
-    ? "Last synced to your Google Drive: "+new Date(last).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"."
-    : "Not synced yet. Your first sync creates the progress file in your Drive app data folder.";
+    ? "Last saved "+new Date(last).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"."
+    : "Your progress saves automatically.";
+  var hasClientId=!!effectiveClientId();
+  $("signinSetupNote").classList.toggle("hidden",hasClientId||signedIn);
+  $("googleSignInBtn").disabled=!hasClientId;
+  $("headerSignInBtn").textContent=signedIn?"Connected ✓":"Sign in";
 }
 function gisReady(){ return !!(window.google && google.accounts && google.accounts.oauth2); }
 function initGoogle(){
@@ -793,7 +1148,7 @@ window.addEventListener("load",function(){ initGoogle(); });
 function onTokenResponse(resp){
   if(!resp || resp.error){
     var detail=(resp&&(resp.error_description||resp.error))||"unknown error";
-    showMsg("authMsg","Google sign-in did not complete ("+detail+"). Check that this site's address is listed under Authorised JavaScript origins in Google Cloud Console, then try again. Your progress on this device is unaffected.","err");
+    showMsg("authMsg","Sign-in didn't finish. Please try again — your progress on this device is safe either way.","err");
     setStatus("Not signed in · this device only","err");
     return;
   }
@@ -806,28 +1161,32 @@ function onTokenResponse(resp){
 }
 function onTokenError(err){
   var type=(err&&err.type)||"";
-  if(type==="popup_closed") showMsg("authMsg","The Google sign-in window was closed before finishing. Tap Sign in with Google and complete it to turn sync on.","err");
-  else if(type==="popup_failed_to_open") showMsg("authMsg","Your browser blocked the Google sign-in window. Allow pop-ups for this site, then tap Sign in with Google again.","err");
-  else showMsg("authMsg","Google sign-in could not start. Check your internet connection and that this site's address is an authorised JavaScript origin in Google Cloud Console, then try again.","err");
+  if(type==="popup_closed") showMsg("authMsg","The Google window was closed before finishing. Tap Continue with Google and complete it to save your progress.","err");
+  else if(type==="popup_failed_to_open") showMsg("authMsg","Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue with Google again.","err");
+  else showMsg("authMsg","Sign-in could not start. Check your internet connection and try again.","err");
 }
 function signInWithGoogle(){
   var id=effectiveClientId();
   if(!id){
-    showMsg("authMsg","This copy of the site has no Google Client ID yet. Site owner: follow the one-time setup above, paste the Client ID in box 1, and save it — then sign-in will work for everyone.","err");
+    showMsg("authMsg","Sign-in is being set up by the site owner. You can still use the plan — progress saves on this device.","err");
     return;
   }
   var problem=validateClientId(id);
   if(problem){ showMsg("authMsg",problem,"err"); return; }
   initGoogle();
   if(!tokenClient){
-    showMsg("authMsg","The Google sign-in library has not loaded yet — check your internet connection, wait a moment, and tap again.","err");
+    showMsg("authMsg","Google sign-in is still loading — check your internet connection, wait a moment, and tap again.","err");
     return;
   }
-  showMsg("authMsg","Opening Google sign-in…","");
+  showMsg("authMsg","Opening Google…","");
   try{ tokenClient.requestAccessToken({prompt:""}); }
-  catch(e){ showMsg("authMsg","Google sign-in could not start. Refresh the page and try again.","err"); }
+  catch(e){ showMsg("authMsg","Sign-in could not start. Refresh the page and try again.","err"); }
 }
 $("googleSignInBtn").addEventListener("click",signInWithGoogle);
+$("headerSignInBtn").addEventListener("click",function(){
+  if(signedIn||!effectiveClientId()){ showView("sync"); return; }
+  signInWithGoogle();
+});
 function clearSession(expired){
   accessToken=null; tokenExpiresAt=0; signedIn=false; driveFileId=null;
   sessionExpired=!!expired;
@@ -839,13 +1198,13 @@ $("signOutBtn").addEventListener("click",function(){
   }
   clearSession(false);
   setStatus("Not signed in · this device only","");
-  showMsg("syncMsg","Signed out. Progress on this device is kept, and the copy in your Google Drive is untouched. Sign in again to resume syncing.","ok");
+  showMsg("syncMsg","Signed out. Your progress stays on this device and in your Google Drive. Sign in again any time.","ok");
 });
 function expireSession(){
   clearSession(true);
   lastSyncError="session expired";
-  setStatus("Google session expired — sign in again","err");
-  showMsg("authMsg","Your Google session expired (sign-in tokens last about an hour). Your progress is safe on this device — tap Sign in with Google to resume syncing; nothing will be lost.","err");
+  setStatus("Please sign in again","err");
+  showMsg("authMsg","Please sign in again to keep saving. Your progress is safe on this device — nothing will be lost.","err");
 }
 
 /* ---- Drive API (appDataFolder only) ---- */
@@ -911,7 +1270,9 @@ function mergeStates(local,cloud){
   local=normalizeState(local); cloud=normalizeState(cloud);
   var out=blankState();
   out.updatedAt=[local.updatedAt||"",cloud.updatedAt||""].sort().pop();
-  out.settings=(local.updatedAt>=(cloud.updatedAt||""))?local.settings:cloud.settings;
+  var localSettings=local.settings||{}, cloudSettings=cloud.settings||{};
+  out.settings=((localSettings.settingsUpdatedAt||local.updatedAt||"")
+    >=(cloudSettings.settingsUpdatedAt||cloud.updatedAt||""))?localSettings:cloudSettings;
   var ids={};
   [local,cloud].forEach(function(s){
     Object.keys(s.done).concat(Object.keys(s.deletedTasks)).forEach(function(id){ ids[id]=true; });
@@ -966,6 +1327,7 @@ function adoptState(incoming){
   var openWeeks=Array.prototype.map.call(document.querySelectorAll(".week.open"),function(el){return el.id;});
   state=normalizeState(incoming);
   saveLocal(); rerender();
+  applyTheme(getSettings().theme||"system",true);
   openWeeks.forEach(function(id){ var el=$(id); if(el) el.classList.add("open"); });
 }
 
@@ -975,11 +1337,11 @@ async function syncWithCloud(manual){
   if(syncInProgress){ syncQueued=true; return; }
   if(!navigator.onLine){
     lastSyncError="offline";
-    setStatus("Offline — saved on this device","err");
+    setStatus("Offline — kept on this device","err");
     return;
   }
   syncInProgress=true;
-  setStatus("Syncing with Google Drive…","");
+  setStatus("Saving…","");
   try{
     var file=await findDriveFile();
     if(!file){
@@ -996,13 +1358,13 @@ async function syncWithCloud(manual){
     try{ localStorage.setItem(LS_LAST_SYNC,nowISO()); }catch(e){}
     showMsg("syncMsg","","");
     updateAuthUI();
-    setStatus("Saved to Google Drive "+timeNow(),"ok");
+    setStatus("Saved "+timeNow(),"ok");
   }catch(err){
     if(err&&err.status===401){ expireSession(); }
     else{
       lastSyncError=(err&&err.message)||String(err);
-      setStatus("Sync failed — saved on this device","err");
-      showMsg("syncMsg","Sync with Google Drive failed ("+lastSyncError+"). Your progress is safe on this device. Check your internet connection, then tap Retry sync. If Google says the app is not verified or access is blocked, the site owner may need to publish the app or add your Gmail as a test user in Google Cloud Console.","err");
+      setStatus("Saving failed — kept on this device","err");
+      showMsg("syncMsg","Saving to Google Drive didn't work. Your progress is safe on this device — check your internet connection, then tap Try saving again.","err");
     }
   }finally{
     syncInProgress=false;
@@ -1015,7 +1377,7 @@ function scheduleSync(){
   syncTimer=setTimeout(function(){ syncWithCloud(false); },1500);
 }
 window.addEventListener("online",function(){ if(signedIn&&lastSyncError) syncWithCloud(true); });
-window.addEventListener("offline",function(){ if(signedIn) setStatus("Offline — saved on this device","err"); });
+window.addEventListener("offline",function(){ if(signedIn) setStatus("Offline — kept on this device","err"); });
 $("retryBtn").addEventListener("click",function(){ syncWithCloud(true); });
 $("syncNowBtn").addEventListener("click",function(){ syncWithCloud(true); });
 
@@ -1032,7 +1394,7 @@ function applyClientId(id,message){
 }
 $("saveCfgBtn").addEventListener("click",function(){
   applyClientId($("cfgClientId").value.trim(),
-    "Client ID saved on this device. Now tap Sign in with Google. To make this the default for every visitor, paste the same ID into DEFAULT_GOOGLE_CLIENT_ID in index.html and commit it to GitHub.");
+    "Client ID saved on this device. Now tap Continue with Google. To make this the default for every visitor, paste the same ID into DEFAULT_GOOGLE_CLIENT_ID in index.html and commit it to GitHub.");
 });
 $("clearCfgBtn").addEventListener("click",function(){
   config=null;
@@ -1059,7 +1421,7 @@ $("applySetupBtn").addEventListener("click",function(){
   try{
     var cfg=JSON.parse(b64urlDecode(raw.slice(at+7)));
     applyClientId(String((cfg&&(cfg.clientId||cfg.client_id))||"").trim(),
-      "Setup code applied — this device has the Client ID. Now sign in with Google.");
+      "Setup code applied — this device has the Client ID. Now tap Continue with Google.");
   }catch(e){ showMsg("cfgMsg","Could not read that setup code. Copy it again from the other device and retry.","err"); }
 });
 
@@ -1077,8 +1439,8 @@ function importState(text){
     var parsed=JSON.parse(text);
     if(!parsed||typeof parsed!=="object"||!("done" in parsed)) throw new Error("shape");
     state=normalizeState(parsed);
-    state.updatedAt=nowISO(); saveLocal(); rerender(); scheduleSync();
-    showMsg("importMsg","Backup imported. "+Object.keys(state.done).length+" completed tasks restored"+(signedIn?" and syncing to your Google Drive.":". Sign in with Google to sync it to your Drive."),"ok");
+    state.updatedAt=nowISO(); saveLocal(); rerender(); applyTheme(getSettings().theme||"system",true); scheduleSync();
+    showMsg("importMsg","Backup restored. "+Object.keys(state.done).length+" completed tasks are back"+(signedIn?" and saving to your Google Drive.":". Sign in to save them to your Google Drive."),"ok");
   }catch(e){ showMsg("importMsg","That does not look like a backup from this site. Paste the full JSON text and try again.","err"); }
 }
 $("importBtn").addEventListener("click",function(){ importState($("importText").value.trim()); });
@@ -1093,7 +1455,7 @@ $("importFile").addEventListener("change",function(ev){
 rerender();
 if(cameFromSetupLink && config){
   showView("sync");
-  showMsg("cfgMsg","Setup code received — this device has the Google Client ID. Now tap Sign in with Google.","ok");
+  showMsg("cfgMsg","Setup code received — this device has the Google Client ID. Now tap Continue with Google.","ok");
 }
 initGoogle();
 </script>
