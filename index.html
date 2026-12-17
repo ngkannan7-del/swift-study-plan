@@ -263,7 +263,7 @@ details.card summary:hover{color:var(--accent)}
       You can still use the full plan right now — your progress saves on this device, and it will carry over when sign-in is ready.</div>
       <button class="btn btn-google big" id="googleSignInBtn"><span class="gmark" aria-hidden="true">G</span> Continue with Google</button>
       <div class="msg" id="authMsg"></div>
-      <p class="privacy-line">We never see your password. Only this app's progress file is stored, in your own Google Drive — nobody else can see it, not even the site owner.</p>
+      <p class="privacy-line">We never see your password. Only this app's progress file is stored, in your own Google Drive — nobody else can see it, not even the site owner. <a href="privacy.html">Privacy policy</a></p>
     </div>
     <div id="authSignedIn" class="hidden">
       <h2>You're signed in</h2>
@@ -331,7 +331,7 @@ details.card summary:hover{color:var(--accent)}
     <input type="text" id="setupCodeIn" placeholder="#setup=…" autocomplete="off">
     <div class="row" style="margin-top:12px"><button class="btn secondary" id="applySetupBtn">Apply setup code</button></div>
     <h3>Open source</h3>
-    <p class="small muted">This is an open-source project, released under the <b>MIT Licence</b>: use it, copy it, change it, fork it. Source code: <code>github.com/USERNAME/swift-study-plan</code> (site owner: replace USERNAME with your GitHub username once the repository is public).</p>
+    <p class="small muted">This is an open-source project, released under the <b>MIT Licence</b>: use it, copy it, change it, fork it. Source code: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>.</p>
   </details>
 
 </section>
@@ -339,7 +339,7 @@ details.card summary:hover{color:var(--accent)}
   <b>Swift Study Plan v2</b> — an open-source, personalised plan from beginner to UK junior iOS developer (24 weeks at the standard 4 days × 2 hours pace; faster or slower if your availability says so), released under the MIT Licence.
   v2 changelog: personalised availability plan — study days, hours per day, start date, presets and a finish-date estimate, with progress preserved across pace changes.
   Sign in with Google and your progress is stored in your own Google Drive app data folder; no server, no tracking, and the site owner cannot see your progress.
-  Source: <code>github.com/USERNAME/swift-study-plan</code>
+  <a href="privacy.html">Privacy policy</a> · Source: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>
 </footer>
 </main>
 <script>
@@ -612,7 +612,7 @@ function touch(){ state.updatedAt=nowISO(); saveLocal(); scheduleSync(); }
    and commit it. It is a public identifier, not a secret, so this is safe in
    a public repository. Forks: use your OWN Client ID, registered for your
    own authorised JavaScript origin. Never put a client secret here. */
-var DEFAULT_GOOGLE_CLIENT_ID = "";
+var DEFAULT_GOOGLE_CLIENT_ID = "139729134421-chbb7s8m0a1nqhl9l7d9evft6r5h7m63.apps.googleusercontent.com";
 var LS_CFG="swift-study-google-config-v1", LS_LAST_SYNC="swift-study-last-sync-v1";
 var config=null; /* {clientId} pasted on this device, if any */
 function saveConfig(cfg){
