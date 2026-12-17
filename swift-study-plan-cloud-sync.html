@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Swift Study Plan — Google Drive Sync</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --ink:#141a26; --muted:#5b6577; --line:#d9dfe9;
+  --accent:#e85d1f; --accent-ink:#ffffff; --accent-soft:#fdeee6;
+  --good:#137a4a; --good-soft:#e2f4ea; --warn:#9a6206; --warn-soft:#fdf0d3;
+  --bad:#b3261e; --bad-soft:#fbe7e5; --chip:#e7ecf4; --code-bg:#141a26; --code-ink:#e8edf5;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1119; --card:#171d2a; --ink:#eef1f7; --muted:#9aa5b8; --line:#2a3347;
+    --accent:#ff7a3c; --accent-ink:#1a0e05; --accent-soft:#33200f;
+    --good:#4cc38a; --good-soft:#12291d; --warn:#e5b85c; --warn-soft:#2e2410;
+    --bad:#ff8a80; --bad-soft:#331714; --chip:#232c3f; --code-bg:#0a0e16; --code-ink:#e8edf5;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.status{margin-left:auto;font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--line)}
+.status.ok{background:var(--good-soft);color:var(--good)}
+.status.err{background:var(--bad-soft);color:var(--bad)}
+.tabs{display:flex;gap:8px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:44rem;line-height:1.55;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{font-size:1.7rem;display:block;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.85rem}
+.bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:var(--accent);color:var(--accent-ink)}
+.btn.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.banner{border-radius:var(--radius);padding:16px 18px;margin:16px 0;line-height:1.5;border:1px solid var(--line);background:var(--warn-soft);color:var(--ink)}
+.banner.ok{background:var(--good-soft)}
+.banner b{display:block;margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+.card h2{margin:0 0 8px;font-size:1.25rem}
+.card h3{margin:20px 0 8px}
+.muted{color:var(--muted)} .small{font-size:.88rem;line-height:1.55}
+ol.steps{line-height:1.65;padding-left:1.3rem}
+ol.steps li{margin:10px 0}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px;font-size:.8rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+label.field{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+.msg{margin:12px 0;padding:12px 14px;border-radius:12px;display:none;line-height:1.5}
+.msg.show{display:block}
+.msg.err{background:var(--bad-soft);color:var(--bad)}
+.msg.ok{background:var(--good-soft);color:var(--good)}
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;overflow:hidden}
+.week-head{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:18px;color:var(--ink)}
+.wnum{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+.week-head .t{flex:1;min-width:0}
+.week-head .t b{display:block;font-size:1.05rem}
+.week-head .t span{color:var(--muted);font-size:.88rem}
+.wpct{font-weight:800;color:var(--accent)}
+.week-body{display:none;border-top:1px solid var(--line);padding:6px 18px 20px}
+.week.open .week-body{display:block}
+.checkpoint{background:var(--warn-soft);border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.55}
+.session{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.session h4{margin:0 0 4px;font-size:1rem}
+.session .sub{color:var(--muted);font-size:.86rem;margin-bottom:10px}
+.task{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;
+  border-top:1px solid var(--line);padding:13px 2px;color:var(--ink)}
+.task .box{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:2px solid var(--muted);
+  display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;margin-top:1px}
+.task.done .box{background:var(--good);border-color:var(--good)}
+.task.done .tt{text-decoration:line-through;color:var(--muted)}
+.task .tt{flex:1;line-height:1.5}
+.task .tt b{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:.74rem;font-weight:700;background:var(--chip);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.chip.mac{background:var(--warn-soft);color:var(--warn)}
+.task a{font-weight:700}
+.quiz{border:1px dashed var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.quiz h4{margin:0 0 6px}
+.q{margin:16px 0}
+.q p{font-weight:700;margin:0 0 8px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;line-height:1.45;color:var(--ink)}
+.opt.correct{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.explain{display:none;margin-top:8px;color:var(--muted);line-height:1.55;font-size:.92rem}
+.explain.show{display:block}
+.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-google{background:#ffffff;color:#1f1f1f;border:1px solid #dadce0;display:inline-flex;align-items:center;gap:12px}
+.btn-google .gmark{font-weight:900;font-size:1.25rem;color:#4285f4;line-height:1}
+code{background:var(--chip);padding:2px 7px;border-radius:6px;word-break:break-all;font-size:.92em}
+.footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 2px 8px;color:var(--muted);font-size:.88rem;line-height:1.65}
+.footer b{color:var(--ink)}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.status{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand">Swift <span>Study Plan</span></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" id="tab-plan" role="tab" aria-selected="true">Study plan</button>
+    <button class="tab" id="tab-sync" role="tab" aria-selected="false">Cloud sync</button>
+  </nav>
+  <div class="status" id="syncStatus">Checking sync…</div>
+</div></header>
+
+<main class="wrap">
+<section id="view-plan">
+  <div class="hero">
+    <h1>Beginner to UK junior iOS developer, 4 sessions a week.</h1>
+    <p>Built for a Windows laptop for videos, Git and AI tools · iPad Swift Playgrounds for building · iPhone for testing. 24 weeks, 96 sessions, 384 bite-size tasks, 192 hours. Every session is Watch → Code → AI/vibe-code → Recall = 120 minutes. Weeks 1–12 need no Mac.</p>
+    <div class="bar" aria-label="Overall progress"><i id="overallBar" style="width:0%"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="stPct">0%</b><span>overall complete</span></div>
+      <div class="stat"><b id="stTasks">0 / 384</b><span>tasks done</span></div>
+      <div class="stat"><b id="stSessions">0 / 96</b><span>sessions finished</span></div>
+      <div class="stat"><b id="stDays">0</b><span>study days logged</span></div>
+      <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="continueBtn">Continue where I left off</button>
+      <button class="btn secondary" id="goSyncBtn">Set up Google sync</button>
+    </div>
+    <div class="banner" id="syncBanner"></div>
+  </div>
+  <div id="weeks"></div>
+</section>
+
+<section id="view-sync" class="hidden">
+  <div class="hero">
+    <h1>Sign in with Google. Your progress lives in your own Drive.</h1>
+    <p>No new password to invent and no server in the middle. You sign in with your Gmail, and your progress is saved as one small file in a hidden app folder inside <b>your own</b> Google Drive. Sign in with the same Google account on Windows, iPad and iPhone and everything follows you. Anyone can use this site, and anyone can fork it — each person's progress stays in their own Drive, and the site owner cannot see anyone else's.</p>
+  </div>
+
+  <div class="card">
+    <h2>Using it (learners)</h2>
+    <ol class="steps">
+      <li>Open this site and come to this <b>Cloud sync</b> tab.</li>
+      <li>Tap <b>Sign in with Google</b> and choose your Gmail account. Google will ask permission for this app to store its own data in your Drive — that is the only permission it asks for. It cannot see your photos, documents or any other Drive files.</li>
+      <li>Tick tasks, answer quizzes and write notes as normal. Changes save to your Drive automatically a moment after you make them. On another device, open the site, sign in with the same Google account, and your progress appears.</li>
+    </ol>
+    <p class="small muted">Not signed in yet? No problem — progress is saved on this device only, so you can start Week 1 today and sign in later. When you first sign in, progress from this device and progress already in your Drive are merged together, so nothing you have completed is lost.</p>
+  </div>
+
+  <div class="card">
+    <h2>One-time setup (site owner, about 10 minutes)</h2>
+    <p class="small muted">Google requires every website that uses Google sign-in to register itself once. This is free. You only do this for your own copy of the site — if you fork this project, you do the same steps with your own Google account and your own web address.</p>
+    <ol class="steps">
+      <li>Go to the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, sign in with your Gmail, and create a new project called <b>swift-study-plan</b>.</li>
+      <li>Enable the Google Drive API: open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">APIs &amp; Services → Library → Google Drive API</a> and click <b>Enable</b>.</li>
+      <li>Set up the consent screen: <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank" rel="noopener">APIs &amp; Services → OAuth consent screen</a>. Choose <b>External</b>, name the app <b>Swift Study Plan</b>, and use your Gmail as the support and developer contact email.</li>
+      <li>On the <b>Scopes</b> step, add only this one scope: <code>https://www.googleapis.com/auth/drive.appdata</code>. It is a non-sensitive scope: it lets the app store its own hidden data file in each user's Drive, nothing more. Do not add any broader Drive scope.</li>
+      <li>While the app is in <b>Testing</b> mode, add your own Gmail under <b>Test users</b> so you can sign in. When you are ready for anyone to use it, click <b>Publish app</b> — with only this non-sensitive scope, Google verification review is not normally required.</li>
+      <li>Create the sign-in key: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">APIs &amp; Services → Credentials → Create credentials → OAuth client ID</a>. Choose application type <b>Web application</b>.</li>
+      <li>Under <b>Authorised JavaScript origins</b>, add the address where the site is hosted — the origin only, with no page path after it. For GitHub Pages that is <code>https://USERNAME.github.io</code> (replace USERNAME with your GitHub username; this still applies even though the page itself lives at <code>https://USERNAME.github.io/swift-study-plan/</code>). For testing on your own computer, also add <code>http://localhost</code> — and if your local server uses a port, add that exact origin too, for example <code>http://localhost:8000</code>. You do <b>not</b> need to add any authorised redirect URI; browser sign-in does not use one.</li>
+      <li>Click <b>Create</b> and copy the <b>Client ID</b> (it ends in <code>.apps.googleusercontent.com</code>). Paste it into the box below and save, then sign in with Google to test it.</li>
+      <li>So visitors never have to paste anything: open <code>index.html</code>, find <code>DEFAULT_GOOGLE_CLIENT_ID</code> in the config section of the script, paste your Client ID between the quotes, and commit that change to GitHub. Forks of this project must do the same with <b>their own</b> Client ID and their own authorised origin — a Client ID only works on the origins registered for it.</li>
+    </ol>
+    <div class="banner"><b>The Client ID is a public identifier, not a secret.</b>
+    It is safe to commit to a public GitHub repository and safe for visitors to see — Google checks the website address, not secrecy. Never paste a <b>client secret</b> (it starts with <code>GOCSPX-</code>) into this site or into GitHub; this site does not need one and will refuse it.</div>
+    <p class="small muted">Where the data goes: each signed-in user's progress is one JSON file (<code>swift-study-plan-progress.json</code>) in the hidden application data folder of <b>their own</b> Google Drive. It does not show up in their normal Drive view, only this app can access it, it counts against their own Drive storage (it is tiny), and they can revoke the app's access at any time from their Google Account permissions. The site owner has no access to any user's file.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>1 · Google Client ID</h2>
+      <p class="small muted">Site owners: paste your OAuth Web Client ID here to test before committing it as the default. Learners: if the site owner has already set this up, you can skip this box and just sign in. The ID is stored only on this device.</p>
+      <label class="field" for="cfgClientId">Google OAuth Web Client ID</label>
+      <input type="text" id="cfgClientId" placeholder="123456789012-abc123….apps.googleusercontent.com" autocomplete="off">
+      <div class="msg" id="cfgMsg"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="saveCfgBtn">Save Client ID</button>
+        <button class="btn ghost" id="clearCfgBtn">Remove from this device</button>
+      </div>
+      <h3>Use it on iPad / iPhone / another computer</h3>
+      <p class="small muted">If you are testing with a pasted Client ID, copy your setup code, open this site on the other device, and paste the code there. Once the Client ID is committed as the site default, no code is needed on any device — just sign in.</p>
+      <div class="row"><button class="btn secondary" id="copySetupBtn">Copy my setup code</button><span class="muted small" id="copySetupMsg"></span></div>
+      <label class="field" for="setupCodeIn">Paste a setup code from another device</label>
+      <input type="text" id="setupCodeIn" placeholder="#setup=…" autocomplete="off">
+      <div class="row" style="margin-top:12px"><button class="btn secondary" id="applySetupBtn">Apply setup code</button></div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Sign in with Google</h2>
+      <div id="authSignedOut">
+        <p class="small muted">Google will ask for one permission only: storing this app's own data file in your Drive (<code>drive.appdata</code>). No access to your other Drive files, no password is ever typed into this site, and the sign-in token is kept in memory only — you may be asked to sign in again after reloading the page or after about an hour.</p>
+        <div class="msg" id="authMsg"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-google" id="googleSignInBtn"><span class="gmark" aria-hidden="true">G</span> Sign in with Google</button>
+        </div>
+      </div>
+      <div id="authSignedIn" class="hidden">
+        <p><b>Signed in with Google.</b></p>
+        <p class="small muted" id="cloudDetail">Progress file: <code>swift-study-plan-progress.json</code> in your Drive app data folder.</p>
+        <p class="small muted" id="lastSynced">Not synced yet in this session.</p>
+        <div class="row">
+          <button class="btn secondary" id="syncNowBtn">Sync now</button>
+          <button class="btn ghost" id="signOutBtn">Sign out</button>
+        </div>
+      </div>
+      <div class="msg" id="syncMsg"></div>
+      <div class="row"><button class="btn secondary hidden" id="retryBtn">Retry sync</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Backup safety net</h2>
+    <p class="small muted">Export a JSON backup of all progress, quiz scores and notes. Import it on any device to restore. Useful before changing phones or if anything ever goes wrong.</p>
+    <div class="row">
+      <button class="btn secondary" id="exportBtn">Download backup</button>
+      <button class="btn secondary" id="copyExportBtn">Copy backup text</button>
+      <span class="muted small" id="exportMsg"></span>
+    </div>
+    <label class="field" for="importText">Import backup (paste JSON, or choose the file)</label>
+    <textarea id="importText" placeholder='{"done":{…},"notes":{…}}'></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="importBtn">Import pasted backup</button>
+      <label class="btn secondary" style="display:inline-flex;align-items:center">Choose backup file
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </label>
+    </div>
+    <div class="msg" id="importMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Open source &amp; privacy</h2>
+    <p class="small muted">This is an open-source project, released under the <b>MIT Licence</b>: use it, copy it, change it, fork it. Source code: <code>github.com/USERNAME/swift-study-plan</code> (site owner: replace USERNAME with your GitHub username once the repository is public). If you fork it, register your own Google Cloud project and Client ID for your own web address, as described above — your users' progress will then live in their own Drives, under your app registration.</p>
+    <p class="small muted">Privacy, plainly: there is no server behind this site, no database, no analytics and no tracking. The only Google permission requested is <code>https://www.googleapis.com/auth/drive.appdata</code> — access to this app's own hidden data folder in your Drive. Your progress file never passes through the site owner's hands.</p>
+  </div>
+
+</section>
+<footer class="footer">
+  <b>Swift Study Plan</b> — an open-source 24-week plan from beginner to UK junior iOS developer, released under the MIT Licence.
+  Sign in with Google and your progress is stored in your own Google Drive app data folder; no server, no tracking, and the site owner cannot see your progress.
+  Source: <code>github.com/USERNAME/swift-study-plan</code>
+</footer>
+</main>
+<script>
+"use strict";
+/* ---------- Verified course links (checked by web search, Dec 2026) ---------- */
+var LINKS = {
+  hws:      {label:"100 Days of SwiftUI — Hacking with Swift", url:"https://www.hackingwithswift.com/100/swiftui"},
+  swiftfulSwift:{label:"Learn Swift in 24 hours — Swiftful Thinking", url:"https://www.swiftful-thinking.com/blog/learn-swift-in-24-hours-free-online-course"},
+  swiftfulUI:{label:"Learn SwiftUI in 48 hours — Swiftful Thinking", url:"https://www.swiftful-thinking.com/blog/learn-swiftui-in-24-hours-free-online-course"},
+  apple:    {label:"Hello, SwiftUI — Apple Develop in Swift", url:"https://developer.apple.com/tutorials/develop-in-swift/hello-swiftui"},
+  appleApp: {label:"App Dev Tutorials — Apple Developer", url:"https://developer.apple.com/tutorials/app-dev-training"},
+  stanford: {label:"Stanford CS193p SwiftUI lectures — YouTube playlist", url:"https://www.youtube.com/playlist?list=PLoROMvodv4rPHblRXKsJCQs8TLGpiCTrG"}
+};
+/* [title, goal, milestone, linkKey, sessions[[title, build] x4], concepts[[term, definition] x4]] */
+var WEEKS = [
+["Setup & your first Swift","Get every tool ready and write real Swift from day one.","Swift Playgrounds + GitHub ready; first code pushed.","swiftfulSwift",
+ [["Set up your kit","Install Swift Playgrounds on iPad, create a GitHub account on Windows, and build an “About Me” screen: your name, London, your goal."],
+  ["Variables & constants","Code a UK salary calculator: yearly salary in, monthly take-home estimate out, using let, var, strings and numbers."],
+  ["Booleans & interpolation","Extend the calculator with tax-band messages using if/else and string interpolation."],
+  ["Arrays, dictionaries, sets","Model London Tube lines with zones in arrays and dictionaries; show a journey summary."]],
+ [["let vs var","let creates a constant that cannot change; var creates a variable that can."],
+  ["String interpolation","Embedding values inside a string with \\(value) so text updates with your data."],
+  ["Array","An ordered list of values of one type, accessed by index starting at 0."],
+  ["Dictionary","Key–value pairs for looking data up by a name instead of a position."]]],
+["Functions, optionals & structs","The core Swift tools every interview will ask about.","A London jobs filter app in Playgrounds.","hws",
+ [["Functions","Write reusable functions for salary maths with parameters and return values; call them with different inputs."],
+  ["Optionals — the big one","Safely unwrap a user's name and age with if let and guard let; deliberately create and fix a nil crash."],
+  ["Structs & enums","Model a Job struct (title, company, salary, location) and an ApplicationStatus enum."],
+  ["Closures & higher-order functions","Filter, sort and map a list of London jobs by salary using closures."]],
+ [["Optional","A value that either holds something or is nil — Swift forces you to handle the empty case."],
+  ["guard let","Early-exit unwrapping: if the value is nil, leave the function immediately."],
+  ["Struct","A value type that groups related data and behaviour; copies are independent."],
+  ["Closure","A self-contained block of code you can pass around like a value."]]],
+["SwiftUI views & state","Build your first real screens on iPad.","Tip/bill splitter working on your iPhone.","swiftfulUI",
+ [["Views & stacks","Recreate a simple profile screen with VStack, HStack, Text and Image; change every modifier yourself."],
+  ["Buttons & @State","Build a counter and a light/dark toggle driven by @State."],
+  ["Forms & text fields","Start the bill splitter: amount field, people stepper, tip picker."],
+  ["Finish the splitter","Live per-person total with £ formatting; test it on your iPhone at real size."]],
+ [["@State","Property wrapper for simple local state; when it changes, SwiftUI redraws the view."],
+  ["View","A description of UI. SwiftUI views are structs, recreated whenever state changes."],
+  ["Modifier","A method like .padding() that returns a new, styled version of a view."],
+  ["Declarative UI","You describe what the screen should look like for each state, not step-by-step drawing."]]],
+["Lists, navigation & forms","The pattern behind most real apps.","Habit tracker v1: add, tick, delete.","hws",
+ [["Lists & ForEach","Show a list of habits with swipe-to-delete and an empty-state message."],
+  ["NavigationStack","Tap a habit to open a detail screen; pass data through the navigation link."],
+  ["Sheets & @Binding","Add-habit sheet with a form; the parent list updates through a binding."],
+  ["Polish the tracker","Icons, colours, completion ticks and a weekly progress ring."]],
+ [["@Binding","A two-way connection letting a child view edit a value owned by its parent."],
+  ["Identifiable","A protocol giving each item a stable id so lists can track rows correctly."],
+  ["Sheet","A modal screen presented over the current one, dismissed by swiping or a button."],
+  ["ForEach","Builds a view for every element in a collection."]]],
+["Models & data flow","Separate data from screens like a professional.","UK job tracker with statuses.","stanford",
+ [["@Observable models","Move job data into an @Observable class; views read and update it cleanly."],
+  ["Passing data between screens","Job list → detail → edit flow with one shared model."],
+  ["Computed properties","Derived values: applications this week, interview rate, average salary applied to."],
+  ["Refactor week","Rename, split files, delete dead code. Commit with a clear Git message."]],
+ [["@Observable","Makes a class's properties tracked so views update when they change."],
+  ["Source of truth","The one place a piece of data lives; every screen reads from it."],
+  ["Computed property","A property whose value is calculated from other data each time it is read."],
+  ["MVVM","Model–View–ViewModel: views display, view models hold logic and state."]]],
+["Networking & JSON","Real data from the internet, handled safely.","London weather app with loading/error states.","hws",
+ [["Codable & JSON","Decode sample weather JSON into Swift structs; handle missing fields with optionals."],
+  ["async/await basics","Fetch data with URLSession and async/await; show a loading spinner."],
+  ["Error & empty states","Break the URL on purpose: your app must show a friendly error and a retry button, never crash."],
+  ["Weather app finish","Search a UK city, show forecast list, test on iPhone with Wi-Fi off."]],
+ [["Codable","Protocols letting Swift convert structs to and from JSON automatically."],
+  ["async/await","Syntax for asynchronous work that reads like normal sequential code."],
+  ["URLSession","Apple's API for making network requests."],
+  ["Main actor","Guarantees UI updates happen on the main thread."]]],
+["MVVM & app architecture","Structure code the way UK teams expect.","Job tracker refactored to MVVM.","stanford",
+ [["Why architecture matters","Split one messy screen into View + ViewModel; feel the difference when changing it."],
+  ["Services & dependency injection","Create a JobService protocol with a mock version for previews and tests."],
+  ["Reusable components","Extract buttons, cards and empty states into shared views used in two apps."],
+  ["Code review with AI","Ask AI to review your code for 3 problems — fix them yourself, then re-review."]],
+ [["Dependency injection","Passing a dependency in from outside instead of creating it inside, so it can be swapped or mocked."],
+  ["Protocol","A contract of required methods/properties; types conform to it."],
+  ["Mock","A fake implementation used in previews and tests instead of the real service."],
+  ["Separation of concerns","Each file/type has one job, making code easier to change and test."]]],
+["Design, accessibility & polish","Make one project portfolio-worthy.","Polished project + GitHub README with screenshots.","apple",
+ [["Accessibility first","Dynamic Type, VoiceOver labels and contrast checks on your best app."],
+  ["Dark mode & design system","Semantic colours, consistent spacing and typography across screens."],
+  ["App icon & screenshots","Design an icon, capture iPhone screenshots, write the GitHub README like a product page."],
+  ["Portfolio checkpoint","Record a 60-second demo; list 5 things you'd improve next — that's interview material."]],
+ [["Dynamic Type","System text sizing that respects the user's chosen font size."],
+  ["VoiceOver","Apple's screen reader; labels describe controls aloud."],
+  ["Semantic colour","Colours named by purpose (background, label) that adapt to light/dark mode."],
+  ["README","The project front page on GitHub: what it does, screenshots, tech, how to run it."]]],
+["Persistence with SwiftData","Data that survives closing the app.","Habit tracker with saved data.","appleApp",
+ [["SwiftData models","Turn habits into @Model classes; save and fetch them."],
+  ["Queries & sorting","@Query with sort and filter: today's habits first."],
+  ["Relationships","Habits with completion history records linked by relationship."],
+  ["Migration thinking","Change your model safely; understand what happens to existing user data."]],
+ [["SwiftData","Apple's persistence framework for saving model objects on device."],
+  ["@Model","Macro marking a class as a stored SwiftData type."],
+  ["@Query","Property wrapper fetching stored objects into a view, auto-updating."],
+  ["Migration","Updating stored data when your model shape changes between app versions."]]],
+["Concurrency deep dive","async/await without the crashes.","Weather app rebuilt with tasks & actors.","stanford",
+ [["Tasks & cancellation","Start, cancel and restart fetches; handle view disappearing mid-request."],
+  ["Actors & data races","Use an actor to protect shared cache state; explain why in your notes."],
+  ["Parallel fetching","Fetch three cities concurrently with async let and task groups."],
+  ["Sendable & strict concurrency","Fix every concurrency warning in your project; understand each fix."]],
+ [["Task","A unit of asynchronous work you can start, await or cancel."],
+  ["Actor","A type that serialises access to its state, preventing data races."],
+  ["Data race","Two threads accessing shared mutable state at once — a classic crash source."],
+  ["Sendable","Marks types safe to pass between concurrency domains."]]],
+["Debugging & testing mindset","Find bugs like an engineer, not by guessing.","First unit tests passing.","hws",
+ [["Debugging method","Reproduce → isolate → hypothesise → fix → verify, on three deliberately broken projects."],
+  ["Unit tests","Test salary maths, job filtering and JSON decoding with XCTest-style assertions."],
+  ["Testing view models","Mock the service, test loading/success/error states without network."],
+  ["Edge cases","Empty lists, huge numbers, no connection, weird text — harden one app."]],
+ [["Unit test","An automated check that a small piece of logic behaves as expected."],
+  ["Regression","A bug that comes back after being fixed; tests guard against it."],
+  ["Breakpoint","Pauses execution at a line so you can inspect values."],
+  ["Edge case","An unusual input at the boundary of what your code expects."]]],
+["Git, GitHub & the Mac decision","Professional workflow + your hardware checkpoint.","Portfolio v1 public; Mac route chosen.","swiftfulUI",
+ [["Git properly","Branches, commits, merging and resolving a conflict on purpose."],
+  ["Pull requests","Open a PR for a feature branch; review your own diff like a teammate."],
+  ["Portfolio tidy","Pin best repos, write profile README, remove tutorial-only clutter."],
+  ["Mac decision session","Compare used M1/M2 Mac vs cloud Mac for Weeks 13+; decide and write down the plan and budget."]],
+ [["Branch","An independent line of development you merge back when ready."],
+  ["Pull request","A proposal to merge a branch, with review and discussion."],
+  ["Merge conflict","Git cannot auto-combine two changes to the same lines; you resolve manually."],
+  ["Commit","A saved snapshot of changes with a message explaining why."]]],
+["Xcode properly (Mac / cloud Mac)","The real professional toolchain.","Capstone-ready Xcode workflow.","appleApp",
+ [["Xcode tour","Projects, targets, schemes, simulator sizes, previews and the debugger."],
+  ["Signing & devices","Run your app on your iPhone from Xcode; understand signing and provisioning."],
+  ["Instruments basics","Profile a slow list; find a memory leak with the Leaks instrument."],
+  ["Packages","Add a Swift Package, pin a version, understand what it brings in."]],
+ [["Simulator","A software iPhone/iPad running on the Mac for testing sizes and OS versions."],
+  ["Code signing","Cryptographic proof an app comes from you and can run on devices."],
+  ["Swift Package Manager","Apple's dependency manager for adding libraries to a project."],
+  ["Instruments","Apple's profiling tools for performance, memory and energy."]]],
+["UIKit essentials","Many UK teams still run UIKit — know it.","A UIKit list app with navigation.","appleApp",
+ [["View controllers & lifecycle","viewDidLoad, viewWillAppear and friends — when each runs and why."],
+  ["Auto Layout","Constraints by code: build a profile screen that adapts to every size."],
+  ["Table & collection views","Data source, delegate, cell reuse — the classic interview topic."],
+  ["UIKit networking screen","Fetch and display a list with loading and error states in UIKit."]],
+ [["UIViewController","Manages a screen of UIKit UI and its lifecycle."],
+  ["Auto Layout","Constraint-based layout that adapts to screen sizes and rotation."],
+  ["Cell reuse","Recycling table cells as they scroll off screen for performance."],
+  ["Delegate","An object that responds to events on behalf of another object."]]],
+["SwiftUI + UIKit together","Bridge both worlds like real codebases do.","Hybrid app: SwiftUI screens hosting UIKit.","stanford",
+ [["UIViewRepresentable","Wrap a UIKit view inside SwiftUI with a coordinator."],
+  ["Hosting controllers","Show SwiftUI inside a UIKit navigation flow."],
+  ["Navigation patterns","Coordinator pattern basics for bigger apps."],
+  ["Legacy refactor","Take a UIKit screen and rebuild it in SwiftUI; compare honestly."]],
+ [["UIViewRepresentable","Protocol for using a UIKit view inside SwiftUI."],
+  ["UIHostingController","A view controller that hosts a SwiftUI view hierarchy."],
+  ["Coordinator","Object owning navigation flow so screens stay decoupled."],
+  ["Interoperability","Mixing frameworks so old and new code work together."]]],
+["Performance, memory & ARC","The theory interviews love.","Profiled, leak-free portfolio app.","hws",
+ [["ARC & retain cycles","Strong, weak and unowned references; create and fix a retain cycle."],
+  ["Value vs reference types","Structs vs classes in real code; when each wins."],
+  ["List performance","Lazy stacks, stable identity, image caching for smooth scrolling."],
+  ["Memory graph debugging","Hunt a leak in a sample app with Xcode's memory graph."]],
+ [["ARC","Automatic Reference Counting: objects live while something strongly references them."],
+  ["Retain cycle","Two objects strongly referencing each other so neither is ever freed."],
+  ["Weak reference","A reference that does not keep the object alive; becomes nil when it dies."],
+  ["Value type","Copied when passed around; each copy is independent (structs, enums)."]]],
+["Capstone: plan & design","One strong app beats five weak ones.","Capstone spec, screens and data model.","apple",
+ [["Pick the problem","London Shift & Commute Planner (or your own UK-relevant idea): users, core features, scope cut."],
+  ["Design the screens","Wireframe every screen; define navigation and empty/error states."],
+  ["Data model & API choice","Entities, relationships, and which public API feeds it."],
+  ["Project setup","Xcode project, Git repo, README skeleton, milestone issues on GitHub."]],
+ [["MVP","Minimum viable product: smallest version that proves the idea."],
+  ["Wireframe","A low-detail layout sketch of a screen before visual design."],
+  ["Scope","The agreed boundary of what the app will and will not do."],
+  ["User story","A feature described from the user's point of view and goal."]]],
+["Capstone: core build","Build the heart of the app.","Core flows working end to end.","stanford",
+ [["Models & persistence","SwiftData models, seed data, list and detail screens."],
+  ["Create & edit flows","Forms with validation and sensible defaults."],
+  ["Calculations","The app's brain: pay, travel time, totals — unit-tested as you go."],
+  ["Navigation polish","Tabs, sheets and deep links between sections."]],
+ [["Validation","Checking user input is sensible before saving or acting on it."],
+  ["Seed data","Starter/sample data so the app is useful on first launch."],
+  ["Deep link","A link that opens a specific screen inside the app."],
+  ["State restoration","Returning the user to where they left off after relaunch."]]],
+["Capstone: API, errors & notifications","Real-world robustness.","Live data + graceful failure + reminders.","hws",
+ [["API integration","Fetch live data with caching and pull-to-refresh."],
+  ["Offline behaviour","Cached data, clear offline messaging, retry logic."],
+  ["Notifications","Local reminders with permission handling done politely."],
+  ["Accessibility pass","VoiceOver, Dynamic Type and contrast across the whole app."]],
+ [["Cache","Stored copy of data for speed and offline use."],
+  ["Pull-to-refresh","Gesture that reloads content, with a visible indicator."],
+  ["Local notification","A reminder scheduled on-device, no server needed."],
+  ["Graceful degradation","The app stays useful, if reduced, when something fails."]]],
+["Capstone: tests, polish & ship","Finish like a professional.","TestFlight-ready build + demo video.","appleApp",
+ [["Test suite","Unit tests for logic, UI test for the main flow."],
+  ["Visual polish","Icon, launch screen, empty states, micro-animations."],
+  ["README & demo","Screenshots, architecture notes, 90-second demo video."],
+  ["TestFlight","Archive, upload, invite yourself as tester; fix one real bug from testing."]],
+ [["TestFlight","Apple's beta distribution service for pre-release builds."],
+  ["Archive","A release build packaged for App Store / TestFlight upload."],
+  ["UI test","Automated test driving the interface like a user."],
+  ["Code coverage","Percentage of code exercised by tests — a guide, not a goal."]]],
+["Interview theory","Answer the classic questions with confidence.","Written answers in your own words.","hws",
+ [["Swift core Q&A","Optionals, structs vs classes, closures, protocols — answer aloud, timed."],
+  ["SwiftUI Q&A","State wrappers, view lifecycle, data flow — with examples from your apps."],
+  ["Concurrency & ARC Q&A","Actors, MainActor, retain cycles — draw diagrams from memory."],
+  ["Architecture Q&A","MVVM trade-offs, dependency injection, testing strategy."]],
+ [["Protocol-oriented programming","Designing around protocols and composition rather than deep class hierarchies."],
+  ["Property wrapper","Reusable logic around a property, like @State or @Binding."],
+  ["Type erasure","Hiding a concrete type behind a generic interface, e.g. AnyView."],
+  ["Generics","Code written to work with any type meeting stated constraints."]]],
+["Take-home practice","Prove it under time pressure.","Two timed projects, reviewed.","swiftfulUI",
+ [["Take-home 1 (timed)","3-hour build: list + detail + API. No AI for the first hour."],
+  ["Review & refactor","Critique your own submission like a hiring manager; fix the top issues."],
+  ["Take-home 2 (timed)","Different brief: forms + persistence + tests."],
+  ["Whiteboard practice","Explain your capstone architecture in 5 minutes without notes."]],
+ [["Take-home task","A small project completed at home as part of hiring."],
+  ["Timeboxing","Fixing a strict time budget and shipping within it."],
+  ["Trade-off","Choosing between two good options and explaining why."],
+  ["Code smell","A pattern suggesting deeper design problems."]]],
+["CV, GitHub & UK applications","Get seen by the right companies.","CV + portfolio ready; first applications sent.","apple",
+ [["CV that works","One page: skills, capstone, projects, links. UK spelling, no fluff."],
+  ["GitHub & LinkedIn","Pinned repos, profile README, headline that says iOS developer."],
+  ["Find real roles","Company career pages first (your preference), then boards; track everything in your job tracker app."],
+  ["Tailored applications","Five quality applications with cover notes referencing each company."]],
+ [["ATS","Applicant tracking system software that screens CVs before humans see them."],
+  ["Cover note","Short tailored message explaining fit for a specific role."],
+  ["Portfolio","Curated proof of work: apps, code, writing, demos."],
+  ["Junior role","Entry-level position expecting fundamentals and eagerness, not years of experience."]]],
+["Mock interviews & apply sprint","Interview-ready and applying weekly.","Two mocks done; application rhythm set.","stanford",
+ [["Mock interview 1","Technical Q&A aloud; record, review, note weak spots."],
+  ["Fix the weak spots","Targeted revision sessions on whatever the mock exposed."],
+  ["Mock interview 2","Full loop: theory, live coding, capstone walkthrough, your questions for them."],
+  ["Apply & iterate","Weekly application target, follow-ups, and a plan to keep building while you search."]],
+ [["STAR method","Situation, Task, Action, Result — structure for behavioural answers."],
+  ["Live coding","Solving a problem while an interviewer watches and discusses."],
+  ["Pair programming","Two developers working one problem together, talking through it."],
+  ["Feedback loop","Acting on critique, then re-testing to confirm improvement."]]]
+];
+var CHECKPOINTS = {
+ 3:"<b>Checkpoint — Week 3:</b> Is Swift Playgrounds on iPad enough so far? It should be. If you are loving Swift already, start watching used M1/M2 Mac mini and MacBook Air prices (16GB RAM if you can; never Intel) — but do not buy yet.",
+ 12:"<b>Checkpoint — Week 12, the Mac decision:</b> Weeks 13+ need Xcode, which needs macOS. Options: a used/refurbished M1 or M2 Mac mini or MacBook Air (best long-term value), or rent a cloud Mac for a month as a bridge. Decide this week so Week 13 starts on time."
+};
+</script>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function nowISO(){ return new Date().toISOString(); }
+function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+/* ---------------- State ---------------- */
+var LS_STATE="swift-study-state-v1";
+function blankState(){ return {v:1, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}}; }
+function normalizeState(s){
+  var out=Object.assign(blankState(), (s&&typeof s==="object")?s:{});
+  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings"].forEach(function(k){
+    if(!out[k]||typeof out[k]!=="object"||Array.isArray(out[k])) out[k]={};
+  });
+  if(!Array.isArray(out.studyDays)) out.studyDays=[];
+  return out;
+}
+var state = blankState();
+try{ var raw=localStorage.getItem(LS_STATE); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object") state=normalizeState(p); } }catch(e){}
+function stateIsEmpty(s){ return !s || (Object.keys(s.done||{}).length===0 && Object.keys(s.notes||{}).length===0 && Object.keys(s.quiz||{}).length===0); }
+function saveLocal(){
+  try{ localStorage.setItem(LS_STATE, JSON.stringify(state)); }catch(e){}
+  try{ /* cookie fallback only while small enough to be valid */
+    var s=encodeURIComponent(JSON.stringify(state));
+    if(s.length<3400) document.cookie="swift_progress="+s+"; max-age=15552000; path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+  }catch(e){}
+}
+function touch(){ state.updatedAt=nowISO(); saveLocal(); scheduleSync(); }
+
+/* ---------------- Config (Google OAuth Web Client ID) ----------------
+   SITE OWNER: paste your Google OAuth Web Client ID between the quotes below
+   and commit it. It is a public identifier, not a secret, so this is safe in
+   a public repository. Forks: use your OWN Client ID, registered for your
+   own authorised JavaScript origin. Never put a client secret here. */
+var DEFAULT_GOOGLE_CLIENT_ID = "";
+var LS_CFG="swift-study-google-config-v1", LS_LAST_SYNC="swift-study-last-sync-v1";
+var config=null; /* {clientId} pasted on this device, if any */
+function saveConfig(cfg){
+  config=cfg;
+  try{ localStorage.setItem(LS_CFG, JSON.stringify(cfg)); }catch(e){}
+  try{ document.cookie="swift_gcfg="+encodeURIComponent(JSON.stringify(cfg))+"; max-age=15552000; path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":""); }catch(e){}
+}
+function loadConfig(){
+  try{ var r=localStorage.getItem(LS_CFG); if(r) return JSON.parse(r); }catch(e){}
+  var m=document.cookie.match(/(?:^|;\s*)swift_gcfg=([^;]+)/);
+  if(m){ try{ return JSON.parse(decodeURIComponent(m[1])); }catch(e){} }
+  return null;
+}
+function effectiveClientId(){
+  return ((config&&config.clientId)||DEFAULT_GOOGLE_CLIENT_ID||"").trim();
+}
+function b64urlEncode(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function b64urlDecode(str){ str=str.replace(/-/g,"+").replace(/_/g,"/"); while(str.length%4) str+="="; return decodeURIComponent(escape(atob(str))); }
+function readSetupHash(){
+  var h=location.hash||"";
+  if(h.indexOf("#setup=")!==0) return false;
+  try{
+    var cfg=JSON.parse(b64urlDecode(h.slice(7)));
+    var id=String((cfg&&(cfg.clientId||cfg.client_id))||"").trim();
+    if(id && !validateClientId(id)) saveConfig({clientId:id});
+    history.replaceState(null,"",location.pathname+location.search);
+    return true;
+  }catch(e){ return false; }
+}
+function validateClientId(id){
+  id=String(id||"").trim();
+  if(!id) return "Paste your Google OAuth Web Client ID first — it ends in .apps.googleusercontent.com.";
+  if(/^GOCSPX-/i.test(id) || /secret/i.test(id)) return "That looks like a client SECRET — never paste it into a website or GitHub. This site only needs the Client ID, which ends in .apps.googleusercontent.com.";
+  if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(id)) return "That does not look like a Google OAuth Web Client ID. It should end in .apps.googleusercontent.com — copy it again from Google Cloud Console → Credentials.";
+  return "";
+}
+var cameFromSetupLink = readSetupHash();
+config = loadConfig();
+
+/* ---------------- Curriculum rendering ---------------- */
+var AI_PROMPTS=[
+ "Ask AI: “Explain {t} with one small Swift example, then quiz me with 3 questions.” Answer before reading its answers.",
+ "Paste your code to AI and ask: “Review this for 3 problems. Do not rewrite it yet.” Fix each problem yourself.",
+ "Ask AI to generate 5 edge cases for {t}. Predict the result of each before running it.",
+ "Ask AI: “What would a UK interviewer ask about {t}?” Practise answering out loud in under 60 seconds each."
+];
+var RECALL=[
+ "Close everything. Write 3 lines: what you learned, what confused you, what you will try next session. Commit to GitHub.",
+ "Explain today's main idea out loud as if teaching a friend. Note any point where you got stuck.",
+ "Re-type the key code from memory in a fresh playground. Check against the original only at the end.",
+ "Write one interview-style question from today and your best answer, in your own words."
+];
+function taskList(w,s){
+  var week=WEEKS[w-1], sess=week[4][s-1], link=LINKS[week[3]];
+  var codeDevice = w<=12 ? "iPad · Swift Playgrounds" : "Mac / cloud Mac · Xcode";
+  return [
+    {kind:"Watch", mins:25, device:"Windows", title:"Watch: "+sess[0],
+     body:"Work through the matching section of the course below. Pause and predict each line before it is typed.",
+     link:link},
+    {kind:"Code", mins:60, device:codeDevice, title:"Code it yourself",
+     body:sess[1]+" Type every line yourself — no copy-paste."},
+    {kind:"AI / vibe-code", mins:20, device:"Windows", title:"AI task — you stay in charge",
+     body:AI_PROMPTS[(w+s)%4].replace("{t}", sess[0].toLowerCase())},
+    {kind:"Recall", mins:15, device:"iPhone / Windows", title:"Recall & commit",
+     body:RECALL[(w*2+s)%4]}
+  ];
+}
+function quizOptions(w,q){
+  var concepts=WEEKS[w-1][5], order=[0,1,2,3], rot=(w+q)%4, i;
+  var rotated=order.slice(rot).concat(order.slice(0,rot));
+  if((w+q)%2) rotated.reverse();
+  return rotated.map(function(idx){ return {idx:idx, text:concepts[idx][1]}; });
+}
+function renderWeeks(){
+  var html="";
+  WEEKS.forEach(function(week,wi){
+    var w=wi+1;
+    html+='<div class="week" id="week-'+w+'"><button class="week-head" data-week-toggle="'+w+'" aria-expanded="false">'
+      +'<span class="wnum">'+w+'</span><span class="t"><b>'+esc(week[0])+'</b><span>'+esc(week[1])+' · Milestone: '+esc(week[2])+'</span></span>'
+      +'<span class="wpct" id="wpct-'+w+'">0%</span></button><div class="week-body">';
+    if(CHECKPOINTS[w]) html+='<div class="checkpoint">'+CHECKPOINTS[w]+'</div>';
+    if(w>12) html+='<div class="checkpoint"><b>Mac / cloud Mac week.</b> Coding tasks now assume Xcode access from your Week 12 decision. Watching, AI and recall still work on Windows/iPhone.</div>';
+    week[4].forEach(function(sess,si){
+      var s=si+1;
+      html+='<div class="session" id="session-'+w+'-'+s+'"><h4>Session '+s+': '+esc(sess[0])+'</h4>'
+        +'<div class="sub">2 hours · Watch 25 → Code 60 → AI 20 → Recall 15</div>';
+      taskList(w,s).forEach(function(t,ti){
+        var id=w+"-"+s+"-"+ti, done=!!state.done[id];
+        html+='<button class="task'+(done?" done":"")+'" data-task="'+id+'" aria-pressed="'+done+'">'
+          +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" · "+t.mins+" min — "+esc(t.title)+'</b>'
+          +esc(t.body)
+          +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
+          +'<span class="chips"><span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
+          +(w<=12?'<span class="chip">No Mac needed</span>':'')+'</span></span></button>';
+      });
+      html+='</div>';
+    });
+    /* quiz */
+    var qz=state.quiz[w]||{answers:{},best:null};
+    html+='<div class="quiz"><h4>Week '+w+' quiz</h4><div class="muted small">Four questions. '+(qz.best!=null?"Best score so far: <b>"+qz.best+" / 4</b>.":"Answer all four to set your score.")+'</div>';
+    week[5].forEach(function(concept,qi){
+      var chosen=qz.answers[qi];
+      html+='<div class="q"><p>'+(qi+1)+'. What best describes “'+esc(concept[0])+'”?</p><div class="opts">';
+      quizOptions(w,qi).forEach(function(opt){
+        var cls="opt";
+        if(chosen!=null){ if(opt.idx===qi) cls+=" correct"; else if(opt.idx===chosen) cls+=" wrong"; }
+        html+='<button class="'+cls+'" data-quiz="'+w+":"+qi+":"+opt.idx+'">'+esc(opt.text)+'</button>';
+      });
+      html+='</div><div class="explain'+(chosen!=null?" show":"")+'">'+(chosen===qi?"Correct. ":"")+esc(concept[0])+" — "+esc(concept[1])+'</div></div>';
+    });
+    html+='</div>';
+    html+='<label class="field" for="notes-'+w+'">Week '+w+' notes</label>'
+      +'<textarea id="notes-'+w+'" data-notes="'+w+'" placeholder="What clicked, what is still fuzzy, links to your repos…">'+esc(state.notes[w]||"")+'</textarea>';
+    html+='</div></div>';
+  });
+  $("weeks").innerHTML=html;
+}
+function refreshStats(){
+  var total=0,done=0,sessionsDone=0;
+  WEEKS.forEach(function(week,wi){ var w=wi+1,wd=0;
+    week[4].forEach(function(sess,si){ var sd=0;
+      for(var ti=0;ti<4;ti++){ total++; if(state.done[w+"-"+(si+1)+"-"+ti]){done++;wd++;sd++;} }
+      if(sd===4) sessionsDone++;
+    });
+    var el=$("wpct-"+w); if(el) el.textContent=Math.round(wd/16*100)+"%";
+  });
+  var pct=total?Math.round(done/total*100):0;
+  $("stPct").textContent=pct+"%"; $("overallBar").style.width=pct+"%";
+  $("stTasks").textContent=done+" / "+total;
+  $("stSessions").textContent=sessionsDone+" / 96";
+  $("stDays").textContent=(state.studyDays||[]).length;
+  var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
+  $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
+}
+function rerender(){ renderWeeks(); refreshStats(); }
+
+/* ---------------- Interactions ---------------- */
+document.addEventListener("click",function(ev){
+  var link=ev.target.closest("[data-stop]"); if(link){ ev.stopPropagation(); return; }
+  var head=ev.target.closest("[data-week-toggle]");
+  if(head){ var wk=$("week-"+head.getAttribute("data-week-toggle"));
+    wk.classList.toggle("open"); head.setAttribute("aria-expanded", wk.classList.contains("open")); return; }
+  var task=ev.target.closest("[data-task]");
+  if(task){ var id=task.getAttribute("data-task");
+    if(state.done[id]){ delete state.done[id]; delete state.doneAt[id]; state.deletedTasks[id]=nowISO(); }
+    else { state.done[id]=true; state.doneAt[id]=nowISO(); delete state.deletedTasks[id];
+      var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+    }
+    touch(); rerender(); reopenAround(id); return; }
+  var quizBtn=ev.target.closest("[data-quiz]");
+  if(quizBtn){ var parts=quizBtn.getAttribute("data-quiz").split(":").map(Number);
+    var w=parts[0],q=parts[1],choice=parts[2];
+    if(!state.quiz[w]) state.quiz[w]={answers:{},best:null};
+    state.quiz[w].answers[q]=choice; state.quiz[w].updatedAt=nowISO();
+    var ans=state.quiz[w].answers;
+    if(Object.keys(ans).length>=4){
+      var score=[0,1,2,3].filter(function(i){return ans[i]===i;}).length;
+      if(state.quiz[w].best==null||score>state.quiz[w].best) state.quiz[w].best=score;
+    }
+    touch(); rerender(); $("week-"+w).classList.add("open"); return; }
+});
+function reopenAround(taskId){ var w=taskId.split("-")[0]; var el=$("week-"+w); if(el) el.classList.add("open"); }
+document.addEventListener("change",function(ev){
+  var n=ev.target.closest("[data-notes]");
+  if(n){ state.notes[n.getAttribute("data-notes")]=n.value; state.notesAt[n.getAttribute("data-notes")]=nowISO(); touch(); }
+});
+$("continueBtn").addEventListener("click",function(){
+  for(var w=1;w<=24;w++) for(var s=1;s<=4;s++){
+    var complete=[0,1,2,3].every(function(ti){return state.done[w+"-"+s+"-"+ti];});
+    if(!complete){ $("week-"+w).classList.add("open");
+      $("session-"+w+"-"+s).scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+function showView(which){
+  $("view-plan").classList.toggle("hidden",which!=="plan");
+  $("view-sync").classList.toggle("hidden",which!=="sync");
+  $("tab-plan").setAttribute("aria-selected",which==="plan");
+  $("tab-sync").setAttribute("aria-selected",which==="sync");
+  window.scrollTo({top:0});
+}
+$("tab-plan").addEventListener("click",function(){showView("plan");});
+$("tab-sync").addEventListener("click",function(){showView("sync");});
+$("goSyncBtn").addEventListener("click",function(){showView("sync");});
+</script>
+<script>
+"use strict";
+function showMsg(id,text,kind){ var el=$(id); el.textContent=text||""; el.className="msg"+(text?" show "+(kind||""):""); }
+function copyText(text,msgEl){
+  function done(){ if(msgEl) msgEl.textContent="Copied ✓"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ if(msgEl) msgEl.textContent="Copy failed — select and copy manually."; }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ---------------- Google sign-in + Drive appDataFolder sync ----------------
+   Sign-in uses Google Identity Services (browser token flow). The ONLY scope
+   requested is drive.appdata: this app can see and change its own hidden
+   data file in the signed-in user's Drive, and nothing else. The access
+   token is kept in memory only, never stored. */
+var DRIVE_SCOPE="https://www.googleapis.com/auth/drive.appdata";
+var DRIVE_FILE_NAME="swift-study-plan-progress.json";
+var accessToken=null, tokenExpiresAt=0, signedIn=false, sessionExpired=false;
+var driveFileId=null, syncTimer=null, lastSyncError="";
+var syncInProgress=false, syncQueued=false;
+var tokenClient=null, tokenClientForId="";
+
+function setStatus(text,kind){
+  var el=$("syncStatus"); el.textContent=text; el.className="status"+(kind?" "+kind:"");
+  var banner=$("syncBanner");
+  if(kind==="ok"){ banner.className="banner ok"; banner.innerHTML="<b>Google Drive sync is on.</b> "+esc(text)+". Sign in with the same Google account on your iPad, iPhone or another computer and your progress will be there."; }
+  else if(sessionExpired){ banner.className="banner"; banner.innerHTML="<b>Your Google session expired.</b> Your progress is safe on this device — open the Cloud sync tab and sign in with Google again to resume syncing."; }
+  else if(signedIn){ banner.className="banner"; banner.innerHTML="<b>Signed in, but sync needs attention.</b> "+esc(text)+". Your progress is still saved on this device — use Retry in the Cloud sync tab."; }
+  else if(effectiveClientId()){ banner.className="banner"; banner.innerHTML="<b>Almost there:</b> open the Cloud sync tab and sign in with Google to turn sync on. Until then, progress is saved on this device only."; }
+  else { banner.className="banner"; banner.innerHTML="<b>Google sync is not set up yet.</b> Progress is saved on this device only, so you can start Week 1 today. Site owner: open the Cloud sync tab for the one-time Google setup — then anyone can sign in with their Gmail on Windows, iPad and iPhone."; }
+  $("retryBtn").classList.toggle("hidden", !(signedIn && lastSyncError));
+}
+function timeNow(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function updateAuthUI(){
+  $("authSignedOut").classList.toggle("hidden",signedIn);
+  $("authSignedIn").classList.toggle("hidden",!signedIn);
+  if(document.activeElement!==$("cfgClientId")) $("cfgClientId").value=effectiveClientId();
+  var last="";
+  try{ last=localStorage.getItem(LS_LAST_SYNC)||""; }catch(e){}
+  $("lastSynced").textContent = last
+    ? "Last synced to your Google Drive: "+new Date(last).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"."
+    : "Not synced yet. Your first sync creates the progress file in your Drive app data folder.";
+}
+function gisReady(){ return !!(window.google && google.accounts && google.accounts.oauth2); }
+function initGoogle(){
+  var id=effectiveClientId();
+  updateAuthUI();
+  if(!id){ setStatus("Not signed in · this device only",""); return; }
+  if(!gisReady()){
+    /* The Google script loads async; window load retries this. */
+    if(!signedIn) setStatus("Not signed in · this device only","");
+    return;
+  }
+  if(tokenClient && tokenClientForId===id) return;
+  try{
+    tokenClient=google.accounts.oauth2.initTokenClient({
+      client_id:id,
+      scope:DRIVE_SCOPE,
+      callback:onTokenResponse,
+      error_callback:onTokenError
+    });
+    tokenClientForId=id;
+  }catch(e){ tokenClient=null; tokenClientForId=""; }
+  if(!signedIn && !sessionExpired) setStatus("Not signed in · this device only","");
+}
+window.addEventListener("load",function(){ initGoogle(); });
+
+function onTokenResponse(resp){
+  if(!resp || resp.error){
+    var detail=(resp&&(resp.error_description||resp.error))||"unknown error";
+    showMsg("authMsg","Google sign-in did not complete ("+detail+"). Check that this site's address is listed under Authorised JavaScript origins in Google Cloud Console, then try again. Your progress on this device is unaffected.","err");
+    setStatus("Not signed in · this device only","err");
+    return;
+  }
+  accessToken=resp.access_token;
+  tokenExpiresAt=Date.now()+Math.max(60,(resp.expires_in||3600)-60)*1000;
+  signedIn=true; sessionExpired=false; lastSyncError="";
+  showMsg("authMsg","","");
+  updateAuthUI();
+  syncWithCloud(true);
+}
+function onTokenError(err){
+  var type=(err&&err.type)||"";
+  if(type==="popup_closed") showMsg("authMsg","The Google sign-in window was closed before finishing. Tap Sign in with Google and complete it to turn sync on.","err");
+  else if(type==="popup_failed_to_open") showMsg("authMsg","Your browser blocked the Google sign-in window. Allow pop-ups for this site, then tap Sign in with Google again.","err");
+  else showMsg("authMsg","Google sign-in could not start. Check your internet connection and that this site's address is an authorised JavaScript origin in Google Cloud Console, then try again.","err");
+}
+function signInWithGoogle(){
+  var id=effectiveClientId();
+  if(!id){
+    showMsg("authMsg","This copy of the site has no Google Client ID yet. Site owner: follow the one-time setup above, paste the Client ID in box 1, and save it — then sign-in will work for everyone.","err");
+    return;
+  }
+  var problem=validateClientId(id);
+  if(problem){ showMsg("authMsg",problem,"err"); return; }
+  initGoogle();
+  if(!tokenClient){
+    showMsg("authMsg","The Google sign-in library has not loaded yet — check your internet connection, wait a moment, and tap again.","err");
+    return;
+  }
+  showMsg("authMsg","Opening Google sign-in…","");
+  try{ tokenClient.requestAccessToken({prompt:""}); }
+  catch(e){ showMsg("authMsg","Google sign-in could not start. Refresh the page and try again.","err"); }
+}
+$("googleSignInBtn").addEventListener("click",signInWithGoogle);
+function clearSession(expired){
+  accessToken=null; tokenExpiresAt=0; signedIn=false; driveFileId=null;
+  sessionExpired=!!expired;
+  updateAuthUI();
+}
+$("signOutBtn").addEventListener("click",function(){
+  if(accessToken && gisReady() && google.accounts.oauth2.revoke){
+    try{ google.accounts.oauth2.revoke(accessToken,function(){}); }catch(e){}
+  }
+  clearSession(false);
+  setStatus("Not signed in · this device only","");
+  showMsg("syncMsg","Signed out. Progress on this device is kept, and the copy in your Google Drive is untouched. Sign in again to resume syncing.","ok");
+});
+function expireSession(){
+  clearSession(true);
+  lastSyncError="session expired";
+  setStatus("Google session expired — sign in again","err");
+  showMsg("authMsg","Your Google session expired (sign-in tokens last about an hour). Your progress is safe on this device — tap Sign in with Google to resume syncing; nothing will be lost.","err");
+}
+
+/* ---- Drive API (appDataFolder only) ---- */
+async function driveFetch(url,options){
+  options=options||{};
+  options.headers=Object.assign({},options.headers||{},{Authorization:"Bearer "+accessToken});
+  var res=await fetch(url,options);
+  if(!res.ok){
+    var message="Google Drive request failed ("+res.status+")";
+    try{ var body=await res.json(); if(body&&body.error&&body.error.message) message=body.error.message; }catch(e){}
+    var err=new Error(message); err.status=res.status; throw err;
+  }
+  return res;
+}
+async function findDriveFile(){
+  var q=encodeURIComponent("name = '"+DRIVE_FILE_NAME+"' and trashed = false");
+  var url="https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q
+        +"&fields="+encodeURIComponent("files(id,name,modifiedTime,size)")+"&pageSize=10";
+  var res=await driveFetch(url);
+  var data=await res.json();
+  var files=(data&&data.files)||[];
+  return files.length?files[0]:null;
+}
+async function downloadDriveFile(id){
+  var res=await driveFetch("https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(id)+"?alt=media");
+  return res.json();
+}
+async function createDriveFile(data){
+  var boundary="swift-study-plan-"+Date.now();
+  var metadata={name:DRIVE_FILE_NAME,parents:["appDataFolder"],mimeType:"application/json"};
+  var body="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
+    +JSON.stringify(metadata)
+    +"\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"
+    +JSON.stringify(data)
+    +"\r\n--"+boundary+"--";
+  var res=await driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{
+    method:"POST",
+    headers:{"Content-Type":"multipart/related; boundary="+boundary},
+    body:body
+  });
+  var created=await res.json();
+  return created.id;
+}
+async function updateDriveFile(id,data){
+  await driveFetch("https://www.googleapis.com/upload/drive/v3/files/"+encodeURIComponent(id)+"?uploadType=media",{
+    method:"PATCH",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+}
+
+/* ---- Merging: never lose progress, respect un-ticking ----
+   Completed tasks, quiz best scores, notes and study days are unioned.
+   If a task was deliberately un-ticked on one device, the newer event
+   (tick vs un-tick timestamp) wins, so deletions still sync. */
+function taskEvent(s,id){
+  var doneAt=s.doneAt[id]||"", deletedAt=s.deletedTasks[id]||"";
+  if(deletedAt && deletedAt>=doneAt) return {time:deletedAt,done:false};
+  if(s.done[id]) return {time:doneAt||"1970-01-01T00:00:00.000Z",done:true};
+  return {time:"",done:false};
+}
+function mergeStates(local,cloud){
+  local=normalizeState(local); cloud=normalizeState(cloud);
+  var out=blankState();
+  out.updatedAt=[local.updatedAt||"",cloud.updatedAt||""].sort().pop();
+  out.settings=(local.updatedAt>=(cloud.updatedAt||""))?local.settings:cloud.settings;
+  var ids={};
+  [local,cloud].forEach(function(s){
+    Object.keys(s.done).concat(Object.keys(s.deletedTasks)).forEach(function(id){ ids[id]=true; });
+  });
+  Object.keys(ids).forEach(function(id){
+    var a=taskEvent(local,id), b=taskEvent(cloud,id), winner;
+    if(a.time>b.time) winner=a; else if(b.time>a.time) winner=b;
+    else winner=a.done?a:b; /* tie: keep the completed task */
+    if(winner.done){
+      out.done[id]=true;
+      var t=[local.doneAt[id]||"",cloud.doneAt[id]||""].sort().pop();
+      if(t) out.doneAt[id]=t;
+    } else if(winner.time){
+      out.deletedTasks[id]=winner.time;
+    }
+  });
+  var weeks={};
+  Object.keys(local.quiz).concat(Object.keys(cloud.quiz)).forEach(function(w){ weeks[w]=true; });
+  Object.keys(weeks).forEach(function(w){
+    var a=local.quiz[w]||{answers:{},best:null}, b=cloud.quiz[w]||{answers:{},best:null};
+    var newer=((a.updatedAt||"")>=(b.updatedAt||""))?a:b;
+    var answers=Object.assign({},a.answers||{},b.answers||{},newer.answers||{});
+    var best=null;
+    [a.best,b.best].forEach(function(v){ if(v!=null&&(best==null||v>best)) best=v; });
+    if(Object.keys(answers).length>=4){
+      var score=[0,1,2,3].filter(function(i){return answers[i]===i;}).length;
+      if(best==null||score>best) best=score;
+    }
+    out.quiz[w]={answers:answers,best:best,updatedAt:[a.updatedAt||"",b.updatedAt||""].sort().pop()};
+  });
+  var noteWeeks={};
+  Object.keys(local.notes).concat(Object.keys(cloud.notes)).forEach(function(w){ noteWeeks[w]=true; });
+  Object.keys(noteWeeks).forEach(function(w){
+    var a=local.notes[w]||"", b=cloud.notes[w]||"";
+    var aT=local.notesAt[w]||"", bT=cloud.notesAt[w]||"";
+    if(!a) out.notes[w]=b;
+    else if(!b||a===b) out.notes[w]=a;
+    else if(aT>bT) out.notes[w]=a;
+    else if(bT>aT) out.notes[w]=b;
+    else if(a.indexOf(b)!==-1) out.notes[w]=a;
+    else if(b.indexOf(a)!==-1) out.notes[w]=b;
+    else out.notes[w]=a+"\n\n— merged from another device —\n\n"+b;
+    var t=[aT,bT].sort().pop(); if(t) out.notesAt[w]=t;
+    if(!out.notes[w]) delete out.notes[w];
+  });
+  var days={};
+  (local.studyDays||[]).concat(cloud.studyDays||[]).forEach(function(d){ days[d]=true; });
+  out.studyDays=Object.keys(days).sort();
+  return out;
+}
+function adoptState(incoming){
+  var openWeeks=Array.prototype.map.call(document.querySelectorAll(".week.open"),function(el){return el.id;});
+  state=normalizeState(incoming);
+  saveLocal(); rerender();
+  openWeeks.forEach(function(id){ var el=$(id); if(el) el.classList.add("open"); });
+}
+
+async function syncWithCloud(manual){
+  if(!signedIn||!accessToken) return;
+  if(Date.now()>=tokenExpiresAt){ expireSession(); return; }
+  if(syncInProgress){ syncQueued=true; return; }
+  if(!navigator.onLine){
+    lastSyncError="offline";
+    setStatus("Offline — saved on this device","err");
+    return;
+  }
+  syncInProgress=true;
+  setStatus("Syncing with Google Drive…","");
+  try{
+    var file=await findDriveFile();
+    if(!file){
+      driveFileId=await createDriveFile(state);
+    }else{
+      driveFileId=file.id;
+      var cloud=await downloadDriveFile(file.id);
+      var merged=mergeStates(state,cloud);
+      if(JSON.stringify(merged)!==JSON.stringify(normalizeState(state))) adoptState(merged);
+      else state=merged;
+      await updateDriveFile(driveFileId,state);
+    }
+    lastSyncError="";
+    try{ localStorage.setItem(LS_LAST_SYNC,nowISO()); }catch(e){}
+    showMsg("syncMsg","","");
+    updateAuthUI();
+    setStatus("Saved to Google Drive "+timeNow(),"ok");
+  }catch(err){
+    if(err&&err.status===401){ expireSession(); }
+    else{
+      lastSyncError=(err&&err.message)||String(err);
+      setStatus("Sync failed — saved on this device","err");
+      showMsg("syncMsg","Sync with Google Drive failed ("+lastSyncError+"). Your progress is safe on this device. Check your internet connection, then tap Retry sync. If Google says the app is not verified or access is blocked, the site owner may need to publish the app or add your Gmail as a test user in Google Cloud Console.","err");
+    }
+  }finally{
+    syncInProgress=false;
+    if(syncQueued){ syncQueued=false; syncWithCloud(false); }
+  }
+}
+function scheduleSync(){
+  if(!signedIn) return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){ syncWithCloud(false); },1500);
+}
+window.addEventListener("online",function(){ if(signedIn&&lastSyncError) syncWithCloud(true); });
+window.addEventListener("offline",function(){ if(signedIn) setStatus("Offline — saved on this device","err"); });
+$("retryBtn").addEventListener("click",function(){ syncWithCloud(true); });
+$("syncNowBtn").addEventListener("click",function(){ syncWithCloud(true); });
+
+/* ---------------- Client ID form + setup code ---------------- */
+function applyClientId(id,message){
+  var problem=validateClientId(id);
+  if(problem){ showMsg("cfgMsg",problem,"err"); return false; }
+  if(id!==effectiveClientId() && signedIn) clearSession(false);
+  saveConfig({clientId:id});
+  tokenClient=null; tokenClientForId="";
+  showMsg("cfgMsg",message,"ok");
+  initGoogle();
+  return true;
+}
+$("saveCfgBtn").addEventListener("click",function(){
+  applyClientId($("cfgClientId").value.trim(),
+    "Client ID saved on this device. Now tap Sign in with Google. To make this the default for every visitor, paste the same ID into DEFAULT_GOOGLE_CLIENT_ID in index.html and commit it to GitHub.");
+});
+$("clearCfgBtn").addEventListener("click",function(){
+  config=null;
+  try{ localStorage.removeItem(LS_CFG); }catch(e){}
+  document.cookie="swift_gcfg=; max-age=0; path=/; SameSite=Lax";
+  if(signedIn) clearSession(false);
+  tokenClient=null; tokenClientForId="";
+  $("cfgClientId").value=DEFAULT_GOOGLE_CLIENT_ID||"";
+  showMsg("cfgMsg",DEFAULT_GOOGLE_CLIENT_ID
+    ? "Removed the pasted Client ID from this device. The site default Client ID is still in use, so sign-in keeps working."
+    : "Removed from this device. Your progress here and in your Google Drive is untouched.","ok");
+  initGoogle();
+});
+$("copySetupBtn").addEventListener("click",function(){
+  var id=$("cfgClientId").value.trim()||effectiveClientId();
+  var problem=validateClientId(id);
+  if(problem){ showMsg("cfgMsg",problem,"err"); return; }
+  copyText("#setup="+b64urlEncode(JSON.stringify({clientId:id})),$("copySetupMsg"));
+});
+$("applySetupBtn").addEventListener("click",function(){
+  var raw=$("setupCodeIn").value.trim();
+  var at=raw.indexOf("#setup=");
+  if(at===-1){ showMsg("cfgMsg","That does not look like a setup code — it should start with #setup=.","err"); return; }
+  try{
+    var cfg=JSON.parse(b64urlDecode(raw.slice(at+7)));
+    applyClientId(String((cfg&&(cfg.clientId||cfg.client_id))||"").trim(),
+      "Setup code applied — this device has the Client ID. Now sign in with Google.");
+  }catch(e){ showMsg("cfgMsg","Could not read that setup code. Copy it again from the other device and retry.","err"); }
+});
+
+/* ---------------- Backup export / import ---------------- */
+$("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="swift-study-progress-"+todayKey()+".json"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  $("exportMsg").textContent="Backup downloaded ✓";
+});
+$("copyExportBtn").addEventListener("click",function(){ copyText(JSON.stringify(state),$("exportMsg")); });
+function importState(text){
+  try{
+    var parsed=JSON.parse(text);
+    if(!parsed||typeof parsed!=="object"||!("done" in parsed)) throw new Error("shape");
+    state=normalizeState(parsed);
+    state.updatedAt=nowISO(); saveLocal(); rerender(); scheduleSync();
+    showMsg("importMsg","Backup imported. "+Object.keys(state.done).length+" completed tasks restored"+(signedIn?" and syncing to your Google Drive.":". Sign in with Google to sync it to your Drive."),"ok");
+  }catch(e){ showMsg("importMsg","That does not look like a backup from this site. Paste the full JSON text and try again.","err"); }
+}
+$("importBtn").addEventListener("click",function(){ importState($("importText").value.trim()); });
+$("importFile").addEventListener("change",function(ev){
+  var f=ev.target.files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){ importState(String(reader.result)); };
+  reader.readAsText(f);
+});
+
+/* ---------------- Init ---------------- */
+rerender();
+if(cameFromSetupLink && config){
+  showView("sync");
+  showMsg("cfgMsg","Setup code received — this device has the Google Client ID. Now tap Sign in with Google.","ok");
+}
+initGoogle();
+</script>
+</body>
+</html>
