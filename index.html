@@ -415,63 +415,561 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
   .tab{padding:8px 12px}.theme-toggle button{padding:8px 9px}
   .wizard-card{padding:20px 16px}.wizard-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ============================================================
+   v2.2 premium redesign — Apple Developer / LinkedIn Learning
+   inspired. Solid surfaces (no liquid glass), SF-like type,
+   pill controls, grouped menu drawer, iOS scroll-wheel pickers.
+   Shop palettes/accents/fonts/card-styles still win via their
+   higher-specificity variable overrides above.
+   ============================================================ */
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d9d9de;
+  --accent:#e85d1f; --accent-ink:#ffffff; --accent-soft:#fdeee6;
+  --chip:#ececf0; --radius:18px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  --shadow-md:0 2px 6px rgba(0,0,0,.06),0 14px 36px rgba(0,0,0,.10);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.22);
+}
+:root[data-theme="dark"]{
+  --bg:#0b0b0d; --card:#17171a; --ink:#f5f5f7; --muted:#a1a1a6; --line:#2c2c30;
+  --accent:#ff7a3c; --accent-ink:#1a0e05; --accent-soft:#33200f;
+  --chip:#232327; --code-bg:#0a0a0c;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);
+  --shadow-md:0 2px 6px rgba(0,0,0,.45),0 14px 36px rgba(0,0,0,.5);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.65);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0b0b0d; --card:#17171a; --ink:#f5f5f7; --muted:#a1a1a6; --line:#2c2c30;
+    --accent:#ff7a3c; --accent-ink:#1a0e05; --accent-soft:#33200f; --chip:#232327;
+  }
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",
+    "Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  font-size:16px; line-height:1.5;
+}
+h1,h2,h3,.greeting,.brand,.dur-value,.wallet-balance,.stat b,.score-big{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",
+    "Segoe UI",system-ui,sans-serif;
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  white-space:nowrap}
+.legacy-hidden{display:none!important}
+.wrap{max-width:1120px;padding:0 20px 72px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* ---------- Top bar: brand · wallet · theme · menu ---------- */
+.topbar{background:var(--card);border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.topbar-in{max-width:1120px;padding:10px 20px;gap:12px;flex-wrap:nowrap;position:relative}
+.brand{display:inline-flex;align-items:center;gap:10px;background:none;border:0;
+  color:var(--ink);font-weight:700;font-size:1.02rem;letter-spacing:-.02em;
+  padding:6px 4px;min-height:44px;text-align:left;min-width:0}
+.brand #brandName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-mark{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--accent);
+  color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-sm)}
+.v2badge{font-size:.68rem;padding:2px 8px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.wallet-pill{order:0;border:1px solid var(--line);background:var(--accent-soft);
+  padding:9px 15px;font-size:.95rem;min-height:44px;transition:border-color .15s,transform .15s}
+.wallet-pill:hover{border-color:var(--accent)}
+.wallet-pill:active{transform:scale(.96)}
+.theme-toggle{border:1px solid var(--line);background:var(--chip);padding:3px;gap:2px}
+.theme-toggle button{border-radius:999px;padding:6px 11px;min-height:36px;font-size:.95rem;
+  line-height:1;transition:background .15s,color .15s}
+.theme-toggle button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.menu-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;
+  font-weight:700;min-height:44px;transition:border-color .15s,background .15s}
+.menu-btn:hover{border-color:var(--accent)}
+.menu-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- Menu drawer / sheet (grouped) ---------- */
+.menu-panel{display:none;position:absolute;top:calc(100% + 10px);right:20px;z-index:50;
+  width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-lg);
+  padding:16px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;margin:0;order:0}
+.menu-panel.open{display:flex;animation:menuIn .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.985)}
+  to{opacity:1;transform:none}}
+.menu-signin{order:0;width:100%;justify-content:center;border-radius:999px;padding:13px 18px;
+  font-size:1rem;margin-bottom:8px}
+.menu-panel .tabs{display:flex;flex-direction:column;gap:2px}
+.menu-group{margin:16px 10px 6px;font-size:.78rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted)}
+.menu-panel .tab,.menu-panel .nav-link{display:flex;align-items:center;gap:12px;width:100%;
+  border:0;background:transparent;border-radius:12px;padding:11px 10px;min-height:48px;
+  font-weight:600;font-size:1rem;color:var(--ink);text-align:left;text-decoration:none;
+  transition:background .13s}
+.menu-panel .tab:hover,.menu-panel .nav-link:hover{background:var(--chip)}
+.menu-panel .tab[aria-selected="true"]{background:var(--accent-soft);color:var(--ink)}
+.menu-panel .tab[aria-selected="true"] .menu-ico{color:var(--accent)}
+.menu-ico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--chip);
+  color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.menu-ico svg{width:19px;height:19px}
+.menu-panel .tab[aria-selected="true"] .menu-ico{background:var(--card)}
+.menu-label{flex:1;min-width:0}
+.menu-chev{color:var(--muted);font-size:1.25rem;line-height:1}
+.menu-foot{margin-top:16px;padding:14px 10px 2px;border-top:1px solid var(--line);
+  display:grid;gap:6px}
+.menu-foot-label{font-weight:700;font-size:.9rem}
+.menu-foot .status{margin:4px 0 0;justify-self:start}
+
+/* ---------- Buttons & inputs ---------- */
+.btn{border-radius:999px;padding:12px 22px;font-weight:600;letter-spacing:-.01em;
+  transition:transform .13s,box-shadow .13s,background .13s;box-shadow:var(--shadow-sm)}
+.btn:hover{box-shadow:var(--shadow-md)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:var(--chip);border:1px solid transparent;box-shadow:none}
+.btn.secondary:hover{border-color:var(--line)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn-hero{padding:14px 28px;font-size:1.02rem}
+input[type=text],input[type=password],input[type=date],textarea,select{
+  border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:13px 15px;min-height:50px;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=password]:focus,input[type=date]:focus,
+textarea:focus,select:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft)}
+label.field{font-weight:600;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:26px;box-shadow:var(--shadow-sm)}
+.card h2{font-size:1.55rem;letter-spacing:-.025em}
+.card h3{font-size:1.12rem;letter-spacing:-.02em}
+.banner{border-radius:var(--radius)}
+.chip{padding:4px 10px;font-size:.75rem}
+.bar{height:8px}
+.bar i{transition:width .6s cubic-bezier(.2,.8,.3,1)}
+
+/* ---------- Home hero ---------- */
+.hero{padding:44px 0 6px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.hero-eyebrow{margin:0 0 8px;font-weight:700;color:var(--accent);font-size:.92rem;
+  letter-spacing:.01em}
+.greeting{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.06;letter-spacing:-.035em;
+  font-weight:700;margin:0 0 14px}
+.motivation{font-size:1.13rem;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.motivation b{color:var(--ink)}
+.continue-card{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:22px;box-shadow:var(--shadow-md);
+  margin:0 0 18px}
+.continue-label{margin:0 0 6px;font-weight:700;color:var(--accent);font-size:.92rem}
+.next-session{margin:0 0 16px;line-height:1.6;color:var(--muted)}
+.plan-line{font-size:.94rem;line-height:1.65}
+.hero-side{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:24px;box-shadow:var(--shadow-sm);
+  display:grid;justify-items:center;gap:14px;text-align:center}
+.ring-wrap{position:relative;width:148px;height:148px}
+.ring{width:148px;height:148px;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--chip);stroke-width:11}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;
+  stroke-dasharray:326.7;stroke-dashoffset:326.7;
+  transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.3,1)}
+.ring-centre{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0}
+.ring-centre b{font-size:2rem;letter-spacing:-.03em;line-height:1.05}
+.ring-centre span{color:var(--muted);font-size:.85rem;font-weight:600}
+.hero-side .bar{width:100%}
+.hero-side p{margin:0}
+.stats{gap:14px;margin:20px 0}
+.stats-primary{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow-sm)}
+.stat b{font-size:1.85rem;font-weight:700;letter-spacing:-.03em}
+.more-stats{margin:0 0 8px}
+.more-stats summary{cursor:pointer;font-weight:600;color:var(--accent);
+  padding:10px 2px;min-height:44px;list-style-position:outside}
+.more-stats .stats{margin-top:6px}
+.prompt-card{border-radius:calc(var(--radius) + 4px);padding:20px 22px;box-shadow:var(--shadow-sm)}
+
+/* ---------- Section heads & level path ---------- */
+.section-head{margin:38px 0 6px}
+.section-head h2{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.03em;margin:0 0 6px}
+.section-head p{max-width:46rem;margin:0}
+.level-grid{grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 6px;position:relative}
+.level-card{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:24px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s}
+.level-card:hover{box-shadow:var(--shadow-md)}
+.level-card.current{border:2px solid var(--accent);padding:23px}
+.level-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.level-step{width:38px;height:38px;border-radius:50%;background:var(--chip);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:1.02rem;flex:0 0 auto}
+.level-card.current .level-step{background:var(--accent);color:var(--accent-ink)}
+.level-ring{position:relative;width:58px;height:58px;flex:0 0 auto}
+.level-ring svg{width:58px;height:58px;transform:rotate(-90deg)}
+.level-ring .ring-track{stroke-width:7}
+.level-ring .ring-fg{stroke-width:7;stroke-dasharray:138.2;stroke-dashoffset:138.2}
+.level-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;letter-spacing:-.02em}
+.level-card h3{font-size:1.3rem;letter-spacing:-.025em;margin:14px 0 6px}
+.level-card .row{margin-top:auto;padding-top:16px}
+.level-card .btn{width:100%}
+
+/* ---------- Weeks / sessions / tasks ---------- */
+.week{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);margin:16px 0;box-shadow:var(--shadow-sm);
+  overflow:hidden}
+.week-head{padding:20px 22px 14px;gap:16px;min-height:44px}
+.wnum{width:52px;height:52px;border-radius:15px;font-size:1.15rem}
+.week-head .t b{font-size:1.12rem;letter-spacing:-.02em}
+.wpct{background:var(--accent-soft);color:var(--accent);border-radius:999px;
+  padding:5px 13px;font-size:.9rem;white-space:nowrap}
+.week-progress{height:6px;background:var(--chip);border-radius:999px;
+  margin:0 22px 18px;overflow:hidden}
+.week-progress i{display:block;height:100%;width:0;background:var(--accent);
+  border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.week.open .week-progress{margin-bottom:4px}
+.week-body{padding:10px 22px 22px}
+.session{border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  margin:14px 0;background:var(--bg)}
+.session h4{font-size:1.02rem;letter-spacing:-.015em}
+.task{padding:15px 6px;border-radius:12px;transition:background .13s}
+.task:hover{background:var(--card)}
+.task .box{border-radius:50%;width:27px;height:27px;border-width:2px}
+.task.next-up{border:2px solid var(--accent);background:var(--accent-soft);
+  padding:15px 12px;margin:8px 0}
+.video-panel,.ai-panel{border-radius:var(--radius);padding:16px;background:var(--card);
+  box-shadow:var(--shadow-sm)}
+.video-frame{border-radius:14px}
+.video-play{border-radius:18px;padding:18px 26px}
+.video-play .tri{width:52px;height:52px;border-radius:50%;background:var(--accent);
+  color:var(--accent-ink);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;padding-left:4px}
+.quiz,.bonus-card,.checkpoint{border-radius:var(--radius)}
+.opt{border-radius:14px;padding:14px 16px;min-height:48px;transition:border-color .13s,background .13s}
+.opt:hover{border-color:var(--accent)}
+.check-code,pre{border-radius:14px}
+.celebration{border-radius:calc(var(--radius) + 4px);padding:24px;box-shadow:var(--shadow-sm)}
+
+/* ---------- Goal choices & presets ---------- */
+.goal-choices{grid-template-columns:repeat(3,1fr);gap:12px}
+.goal-choice{border:1px solid var(--line);background:var(--bg);
+  border-radius:var(--radius);padding:18px;transition:border-color .15s,background .15s}
+.goal-choice:hover{border-color:var(--accent)}
+.goal-choice.active{background:var(--accent-soft);border:2px solid var(--accent);padding:17px}
+.goal-choice b{font-size:1.05rem;letter-spacing:-.015em;margin-bottom:4px}
+.presets{gap:10px}
+.preset{border-radius:999px;padding:11px 18px;text-align:center;min-height:48px;
+  background:var(--chip);border:1px solid transparent;transition:background .15s,color .15s}
+.preset b{display:inline;font-size:.98rem}
+.preset span{display:block;font-size:.8rem}
+.preset.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- iOS-style scroll-wheel pickers ---------- */
+.wheel-card{background:var(--bg);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:16px 14px 10px;text-align:center}
+.wheel-label{margin:0 0 8px;font-size:.95rem}
+.wheel-hint{margin:8px 0 4px;font-size:.78rem;color:var(--muted);font-weight:600}
+.wheel{position:relative;height:176px;outline-offset:4px;border-radius:14px}
+.wheel-band{position:absolute;left:6px;right:6px;top:50%;height:46px;
+  transform:translateY(-50%);background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:12px;pointer-events:none;z-index:0;transition:transform .12s}
+.wheel.tick .wheel-band{transform:translateY(-50%) scale(1.025)}
+.wheel-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;
+  scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:65px 0;z-index:1;cursor:grab;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 26%,#000 74%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 26%,#000 74%,transparent)}
+.wheel-scroll::-webkit-scrollbar{display:none}
+.wheel.dragging .wheel-scroll{cursor:grabbing;scroll-snap-type:none}
+.wheel-item{height:46px;scroll-snap-align:center;display:flex;align-items:baseline;
+  justify-content:center;gap:6px;padding-top:9px;color:var(--muted);font-weight:600;
+  font-size:1.12rem;letter-spacing:-.02em;user-select:none;-webkit-user-select:none;
+  will-change:transform,opacity}
+.wheel-item .w-unit{font-size:.88rem;font-weight:600}
+.wheel-item.centre{color:var(--ink);font-weight:700}
+.wheel-item.centre .w-unit{color:var(--accent)}
+.wheel:focus-visible{outline:3px solid var(--accent)}
+.date-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.date-chip{border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:9px 16px;font-weight:600;min-height:44px;
+  transition:border-color .13s,background .13s}
+.date-chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+.date-card{text-align:left;display:flex;flex-direction:column}
+.date-card .wheel-label{text-align:center}
+.date-note{margin:auto 0 6px;padding-top:12px}
+
+/* ---------- Duration layout ---------- */
+.dur-head{margin-top:26px}
+.seg-toggle{background:var(--chip);border:1px solid var(--line);padding:3px;gap:2px}
+.seg-toggle button{border-radius:999px;padding:9px 22px;min-height:42px;
+  transition:background .15s,color .15s}
+.seg-toggle button.active{background:var(--accent);color:var(--accent-ink);
+  box-shadow:var(--shadow-sm)}
+.dur-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;
+  align-items:stretch;margin-top:14px}
+.dur-side{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dur-value{font-size:2.3rem;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.dur-finish{font-size:1.02rem;padding:9px 16px}
+.dur-readout{background:var(--bg);border-radius:var(--radius);padding:16px 18px;margin:0}
+.avail-grid{grid-template-columns:1fr 1fr 1.15fr;gap:14px;margin-top:14px}
+
+/* ---------- Wizard ---------- */
+.wizard-overlay{background:rgba(0,0,0,.55);padding-top:32px}
+.wizard-card{border-radius:26px;padding:30px;max-width:600px;box-shadow:var(--shadow-lg)}
+.wizard-card h2{font-size:1.75rem;letter-spacing:-.03em;line-height:1.15}
+.wizard-dots{gap:5px;margin:16px 0 8px}
+.wizard-dots i{height:5px}
+.wizard-step-label{color:var(--muted);letter-spacing:.02em}
+.wizard-close{background:var(--chip);border:0}
+.wizard-step-anim{animation:stepIn .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.wizard-wheels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.wheel-card-centre{max-width:280px;margin:16px auto 4px}
+.wizard-card .dur-head{margin-top:14px}
+.wizard-summary{border-radius:var(--radius);padding:20px;line-height:1.75;font-size:1.02rem}
+.wizard-actions{margin-top:26px}
+.wizard-actions .btn{padding:13px 26px}
+.check-feedback,.check-results{border-radius:var(--radius)}
+
+/* ---------- Recap / Help / Shop / Sync polish ---------- */
+.recap-card,.shop-item,.chat-side,.chat-main{border-radius:calc(var(--radius) + 4px);
+  box-shadow:var(--shadow-sm)}
+.recap-card h3{letter-spacing:-.02em}
+.shop-preview{border-radius:14px;height:72px}
+.msg-bubble{border-radius:20px;padding:13px 17px}
+.msg-bubble.user{border-bottom-right-radius:6px}
+.msg-bubble.assistant{border-bottom-left-radius:6px}
+.suggested button{min-height:44px;padding:9px 16px}
+.chat-item{border-radius:14px;min-height:48px}
+.signin-card{border-radius:26px;padding:32px;box-shadow:var(--shadow-md)}
+.signin-card h2{font-size:1.8rem;letter-spacing:-.03em}
+.wallet-balance{font-size:2.7rem}
+.help-fab{box-shadow:var(--shadow-md);padding:15px 22px;transition:transform .13s}
+.help-fab:active{transform:scale(.96)}
+.footer{margin-top:56px}
+details.card summary{min-height:44px;display:flex;align-items:center}
+.roadmap li{margin:14px 0}
+
+/* ---------- YouTube & ads settings ---------- */
+.yt-row{display:flex;gap:18px;align-items:center;margin:22px 0 6px;
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px}
+.yt-row .grow{flex:1;min-width:0}
+.switch{flex:0 0 auto;width:56px;height:34px;min-height:44px;border-radius:999px;
+  border:1px solid var(--line);background:var(--chip);position:relative;padding:0;
+  transition:background .18s}
+.switch-knob{position:absolute;top:50%;left:4px;width:26px;height:26px;border-radius:50%;
+  background:var(--card);box-shadow:var(--shadow-sm);transform:translateY(-50%);
+  transition:left .18s}
+.switch.on{background:var(--good);border-color:var(--good)}
+.switch.on .switch-knob{left:24px}
+.yt-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+.yt-mode{border:1px solid var(--line);background:var(--bg);border-radius:var(--radius);
+  padding:18px;text-align:left;color:var(--ink);line-height:1.55;
+  transition:border-color .15s,background .15s}
+.yt-mode:hover{border-color:var(--accent)}
+.yt-mode b{display:block;font-size:1.05rem;letter-spacing:-.015em;margin-bottom:5px}
+.yt-mode span{color:var(--muted);font-size:.92rem}
+.yt-mode.active{background:var(--accent-soft);border:2px solid var(--accent);padding:17px}
+@media(max-width:720px){.yt-modes{grid-template-columns:1fr}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{grid-template-columns:auto 1fr;justify-items:stretch;text-align:left;
+    align-items:center}
+  .hero-side .ring-wrap{width:104px;height:104px}
+  .hero-side .ring{width:104px;height:104px}
+  .ring-centre b{font-size:1.45rem}
+  .level-grid{grid-template-columns:1fr}
+  .goal-choices{grid-template-columns:1fr}
+  .stats-primary{grid-template-columns:repeat(2,1fr)}
+  .menu-panel{right:12px}
+}
+@media(max-width:720px){
+  .wrap{padding:0 16px 64px}
+  .topbar-in{padding:8px 12px;gap:8px}
+  .brand{font-size:.94rem;gap:8px}
+  .brand .v2badge{display:none}
+  .brand-mark{width:32px;height:32px}
+  .wallet-pill{padding:8px 12px}
+  .theme-toggle button{padding:6px 9px}
+  .menu-btn{padding:9px 13px}
+  .hero{padding-top:28px}
+  .card{padding:20px}
+  .dur-layout{grid-template-columns:1fr}
+  .dur-value{font-size:1.9rem}
+  .avail-grid{grid-template-columns:1fr 1fr}
+  .avail-grid .date-card{grid-column:1/-1}
+  .wizard-wheels{grid-template-columns:1fr 1fr;gap:10px}
+  .wizard-card{padding:22px 18px;border-radius:22px}
+  .week-head{padding:16px 16px 10px}
+  .week-progress{margin:0 16px 14px}
+  .week-body{padding:6px 14px 16px}
+  .session{padding:14px}
+  .video-panel,.ai-panel{margin-left:0}
+  .continue-card{padding:18px}
+  .continue-card .btn{flex:1}
+}
+@media(max-width:430px){
+  .menu-btn span{display:none}
+  .menu-btn{padding:10px 12px}
+  .brand #brandName{max-width:118px}
+  .avail-grid{grid-template-columns:1fr}
+  .wizard-wheels{grid-template-columns:1fr}
+  .hero-side{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+
+.brand #brandName{color:var(--ink)}
+.menu-panel .menu-signin{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+.brand .brand-mark{color:var(--accent-ink)}
+.menu-theme{display:none;justify-self:start}
+.menu-theme button{padding:8px 14px;min-height:40px;font-size:.88rem;font-weight:600}
+@media(max-width:720px){
+  .top-actions .theme-toggle{display:none}
+  .menu-theme{display:flex}
+  .brand #brandName{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;
+    scroll-behavior:auto!important}
+}
+
+
+/* ---------- Focus / Theatre mode (trial) ---------- */
+.focus-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px;animation:focusIn .28s cubic-bezier(.2,.9,.3,1)}
+.focus-overlay.hidden{display:none!important}
+@keyframes focusIn{from{opacity:0}to{opacity:1}}
+.focus-stage{width:min(1180px,100%,calc((100dvh - 170px)*16/9));
+  animation:focusScale .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes focusScale{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+.focus-stage .video-frame{width:100%;aspect-ratio:16/9;border-radius:16px;
+  box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.focus-top{width:min(1180px,100%);display:flex;align-items:center;gap:14px;
+  color:#f5f5f7;padding:4px 2px 14px}
+.focus-top b{flex:1;min-width:0;font-size:1.05rem;letter-spacing:-.015em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.focus-watched{font-weight:700;color:#a1a1a6;white-space:nowrap;font-size:.92rem}
+.focus-close{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1px solid #3a3a3c;
+  background:#1c1c1e;color:#f5f5f7;font-size:1.15rem;font-weight:700}
+.focus-close:hover{background:#2c2c2e}
+.focus-bottom{width:min(1180px,100%);display:flex;align-items:center;gap:14px;
+  padding:16px 2px 2px;color:#a1a1a6;font-size:.9rem;flex-wrap:wrap}
+.focus-bottom .spacer{flex:1}
+.focus-bottom .btn:disabled{opacity:.45}
+body.focus-open{overflow:hidden}
+.focus-feedback{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);z-index:95;width:min(480px,calc(100vw - 28px));
+  background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-lg);padding:20px;
+  animation:focusScale .3s cubic-bezier(.2,.9,.3,1)}
+.focus-feedback.hidden{display:none!important}
+.focus-feedback h3{margin:0 0 6px;font-size:1.15rem;letter-spacing:-.02em}
+.focus-feedback p{margin:0 0 14px;color:var(--muted);line-height:1.55;font-size:.94rem}
+.focus-feedback .row .btn{flex:1}
+@media(max-width:720px){
+  .focus-overlay{padding:12px}
+  .focus-stage{width:100%}
+  .focus-top b{font-size:.98rem}
+}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <div class="brand"><span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.1 rebuilt</span></div>
-  <button class="wallet-pill" id="walletPill" type="button" title="Bonus credits — open the Style shop">🪙 0</button>
-  <button class="tab signin-btn" id="headerSignInBtn" type="button">Sign in</button>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
-  <div class="menu-panel" id="menuPanel">
-    <nav class="tabs" role="tablist" aria-label="Menu">
-      <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home">Home</button>
-      <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan">My plan</button>
-      <button class="tab" id="tab-recap" role="tab" aria-selected="false" data-view="recap">Recap</button>
-      <button class="tab" id="tab-help" role="tab" aria-selected="false" data-view="help">Help me</button>
-      <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop">Style shop</button>
-      <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync">Sign in &amp; sync</button>
-      <button class="tab" id="tab-future" role="tab" aria-selected="false" data-view="future">Future updates</button>
-      <button class="tab" id="tab-developer" role="tab" aria-selected="false" data-view="developer">Developer options</button>
-      <a class="nav-link" href="privacy.html">Privacy</a>
-      <a class="nav-link" href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+  <button class="brand" id="brandHome" type="button" aria-label="Swift Study Plan — home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span>
+    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.2</span>
+  </button>
+  <div class="top-actions">
+    <button class="wallet-pill" id="walletPill" type="button" title="Bonus credits — open the Style shop">🪙 0</button>
     <div class="theme-toggle" role="group" aria-label="Theme">
-      <button type="button" data-theme-choice-btn="light" aria-pressed="false">Light</button>
-      <button type="button" data-theme-choice-btn="system" aria-pressed="false">System</button>
-      <button type="button" data-theme-choice-btn="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-choice-btn="light" aria-pressed="false" title="Light theme"><span aria-hidden="true">☀</span><span class="sr-only">Light</span></button>
+      <button type="button" data-theme-choice-btn="system" aria-pressed="false" title="System theme"><span aria-hidden="true">◐</span><span class="sr-only">System</span></button>
+      <button type="button" data-theme-choice-btn="dark" aria-pressed="false" title="Dark theme"><span aria-hidden="true">☾</span><span class="sr-only">Dark</span></button>
     </div>
-    <div class="status" id="syncStatus">Checking sync…</div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-haspopup="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>
+    </button>
+  </div>
+  <div class="menu-panel" id="menuPanel">
+    <button class="tab signin-btn menu-signin" id="headerSignInBtn" type="button">Sign in</button>
+    <nav class="tabs" role="tablist" aria-label="Menu">
+      <p class="menu-group">Learn</p>
+      <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="menu-label">Home</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-recap" role="tab" aria-selected="false" data-view="recap"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg></span><span class="menu-label">Recap</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-help" role="tab" aria-selected="false" data-view="help"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="menu-label">Help me</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <p class="menu-group">My stuff</p>
+      <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="menu-label">My plan</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="menuYtBtn" type="button"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">YouTube &amp; ads</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-1-1-2 .4-.8 1.4-1 2.5-1H17a4 4 0 0 0 4-4"/></svg></span><span class="menu-label">Style shop</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 3.8 3.8 0 0 0 6 19z"/><path d="M12 12v7M9.5 14.5 12 12l2.5 2.5"/></svg></span><span class="menu-label">Sign in &amp; sync</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <p class="menu-group">More</p>
+      <button class="tab" id="tab-future" role="tab" aria-selected="false" data-view="future"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><span class="menu-label">Future updates</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <a class="nav-link" href="privacy.html"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="menu-label">Privacy</span><span class="menu-chev" aria-hidden="true">›</span></a>
+      <a class="nav-link" href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span><span class="menu-label">GitHub</span><span class="menu-chev" aria-hidden="true">›</span></a>
+      <button class="tab" id="tab-developer" role="tab" aria-selected="false" data-view="developer"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><span class="menu-label">Developer options</span><span class="menu-chev" aria-hidden="true">›</span></button>
+    </nav>
+    <div class="menu-foot">
+      <span class="menu-foot-label">Appearance</span>
+      <div class="theme-toggle menu-theme" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice-btn="light" aria-pressed="false">☀ Light</button>
+        <button type="button" data-theme-choice-btn="system" aria-pressed="false">◐ System</button>
+        <button type="button" data-theme-choice-btn="dark" aria-pressed="false">☾ Dark</button>
+      </div>
+      <div class="status" id="syncStatus">Checking sync…</div>
+    </div>
   </div>
 </div></header>
 
 <main class="wrap">
 <section id="view-home">
   <div class="hero">
-    <h1 class="greeting" id="heroTitle">Welcome</h1>
-    <p class="motivation" id="motivationLine"></p>
-    <p class="plan-line" id="heroSub"></p>
-    <div class="milestone hidden" id="milestoneLine"></div>
-    <div class="bar" aria-label="Goal progress"><i id="overallBar" style="width:0%"></i></div>
-    <p class="small muted" id="levelProgressLine"></p>
-    <div class="stats">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <p class="hero-eyebrow">Swift · iOS development</p>
+        <h1 class="greeting" id="heroTitle">Welcome</h1>
+        <p class="motivation" id="motivationLine"></p>
+        <div class="milestone hidden" id="milestoneLine"></div>
+        <div class="continue-card">
+          <p class="continue-label">Continue learning</p>
+          <p class="next-session" id="nextSessionLine"></p>
+          <div class="row">
+            <button class="btn btn-hero" id="continueBtn">Continue where I left off</button>
+            <button class="btn secondary" id="goPlanBtn" type="button">My plan &amp; pace</button>
+          </div>
+        </div>
+        <p class="plan-line" id="heroSub"></p>
+      </div>
+      <aside class="hero-side" aria-label="Your progress">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Goal progress ring">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="heroRingFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-centre"><b id="heroRingPct">0%</b><span>complete</span></div>
+        </div>
+        <div class="bar" aria-label="Goal progress"><i id="overallBar" style="width:0%"></i></div>
+        <p class="small muted" id="levelProgressLine"></p>
+      </aside>
+    </div>
+    <div class="stats stats-primary">
       <div class="stat"><b id="stHours">0h</b><span>hours of learning completed</span></div>
       <div class="stat"><b id="stPct">0%</b><span>overall complete</span></div>
-      <div class="stat"><b id="stTotalHours">~40h</b><span id="stTotalLabel">total learning time for your goal (estimate)</span></div>
       <div class="stat"><b id="stTasks">0 / 79</b><span id="stTasksLabel">goal tasks done</span></div>
-      <div class="stat"><b id="stHoursLeft">40h</b><span>hours remaining in your goal</span></div>
-      <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days logged</span></div>
-      <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
       <div class="stat"><b id="stPoints">⭐ 0</b><span>points — your achievement score</span></div>
-      <div class="stat"><b id="stCredits">🪙 0</b><span>credits — spendable in the Style shop</span></div>
-      <div class="stat"><b id="stAI" style="font-size:1.05rem;padding-top:.5rem">AI-ready: starting</b><span id="stAILabel">AI tasks completed</span></div>
     </div>
-    <p class="small muted" id="nextSessionLine"></p>
-    <div class="row">
-      <button class="btn" id="continueBtn">Continue where I left off</button>
-      <button class="btn secondary" id="goPlanBtn" type="button">My plan &amp; pace</button>
-      <button class="btn secondary" id="goShopBtn" type="button">🪙 Style shop</button>
-    </div>
+    <details class="more-stats">
+      <summary>All your stats</summary>
+      <div class="stats">
+        <div class="stat"><b id="stTotalHours">~40h</b><span id="stTotalLabel">total learning time for your goal (estimate)</span></div>
+        <div class="stat"><b id="stHoursLeft">40h</b><span>hours remaining in your goal</span></div>
+        <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days logged</span></div>
+        <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
+        <div class="stat"><b id="stCredits">🪙 0</b><span>credits — spendable in the Style shop</span></div>
+        <div class="stat"><b id="stAI" style="font-size:1.05rem;padding-top:.5rem">AI-ready: starting</b><span id="stAILabel">AI tasks completed</span></div>
+      </div>
+    </details>
     <div class="prompt-card hidden" id="personalisePrompt">
       <div class="grow"><b>Make this plan yours.</b><br>
       <span class="small">Add your name, a target finish date and the pace that suits your life — it takes under a minute and never loses your progress.</span></div>
@@ -480,8 +978,12 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
     </div>
   </div>
   <div id="celebration"></div>
-  <section aria-labelledby="levelsTitle"><h2 id="levelsTitle">Your learning path</h2><p class="small muted">Start with Basics. Continue to Intermediate and Advanced only if you like — your achievement and progress are saved either way. Times are honest estimates: video time plus practice, checks and project work.</p><div class="level-grid" id="levelCards"></div></section>
-  <div id="weeks"></div>
+  <section class="path-section" aria-labelledby="levelsTitle"><div class="section-head"><h2 id="levelsTitle">Your learning path</h2><p class="small muted">Start with Basics. Continue to Intermediate and Advanced only if you like — your achievement and progress are saved either way. Times are honest estimates: video time plus practice, checks and project work.</p></div><div class="level-grid" id="levelCards"></div></section>
+  <section class="sessions-section" aria-labelledby="sessionsTitle">
+    <div class="section-head"><h2 id="sessionsTitle">Your sessions</h2>
+    <p class="small muted">Your personal plan weeks, in curriculum order. Open a week to see its study days, videos and tasks.</p></div>
+    <div id="weeks"></div>
+  </section>
 </section>
 
 <section id="view-plan" class="hidden">
@@ -500,32 +1002,54 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
       <input type="date" id="targetDate" style="flex:1;min-width:180px;width:auto">
       <button class="btn secondary" id="clearTargetBtn" type="button">I don't have a target date</button>
     </div>
+    <div class="date-chips" role="group" aria-label="Quick target dates">
+      <button type="button" class="date-chip" data-date-chip="targetDate" data-months="3">In 3 months</button>
+      <button type="button" class="date-chip" data-date-chip="targetDate" data-months="6">In 6 months</button>
+      <button type="button" class="date-chip" data-date-chip="targetDate" data-months="12">In 1 year</button>
+    </div>
 
     <div class="dur-head">
-      <label class="field" for="durSlider" style="margin:0">How long do you want to take?</label>
+      <label class="field" id="durLabel" style="margin:0">How long do you want to take?</label>
       <div class="seg-toggle" role="group" aria-label="Duration unit">
         <button type="button" data-dur-unit="weeks" aria-pressed="true">Weeks</button>
         <button type="button" data-dur-unit="months" aria-pressed="false">Months</button>
       </div>
     </div>
-    <div class="dur-line"><span class="dur-value" id="durValue">24 weeks</span><span class="dur-finish" id="durFinish"></span></div>
-    <input type="range" id="durSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take">
-    <div class="dur-readout" id="durReadout" aria-live="polite"></div>
+    <div class="dur-layout">
+      <div class="wheel-card">
+        <div class="wheel-slot" id="durWheel"></div>
+        <p class="wheel-hint">Scroll, swipe or use ↑ ↓ keys</p>
+      </div>
+      <div class="dur-side">
+        <div class="dur-line"><span class="dur-value" id="durValue">24 weeks</span><span class="dur-finish" id="durFinish"></span></div>
+        <div class="dur-readout" id="durReadout" aria-live="polite"></div>
+      </div>
+    </div>
+    <input class="legacy-hidden" type="range" id="durSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take" tabindex="-1" aria-hidden="true">
 
     <h3>Study rhythm</h3>
     <div class="presets" id="presetRow" role="group" aria-label="Pace presets"></div>
     <div class="avail-grid">
-      <div>
-        <label class="field" id="daysLabel">Study days per week</label>
-        <div class="daybtns" id="dayBtns" role="group" aria-labelledby="daysLabel"></div>
+      <div class="wheel-card">
+        <label class="field wheel-label" id="daysLabel">Study days per week</label>
+        <div class="wheel-slot" id="daysWheel"></div>
+        <p class="wheel-hint">Scroll, swipe or use ↑ ↓ keys</p>
+        <div class="daybtns legacy-hidden" id="dayBtns" role="group" aria-labelledby="daysLabel" aria-hidden="true"></div>
       </div>
-      <div>
-        <label class="field" for="hoursSel">Hours per study day</label>
-        <select id="hoursSel"></select>
+      <div class="wheel-card">
+        <label class="field wheel-label" id="hoursLabel">Hours per study day</label>
+        <div class="wheel-slot" id="hoursWheel"></div>
+        <p class="wheel-hint">Scroll, swipe or use ↑ ↓ keys</p>
+        <select class="legacy-hidden" id="hoursSel" aria-hidden="true" tabindex="-1"></select>
       </div>
-      <div>
-        <label class="field" for="startDate">Start date</label>
+      <div class="wheel-card date-card">
+        <label class="field wheel-label" for="startDate">Start date</label>
         <input type="date" id="startDate">
+        <div class="date-chips" role="group" aria-label="Quick start dates">
+          <button type="button" class="date-chip" data-date-chip="startDate" data-special="today">Today</button>
+          <button type="button" class="date-chip" data-date-chip="startDate" data-special="monday">Next Monday</button>
+        </div>
+        <p class="small muted date-note">Study days run from your start date, with rest days at the end of each week.</p>
       </div>
     </div>
     <div class="stats">
@@ -541,6 +1065,46 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
       <button class="btn secondary" id="redoWizardBtn" type="button">Redo the setup wizard</button>
       <button class="btn" id="backHomeBtn" type="button">Back to learning</button>
     </div>
+  </section>
+
+  <section class="card" id="youtubeSettings" aria-labelledby="ytTitle">
+    <h2 id="ytTitle">YouTube &amp; ads</h2>
+    <p class="small muted">Lessons play through YouTube's official player. <b>This site cannot make videos ad-free and never blocks ads.</b> Ad-free watching comes from your own <b>YouTube Premium</b> membership: sign in to that account in this same browser, and embedded lessons will typically play without ads. With a free account, YouTube may show ads before or during a lesson. We never see or store your YouTube password — sign-in happens on YouTube/Google's own pages.</p>
+    <div class="row">
+      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Connect YouTube account</a>
+      <a class="btn secondary" href="https://support.google.com/youtube/answer/7437519?hl=en-GB&amp;ref_topic=16855842" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Still seeing ads? YouTube help</a>
+    </div>
+    <p class="small muted">“Connect” opens YouTube in a new tab — sign in there with the Google account that has Premium, then come back here. On phone/tablet, also sign in to the YouTube app with the same account.</p>
+
+    <div class="yt-row">
+      <div class="grow">
+        <b>I have YouTube Premium</b>
+        <p class="small muted" style="margin:4px 0 0">Tell the site, so lesson panels can remind you to stay signed in to that account in this browser for ad-free embeds.</p>
+      </div>
+      <button type="button" class="switch" id="ytPremiumToggle" role="switch" aria-checked="false" aria-label="I have YouTube Premium"><span class="switch-knob" aria-hidden="true"></span></button>
+    </div>
+
+    <h3>How do you want to watch?</h3>
+    <div class="yt-modes" role="group" aria-label="Watch mode">
+      <button type="button" class="yt-mode" data-yt-mode="embedded" aria-pressed="true">
+        <b>Embedded player</b>
+        <span>Watch inside this site. Progress is tracked automatically — complete at 90% watched + questions. Premium signed in here = typically ad-free; free account may see ads.</span>
+      </button>
+      <button type="button" class="yt-mode" data-yt-mode="external" aria-pressed="false">
+        <b>Open in YouTube</b>
+        <span>Videos open in YouTube or the YouTube app (ad-free there with Premium). No automatic tracking — come back, confirm you watched, then take the questions.</span>
+      </button>
+    </div>
+    <p class="small muted"><b>Fewest ads:</b> YouTube Premium signed in to this same browser. This site minimises distractions around the player — privacy-enhanced youtube-nocookie embed, related videos and annotations off, click-to-load so nothing loads until you press play — but it does not block ads, because that would break YouTube's terms and doesn't work reliably.</p>
+
+    <div class="yt-row">
+      <div class="grow">
+        <b>Focus mode (trial)</b>
+        <p class="small muted" id="focusStatus" style="margin:4px 0 0">Clicking a video opens it large on a near-black background with everything else hidden. Exit with ✕, Escape, clicking outside, or your browser Back button.</p>
+      </div>
+      <button type="button" class="btn secondary" id="focusModeBtn">Turn off</button>
+    </div>
+    <div class="dur-readout" id="ytStatus" aria-live="polite"></div>
   </section>
 </section>
 
@@ -659,6 +1223,7 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <h3>Changelog</h3>
     <ul class="roadmap">
+      <li><b>Version 2.2 — premium redesign with scroll-wheel pickers.</b> The site now looks and feels like a modern developer-learning app: a clean learning-only home page with a progress ring and Continue learning card, course-style level cards, and everything else neatly grouped in the Menu (Learn, My stuff, More). Choosing your pace is now an iOS-style scroll wheel — study days, hours per study day and how long you want to take all snap into place with mouse wheel, touch swipe, drag or arrow keys, in both the setup wizard and <b>My plan</b>, with your expected finish date shown prominently beside your duration. New <b>Menu → YouTube &amp; ads</b> setting: connect your YouTube account, tell the site if you have YouTube Premium (ad-free comes from your own Premium signed in to this browser — the site never blocks ads, and free accounts may see them), and choose embedded tracked watching or opening videos in YouTube/the app with honest manual confirmation. Clicking a video now opens <b>Focus mode (trial)</b> — large player on near-black, everything else hidden, exit with ✕/Escape/click outside/Back, with a keep-or-decline prompt after your first exit. All progress, credits, styles and Google Drive sync work exactly as before.</li>
       <li><b>Version 2.1 — expected finish date next to your duration.</b> Wherever you choose how long to take — the setup wizard and <b>My plan</b> — the real calendar date now sits right beside it, like “68 weeks · Expected finish: Thu, 6 Apr 2028”, and updates live as you slide, switch between weeks and months, or change your start date. The wizard summary shows the same expected finish date, and the pace-based last-session date is labelled separately so the two never get mixed up.</li>
       <li><b>Version 2.1 — Developer options reset.</b> A password-locked <b>Developer options</b> section in the menu (a casual lock against accidental taps, not real security on a static site) lets the owner reset task progress only — keeping profile, credits, styles, chats and Recap marks — or do a full reset of everything, after a confirmation dialog explaining exactly what clears. The cleared state syncs to Google Drive so other devices match.</li>
       <li><b>Version 2.1 — bonus credits and the Style shop.</b> Questions beyond the mandatory set are bonus tasks that earn spendable credits: 1 correct bonus answer = 1 🪙 credit. Mandatory questions still earn ⭐ points only, so credits reward extra effort. Your wallet (balance and activity history) is in the header, on the home page and in the new <b>Style shop</b> menu section, and it syncs through Google Drive without ever double-counting. Spend credits on colour palettes (Ocean, Sunset, Forest, Royal Purple, Mono), accent colours, fonts, card styles and name flair — preview first, owned styles switch free forever, and Light/Dark/System stays free. Credits are cosmetic and for future purposes only: they cannot buy a pass, complete a task or skip watching. Save credits for future features if you prefer.</li>
@@ -782,12 +1347,17 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
       <p class="small muted">Pick a target date and we'll work out the pace you need. No deadline? Skip this — you can set one any time in My plan.</p>
       <label class="field" for="wTarget">Target finish date</label>
       <input type="date" id="wTarget">
+      <div class="date-chips" role="group" aria-label="Quick target dates">
+        <button type="button" class="date-chip" data-date-chip="wTarget" data-months="3">In 3 months</button>
+        <button type="button" class="date-chip" data-date-chip="wTarget" data-months="6">In 6 months</button>
+        <button type="button" class="date-chip" data-date-chip="wTarget" data-months="12">In 1 year</button>
+      </div>
       <div class="msg" id="wTargetMsg"></div>
     </div>
 
     <div data-wizard-step="3" class="hidden">
       <h2>How long do you want to take?</h2>
-      <p class="small muted">First, the honest total for your goal is shown below. Slide to choose how long you want to take — we'll show the weekly pace that gets you there. No forced deadline.</p>
+      <p class="small muted">First, the honest total for your goal is shown below. Scroll the wheel to choose how long you want to take — we'll show the weekly pace that gets you there. No forced deadline.</p>
       <div class="dur-head">
         <span class="dur-line"><span class="dur-value" id="wDurValue">24 weeks</span><span class="dur-finish" id="wDurFinish"></span></span>
         <div class="seg-toggle" role="group" aria-label="Duration unit">
@@ -795,7 +1365,11 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
           <button type="button" data-wdur-unit="months" aria-pressed="false">Months</button>
         </div>
       </div>
-      <input type="range" id="wDurSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take">
+      <div class="wheel-card wheel-card-centre">
+        <div class="wheel-slot" id="wDurWheel"></div>
+        <p class="wheel-hint">Scroll, swipe or use ↑ ↓ keys</p>
+      </div>
+      <input class="legacy-hidden" type="range" id="wDurSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take" tabindex="-1" aria-hidden="true">
       <div class="dur-readout" id="wDurReadout" aria-live="polite"></div>
     </div>
 
@@ -803,10 +1377,20 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
       <h2>Your study rhythm</h2>
       <p class="small muted">We've suggested hours per day to hit your timeline. Adjust the days and we'll re-suggest — or tap a preset.</p>
       <div class="presets" id="wPresetRow" role="group" aria-label="Pace presets"></div>
-      <label class="field" id="wDaysLabel">Study days per week</label>
-      <div class="daybtns" id="wDayBtns" role="group" aria-labelledby="wDaysLabel"></div>
-      <label class="field" for="wHoursSel">Hours per study day</label>
-      <select id="wHoursSel"></select>
+      <div class="wizard-wheels">
+        <div class="wheel-card">
+          <label class="field wheel-label" id="wDaysLabel">Study days per week</label>
+          <div class="wheel-slot" id="wDaysWheel"></div>
+          <p class="wheel-hint">Scroll or swipe</p>
+          <div class="daybtns legacy-hidden" id="wDayBtns" role="group" aria-labelledby="wDaysLabel" aria-hidden="true"></div>
+        </div>
+        <div class="wheel-card">
+          <label class="field wheel-label" id="wHoursLabel">Hours per study day</label>
+          <div class="wheel-slot" id="wHoursWheel"></div>
+          <p class="wheel-hint">Scroll or swipe</p>
+          <select class="legacy-hidden" id="wHoursSel" aria-hidden="true" tabindex="-1"></select>
+        </div>
+      </div>
       <div class="dur-readout" id="wRhythmReadout" aria-live="polite"></div>
       <div class="banner hidden" id="wWarn"></div>
     </div>
@@ -877,8 +1461,8 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
   </div>
 </div>
 <footer class="footer">
-  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.1 rebuilt</span> — an open-source, personalised plan in 3 levels — Basics (~40h), Intermediate (+64h), Advanced (+96h), about 200 hours in total (estimate) — released under the MIT Licence.
-  Version 2.1 rebuilt: the 19 Swift Basics videos by Swiftful Thinking play inside the site with watched-progress tracking and quiz-gated completion; honest totals first, pace derived from your goal. Videos are streamed by YouTube's official player only after you press play (YouTube may set cookies); nothing is downloaded or rehosted, and ads are never blocked.
+  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.2</span> — an open-source, personalised plan in 3 levels — Basics (~40h), Intermediate (+64h), Advanced (+96h), about 200 hours in total (estimate) — released under the MIT Licence.
+  Version 2.2: premium redesign with iOS-style scroll-wheel pace pickers and a grouped menu. The 19 Swift Basics videos by Swiftful Thinking play inside the site with watched-progress tracking and quiz-gated completion; honest totals first, pace derived from your goal. Videos are streamed by YouTube's official player only after you press play (YouTube may set cookies); nothing is downloaded or rehosted, and ads are never blocked.
   Sign in with Google and your progress, including video progress, is stored in your own Google Drive app data folder; no server, no analytics, and the site owner cannot see your progress.
   <a href="privacy.html">Privacy policy</a> · Source: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>
 </footer>
@@ -1855,6 +2439,7 @@ function defaultSettings(){
   return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:"",
           displayName:"", targetDate:"", durationWeeks:null, durationUnit:"weeks",
           goalLevel:"basics", celebrationDismissed:"",
+          ytPremium:false, ytWatchMode:"embedded", focusMode:"trial",
           profileSetupDone:false, profilePromptDismissed:false};
 }
 function getSettings(){
@@ -1879,6 +2464,9 @@ function getSettings(){
             :((raw.profileSetupDone||raw.settingsUpdatedAt||raw.displayName||raw.targetDate||raw.durationWeeks)
               ?"advanced":"basics"),
           celebrationDismissed:String(raw.celebrationDismissed||""),
+          ytPremium:!!raw.ytPremium,
+          ytWatchMode:raw.ytWatchMode==="external"?"external":"embedded",
+          focusMode:["trial","on","off"].indexOf(raw.focusMode)!==-1?raw.focusMode:"trial",
           profileSetupDone:!!raw.profileSetupDone,
           profilePromptDismissed:!!raw.profilePromptDismissed};
 }
@@ -2141,23 +2729,40 @@ function videoPanelHTML(item){
   var passed=!!(state.checks[item.id]&&state.checks[item.id].passed);
   var watched=videoWatched(item.id);
   var resume=(v.pos>5&&!state.done[item.id])?(" · resume at "+fmtClock(v.pos)):"";
-  var playLabel=pct>0?("Resume video · "+pct+"% watched"+resume):"Play video here";
+  var ytSettings=getSettings();
+  var external=ytSettings.ytWatchMode==="external";
+  var playLabel=external?"Watch in YouTube"
+    :(pct>0?("Resume video · "+pct+"% watched"+resume):"Play video here");
+  var ytUrl='https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB';
   return '<div class="video-panel" id="video-panel-'+item.id+'">'
     +'<div class="video-head"><b>'+esc(vid.title)+'</b>'
     +'<span class="video-state '+status.cls+'" data-video-state>'+esc(status.text)+'</span></div>'
     +'<div class="video-frame" id="video-frame-'+item.id+'">'
-    +'<button type="button" class="video-thumb" data-video-play="'+item.id+'" '
-    +'aria-label="Play '+esc(vid.title)+' inside this site">'
-    +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
-    +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
-    +'<span data-video-play-label>'+esc(playLabel)+'</span>'
-    +'<small>Video '+fmtClock(vid.secs)+' · then ~10 min practice + quick check</small></span>'
-    +'</button></div>'
+    +(external
+      ?'<a class="video-thumb" href="'+ytUrl+'" target="_blank" rel="noopener" '
+        +'aria-label="Watch '+esc(vid.title)+' on YouTube">'
+        +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
+        +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
+        +'<span>'+esc(playLabel)+'</span>'
+        +'<small>Video '+fmtClock(vid.secs)+' · opens YouTube/app'
+        +(ytSettings.ytPremium?" · ad-free with your Premium":" · free account may see ads")
+        +' · then confirm below</small></span></a>'
+      :'<button type="button" class="video-thumb" data-video-play="'+item.id+'" '
+        +'aria-label="Play '+esc(vid.title)+' inside this site">'
+        +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
+        +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
+        +'<span data-video-play-label>'+esc(playLabel)+'</span>'
+        +'<small>Video '+fmtClock(vid.secs)+' · then ~10 min practice + quick check</small></span>'
+        +'</button>')
+    +'</div>'
     +'<div class="watch-bar" role="progressbar" aria-label="Watched progress" '
     +'aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" data-video-bar-wrap>'
     +'<i data-video-bar style="width:'+pct+'%"></i></div>'
-    +'<div class="video-meta" data-video-meta>Watched '+pct+'%'+resume
-    +' · Complete at 90% watched + '+mandatoryQuestionCount(item)+' mandatory questions passed. '
+    +'<div class="video-meta" data-video-meta>'
+    +(external
+      ?'Watch mode: <b>Open in YouTube</b> — no automatic tracking here. Watch the full video there, confirm honestly below, then pass '+mandatoryQuestionCount(item)+' mandatory questions. '
+      :'Watched '+pct+'%'+resume
+        +' · Complete at 90% watched + '+mandatoryQuestionCount(item)+' mandatory questions passed. ')
     +'Questions cover only this video\'s concepts: '
     +esc((vid.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(", "))
     +'. Clicking play never ticks the task off.</div>'
@@ -2168,18 +2773,30 @@ function videoPanelHTML(item){
     +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
     +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
     +'target="_blank" rel="noopener">Watch on YouTube</a>'
+    +(!external&&ytSettings.focusMode!=="off"
+      ?'<button type="button" class="btn secondary" data-video-focus="'+item.id+'">'
+        +(ytSettings.focusMode==="trial"?"Focus mode (trial)":"Focus mode")+'</button>'
+      :"")
     +'<button type="button" class="btn ghost" data-video-fallback="'+item.id+'">Player not loading?</button>'
     +'</div>'
-    +'<div class="video-fallback hidden" data-video-fallback-box>'
-    +'<b>Can\'t play it here?</b> Watch it on YouTube instead, then confirm honestly — '
-    +'the topic check still has to be passed.<div class="video-actions">'
-    +'<button type="button" class="btn secondary" disabled data-video-manual="'+item.id+'">I watched the full video</button>'
+    +'<div class="video-fallback'+(external?"":" hidden")+'" data-video-fallback-box>'
+    +(external
+      ?'<b>Watched it in YouTube?</b> Confirm honestly — the topic check still has to be passed before this task counts complete.'
+      :'<b>Can\'t play it here?</b> Watch it on YouTube instead, then confirm honestly — '
+        +'the topic check still has to be passed.')
+    +'<div class="video-actions">'
+    +'<button type="button" class="btn secondary"'+(external?"":" disabled")+' data-video-manual="'+item.id+'">I watched the full video</button>'
     +'</div></div>'
     +'<p class="video-note">Video by <b>'+esc(vid.channel)+'</b> · '
     +'<a href="'+vid.courseUrl+'" target="_blank" rel="noopener">Original course page</a>. '
-    +'The player loads from YouTube (privacy-enhanced youtube-nocookie host) only when you press play; '
-    +'YouTube may then set cookies under its own policy. Your watch progress — position, % watched, '
-    +'play/pause/seek counts — is saved on this device and, if signed in, in your own Google Drive. '
+    +(external
+      ?'This video opens in YouTube/the app; watch progress there is not tracked here, so completion uses your honest confirmation plus the mandatory questions. '
+      :'The player loads from YouTube (privacy-enhanced youtube-nocookie host) only when you press play; '
+        +'YouTube may then set cookies under its own policy. Your watch progress — position, % watched, '
+        +'play/pause/seek counts — is saved on this device and, if signed in, in your own Google Drive. ')
+    +(ytSettings.ytPremium
+      ?'YouTube Premium is on: stay signed in to that account in this browser and lessons will typically play without ads. '
+      :'Free YouTube account: YouTube may show ads. Ad-free comes only from your own YouTube Premium signed in to this browser — set it up in <b>Menu → YouTube &amp; ads</b>. ')
     +'Ads, if YouTube shows them, are never blocked.</p>'
     +'</div>';
 }
@@ -2194,10 +2811,14 @@ function refreshVideoPanel(id){
   var wrap=panel.querySelector("[data-video-bar-wrap]");
   if(wrap) wrap.setAttribute("aria-valuenow",pct);
   var meta=panel.querySelector("[data-video-meta]");
-  if(meta) meta.textContent="Watched "+pct+"%"
-    +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"")
-    +" · Complete at 90% watched + "+mandatoryQuestionCount(item)
-      +" mandatory questions passed. Clicking play never ticks the task off.";
+  if(meta) meta.textContent=getSettings().ytWatchMode==="external"
+    ?"Watch mode: Open in YouTube — no automatic tracking here. Watch the full video there, "
+      +"confirm honestly below, then pass "+mandatoryQuestionCount(item)
+      +" mandatory questions. Clicking play never ticks the task off."
+    :"Watched "+pct+"%"
+      +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"")
+      +" · Complete at 90% watched + "+mandatoryQuestionCount(item)
+        +" mandatory questions passed. Clicking play never ticks the task off.";
   var checkBtn=panel.querySelector("[data-video-check]");
   if(checkBtn){
     var passed=!!(state.checks[id]&&state.checks[id].passed);
@@ -2288,7 +2909,7 @@ function startVideoPlayer(id){
   var startAt=(v.pos>5&&watchedPct(id)<90)?Math.floor(v.pos):0;
   loadYouTubeApi().then(function(){
     if(activeVideoTaskId!==id) return;
-    var vars={rel:0,modestbranding:1,playsinline:1,enablejsapi:1,start:startAt};
+    var vars={rel:0,modestbranding:1,playsinline:1,enablejsapi:1,iv_load_policy:3,fs:1,start:startAt};
     activePlayer=new YT.Player("yt-player-"+id,{
       host:"https://www.youtube-nocookie.com",
       videoId:item.task.video.id,
@@ -5251,5 +5872,663 @@ if(cameFromSetupLink && config){
 }
 initGoogle();
 </script>
+
+<script>
+"use strict";
+/* ============================================================
+   v2.2 premium interactions: iOS-style scroll-wheel pickers,
+   grouped menu behaviour, progress rings, YouTube settings UI.
+   Wheels drive the existing controls (selects, day buttons,
+   duration sliders) by dispatching the same events, so all
+   settings, sync and scheduling logic is unchanged.
+   ============================================================ */
+(function(){
+  var ITEM_H=46;
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function Wheel(slot,opts){
+    this.slot=slot; this.opts=opts; this.items=opts.items||[];
+    this.index=0; this.committed=null; this.suppress=false;
+    this.build(); this.bind();
+    if(opts.value!=null) this.setValue(opts.value,false);
+  }
+  Wheel.prototype.build=function(){
+    var self=this;
+    this.slot.innerHTML="";
+    var root=document.createElement("div");
+    root.className="wheel"; root.tabIndex=0;
+    root.setAttribute("role","listbox");
+    root.setAttribute("aria-label",this.opts.label||"Choose a value");
+    root.innerHTML='<div class="wheel-band" aria-hidden="true"></div>'
+      +'<div class="wheel-scroll"></div>';
+    this.slot.appendChild(root);
+    this.root=root; this.scroller=root.querySelector(".wheel-scroll");
+    this.renderItems();
+  };
+  Wheel.prototype.renderItems=function(){
+    var self=this;
+    this.scroller.innerHTML=this.items.map(function(it,i){
+      return '<div class="wheel-item" role="option" aria-selected="false" data-i="'+i+'">'
+        +'<span class="w-num">'+it.label+'</span>'
+        +(it.unit?'<span class="w-unit">'+it.unit+'</span>':"")+'</div>';
+    }).join("");
+    this.els=Array.prototype.slice.call(this.scroller.children);
+    this.els.forEach(function(el,i){
+      el.addEventListener("click",function(){
+        if(self.dragMoved) return;
+        self.scrollToIndex(i,true);
+      });
+    });
+    this.paint();
+  };
+  Wheel.prototype.setItems=function(items,value){
+    this.items=items; this.renderItems();
+    if(value!=null) this.setValue(value,false);
+  };
+  Wheel.prototype.indexOfValue=function(v){
+    var best=0,bd=Infinity;
+    this.items.forEach(function(it,i){
+      var d=Math.abs(it.value-v); if(d<bd){bd=d;best=i;}
+    });
+    return best;
+  };
+  Wheel.prototype.setValue=function(v,animate){
+    if(!this.items.length) return;
+    var i=this.indexOfValue(v);
+    this.committed=this.items[i].value;
+    /* Already centred on this value (e.g. echo of the user's own
+       scroll): don't touch scrollTop or momentum/snap would fight. */
+    if(i===this.centreIndex()){ this.index=i; this.paint(); return; }
+    this.scrollToIndex(i,!!animate,true);
+  };
+  Wheel.prototype.scrollToIndex=function(i,animate,silent){
+    i=Math.max(0,Math.min(this.items.length-1,i));
+    this.index=i;
+    if(silent) this.suppress=true;
+    var top=i*ITEM_H;
+    if(animate&&!reduced&&this.scroller.scrollTo){
+      this.scroller.scrollTo({top:top,behavior:"smooth"});
+    }else{
+      this.scroller.scrollTop=top;
+    }
+    this.paint();
+    var self=this;
+    if(silent) setTimeout(function(){ self.suppress=false; self.paint(); },60);
+  };
+  Wheel.prototype.centreIndex=function(){
+    return Math.max(0,Math.min(this.items.length-1,
+      Math.round(this.scroller.scrollTop/ITEM_H)));
+  };
+  Wheel.prototype.paint=function(){
+    var pos=this.scroller.scrollTop/ITEM_H;
+    var centre=Math.round(pos);
+    this.els.forEach(function(el,i){
+      var d=Math.abs(i-pos);
+      var scale=Math.max(.82,1-Math.min(d,2.4)*.09);
+      var opacity=Math.max(.28,1-Math.min(d,2.6)*.3);
+      el.style.transform="scale("+scale.toFixed(3)+")";
+      el.style.opacity=opacity.toFixed(2);
+      el.classList.toggle("centre",i===centre);
+      el.setAttribute("aria-selected",i===centre?"true":"false");
+    });
+    this.root.setAttribute("aria-activedescendant","");
+    if(this.items[centre])
+      this.root.setAttribute("aria-label",
+        (this.opts.label||"Choose a value")+": "
+        +this.items[centre].label+(this.items[centre].unit?" "+this.items[centre].unit:""));
+  };
+  Wheel.prototype.preview=function(){
+    var i=this.centreIndex();
+    if(i!==this.index){
+      this.index=i;
+      this.root.classList.remove("tick");
+      void this.root.offsetWidth;
+      this.root.classList.add("tick");
+      if(navigator.vibrate){ try{ navigator.vibrate(4); }catch(e){} }
+      if(this.opts.onPreview) this.opts.onPreview(this.items[i].value);
+    }
+    this.paint();
+  };
+  Wheel.prototype.commit=function(){
+    var i=this.centreIndex();
+    this.index=i;
+    /* CSS scroll-snap settles exactly on the centre point; forcing
+       scrollTop here would interrupt smooth scrolling mid-flight. */
+    this.paint();
+    var v=this.items[i]?this.items[i].value:null;
+    if(v!=null&&v!==this.committed){
+      this.committed=v;
+      if(this.opts.onCommit) this.opts.onCommit(v);
+    }
+  };
+  Wheel.prototype.bind=function(){
+    var self=this, settleTimer=null;
+    this.scroller.addEventListener("scroll",function(){
+      self.paint();
+      if(self.suppress) return;
+      self.preview();
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(function(){ self.commit(); },130);
+    },{passive:true});
+
+    /* Mouse wheel: one value step per notch, page does not scroll */
+    var wheelAcc=0;
+    this.root.addEventListener("wheel",function(ev){
+      ev.preventDefault();
+      wheelAcc+=ev.deltaY;
+      var step=ev.deltaMode===1?1:38;
+      while(Math.abs(wheelAcc)>=step){
+        var dir=wheelAcc>0?1:-1;
+        wheelAcc-=dir*step;
+        self.scrollToIndex(self.centreIndex()+dir,true);
+      }
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(function(){ wheelAcc=0; self.commit(); },160);
+    },{passive:false});
+
+    /* Mouse drag (touch uses native scroll + snap) */
+    var dragging=false,startY=0,startTop=0;
+    this.scroller.addEventListener("pointerdown",function(ev){
+      if(ev.pointerType!=="mouse") return;
+      dragging=true; self.dragMoved=false;
+      startY=ev.clientY; startTop=self.scroller.scrollTop;
+      self.root.classList.add("dragging");
+    });
+    window.addEventListener("pointermove",function(ev){
+      if(!dragging) return;
+      var dy=ev.clientY-startY;
+      if(Math.abs(dy)>4) self.dragMoved=true;
+      self.scroller.scrollTop=startTop-dy;
+    });
+    window.addEventListener("pointerup",function(){
+      if(!dragging) return;
+      dragging=false;
+      self.root.classList.remove("dragging");
+      self.scrollToIndex(self.centreIndex(),true);
+      setTimeout(function(){ self.commit(); self.dragMoved=false; },reduced?30:220);
+    });
+
+    /* Keyboard */
+    this.root.addEventListener("keydown",function(ev){
+      var i=self.centreIndex(), handled=true;
+      if(ev.key==="ArrowDown"||ev.key==="ArrowRight") i+=1;
+      else if(ev.key==="ArrowUp"||ev.key==="ArrowLeft") i-=1;
+      else if(ev.key==="PageDown") i+=5;
+      else if(ev.key==="PageUp") i-=5;
+      else if(ev.key==="Home") i=0;
+      else if(ev.key==="End") i=self.items.length-1;
+      else handled=false;
+      if(handled){
+        ev.preventDefault();
+        self.scrollToIndex(i,true);
+        clearTimeout(settleTimer);
+        settleTimer=setTimeout(function(){ self.commit(); },reduced?30:240);
+      }
+    });
+  };
+
+  /* ---------- item builders ---------- */
+  function hourItems(){
+    var out=[];
+    for(var h=0.5;h<=8.01;h+=0.5)
+      out.push({value:Math.round(h*2)/2,
+        label:(Math.round(h*2)/2).toString().replace(/\.0$/,""),unit:"h / day"});
+    return out;
+  }
+  function dayItems(){
+    var out=[];
+    for(var d=1;d<=7;d++) out.push({value:d,label:String(d),unit:d===1?"day":"days"});
+    return out;
+  }
+  function durationItems(unit){
+    var out=[];
+    if(unit==="months"){
+      for(var m=0.5;m<=24.01;m+=0.5)
+        out.push({value:Math.round(m*2)/2,
+          label:(Math.round(m*2)/2).toString().replace(/\.0$/,""),
+          unit:m===1?"month":"months"});
+    }else{
+      for(var w=1;w<=104;w++) out.push({value:w,label:String(w),unit:w===1?"week":"weeks"});
+    }
+    return out;
+  }
+  function fire(el,type){
+    if(!el) return;
+    var ev;
+    try{ ev=new Event(type,{bubbles:true}); }
+    catch(e){ ev=document.createEvent("Event"); ev.initEvent(type,true,false); }
+    el.dispatchEvent(ev);
+  }
+
+  /* ---------- My plan wheels ---------- */
+  var s0=getSettings();
+  var durUnit=s0.durationUnit;
+  var daysWheel=new Wheel($("daysWheel"),{
+    label:"Study days per week",items:dayItems(),value:s0.daysPerWeek,
+    onCommit:function(v){
+      var btn=document.querySelector('[data-days="'+v+'"]');
+      if(btn) btn.click();
+    }
+  });
+  var hoursWheel=new Wheel($("hoursWheel"),{
+    label:"Hours per study day",items:hourItems(),value:s0.hoursPerDay,
+    onCommit:function(v){
+      var sel=$("hoursSel"); sel.value=String(v); fire(sel,"change");
+    }
+  });
+  var durWheel=new Wheel($("durWheel"),{
+    label:"How long you want to take",items:durationItems(durUnit),
+    value:durUnit==="months"
+      ?Math.round(((s0.durationWeeks||24)/WEEKS_PER_MONTH)*2)/2
+      :Math.round(s0.durationWeeks||24),
+    onPreview:function(v){
+      var slider=$("durSlider"); slider.value=String(v); fire(slider,"input");
+    },
+    onCommit:function(v){
+      var slider=$("durSlider"); slider.value=String(v);
+      fire(slider,"input"); fire(slider,"change");
+    }
+  });
+
+  /* ---------- Wizard wheels ---------- */
+  function wizardDraftSafe(){
+    return (typeof wizardDraft!=="undefined"&&wizardDraft)?wizardDraft:null;
+  }
+  var wDurUnit=s0.durationUnit;
+  var wDaysWheel=new Wheel($("wDaysWheel"),{
+    label:"Study days per week",items:dayItems(),value:s0.daysPerWeek,
+    onCommit:function(v){
+      var btn=document.querySelector('[data-wdays="'+v+'"]');
+      if(btn) btn.click();
+    }
+  });
+  var wHoursWheel=new Wheel($("wHoursWheel"),{
+    label:"Hours per study day",items:hourItems(),value:s0.hoursPerDay,
+    onCommit:function(v){
+      var sel=$("wHoursSel"); sel.value=String(v); fire(sel,"change");
+    }
+  });
+  var wDurWheel=new Wheel($("wDurWheel"),{
+    label:"How long you want to take",items:durationItems(wDurUnit),
+    value:wDurUnit==="months"
+      ?Math.round(((s0.durationWeeks||24)/WEEKS_PER_MONTH)*2)/2
+      :Math.round(s0.durationWeeks||24),
+    onPreview:function(v){
+      var slider=$("wDurSlider"); slider.value=String(v); fire(slider,"input");
+    },
+    onCommit:function(v){
+      var slider=$("wDurSlider"); slider.value=String(v); fire(slider,"input");
+    }
+  });
+
+  function syncPlanWheels(){
+    var s=getSettings(), schedule=buildSchedule(s);
+    daysWheel.setValue(s.daysPerWeek,false);
+    hoursWheel.setValue(s.hoursPerDay,false);
+    var weeks=s.durationWeeks||schedule.totalWeeks;
+    if(s.durationUnit!==durUnit){
+      durUnit=s.durationUnit;
+      durWheel.setItems(durationItems(durUnit),
+        durUnit==="months"?Math.round(weeks/WEEKS_PER_MONTH*2)/2:Math.round(weeks));
+    }else{
+      durWheel.setValue(
+        durUnit==="months"?Math.round(weeks/WEEKS_PER_MONTH*2)/2:Math.round(weeks),false);
+    }
+  }
+  function syncWizardWheels(){
+    var d=wizardDraftSafe(); if(!d) return;
+    wDaysWheel.setValue(d.daysPerWeek,false);
+    wHoursWheel.setValue(d.hoursPerDay,false);
+    if(d.durationUnit!==wDurUnit){
+      wDurUnit=d.durationUnit;
+      wDurWheel.setItems(durationItems(wDurUnit),
+        wDurUnit==="months"?Math.round(d.durationWeeks/WEEKS_PER_MONTH*2)/2
+                           :Math.round(d.durationWeeks));
+    }else{
+      wDurWheel.setValue(
+        wDurUnit==="months"?Math.round(d.durationWeeks/WEEKS_PER_MONTH*2)/2
+                           :Math.round(d.durationWeeks),false);
+    }
+  }
+
+  /* ---------- YouTube settings UI ---------- */
+  function syncYtUI(){
+    var s=getSettings();
+    var tgl=$("ytPremiumToggle");
+    if(tgl){
+      tgl.setAttribute("aria-checked",s.ytPremium?"true":"false");
+      tgl.classList.toggle("on",!!s.ytPremium);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-yt-mode]"),function(b){
+      var active=b.getAttribute("data-yt-mode")===s.ytWatchMode;
+      b.classList.toggle("active",active);
+      b.setAttribute("aria-pressed",active);
+    });
+    var fBtn=$("focusModeBtn"), fStatus=$("focusStatus");
+    if(fBtn) fBtn.textContent=s.focusMode==="off"?"Enable focus mode (trial)":"Turn off";
+    if(fStatus) fStatus.innerHTML=s.focusMode==="off"
+      ?"Focus mode is <b>off</b> — videos play inline. Re-enable the trial any time."
+      :s.focusMode==="on"
+        ?"Focus mode is <b>on</b> — clicking a video opens it large on a near-black background. Exit with ✕, Escape, clicking outside, or Back."
+        :"Focus mode <b>trial</b> — clicking a video opens it large on a near-black background with everything else hidden. After your first exit we'll ask if you want to keep it.";
+    var status=$("ytStatus");
+    if(status){
+      status.innerHTML=s.ytPremium
+        ?"<b>YouTube Premium is on.</b> Stay signed in to that same account in this browser and embedded lessons will typically play without ads. "
+          +(s.ytWatchMode==="external"
+            ?"Watch mode: <b>Open in YouTube</b> — videos open in YouTube/the app (ad-free with Premium), then you confirm here and take the questions."
+            :"Watch mode: <b>Embedded player</b> — watch here with automatic progress tracking.")
+        :"<b>Free YouTube account.</b> YouTube may show ads before or during lessons — this site never blocks them. "
+          +"If you have YouTube Premium, sign in to that account in this browser, then turn the toggle on. "
+          +(s.ytWatchMode==="external"
+            ?"Watch mode: <b>Open in YouTube</b> — videos open in YouTube/the app, then you confirm here and take the questions."
+            :"Watch mode: <b>Embedded player</b> — watch here with automatic progress tracking.");
+    }
+  }
+  var ytToggle=$("ytPremiumToggle");
+  if(ytToggle) ytToggle.addEventListener("click",function(){
+    updateSettings({ytPremium:!getSettings().ytPremium});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-yt-mode]"),function(b){
+    b.addEventListener("click",function(){
+      updateSettings({ytWatchMode:b.getAttribute("data-yt-mode")});
+    });
+  });
+  var menuYt=$("menuYtBtn");
+  if(menuYt) menuYt.addEventListener("click",function(){
+    showView("plan");
+    setTimeout(function(){
+      var card=$("youtubeSettings");
+      if(card) card.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    },60);
+  });
+
+  /* ---------- Menu behaviour ---------- */
+  var menuBtn=$("menuBtn"), menuPanel=$("menuPanel");
+  document.addEventListener("click",function(ev){
+    if(!menuPanel.classList.contains("open")) return;
+    if(ev.target.closest("#menuPanel")||ev.target.closest("#menuBtn")) return;
+    menuPanel.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&menuPanel.classList.contains("open")){
+      menuPanel.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+      menuBtn.focus();
+    }
+  });
+  var brand=$("brandHome");
+  if(brand) brand.addEventListener("click",function(){ showView("home"); });
+
+  /* ---------- Date quick chips ---------- */
+  function dateKey(d){
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")
+      +"-"+String(d.getDate()).padStart(2,"0");
+  }
+  document.addEventListener("click",function(ev){
+    var chip=ev.target.closest("[data-date-chip]");
+    if(!chip) return;
+    var input=$(chip.getAttribute("data-date-chip"));
+    if(!input) return;
+    var d=new Date(); d.setHours(12,0,0,0);
+    if(chip.getAttribute("data-months")){
+      d.setMonth(d.getMonth()+Number(chip.getAttribute("data-months")));
+    }else if(chip.getAttribute("data-special")==="monday"){
+      var add=(8-d.getDay())%7; if(add===0) add=7;
+      d.setDate(d.getDate()+add);
+    }
+    input.value=dateKey(d);
+    fire(input,"change");
+  });
+
+  /* ---------- Progress enhancements ---------- */
+  function enhanceLevelCards(){
+    var cards=document.querySelectorAll("#levelCards .level-card");
+    Array.prototype.forEach.call(cards,function(card,i){
+      if(card.querySelector(".level-top")) return;
+      var h3=card.querySelector("h3");
+      var m=card.textContent.match(/(\d+)%/);
+      var pct=m?Number(m[1]):0;
+      var top=document.createElement("div");
+      top.className="level-top";
+      top.innerHTML='<span class="level-step" aria-hidden="true">'+(i+1)+'</span>'
+        +'<span class="level-ring" aria-hidden="true">'
+        +'<svg viewBox="0 0 58 58"><circle class="ring-track" cx="29" cy="29" r="22"></circle>'
+        +'<circle class="ring-fg" cx="29" cy="29" r="22" style="stroke-dashoffset:'
+        +(138.2*(1-pct/100)).toFixed(1)+'"></circle></svg><b>'+pct+'%</b></span>';
+      card.insertBefore(top,card.firstChild);
+    });
+  }
+  function enhanceWeeks(){
+    Array.prototype.forEach.call(document.querySelectorAll("#weeks .week"),function(week){
+      if(week.querySelector(".week-progress")) return;
+      var head=week.querySelector(".week-head");
+      if(!head) return;
+      var bar=document.createElement("div");
+      bar.className="week-progress"; bar.setAttribute("aria-hidden","true");
+      bar.innerHTML="<i></i>";
+      head.parentNode.insertBefore(bar,head.nextSibling);
+    });
+    updateWeekBars();
+  }
+  function updateWeekBars(){
+    Array.prototype.forEach.call(document.querySelectorAll("#weeks .week"),function(week){
+      var pctEl=week.querySelector(".wpct");
+      var fill=week.querySelector(".week-progress i");
+      if(pctEl&&fill) fill.style.width=(parseInt(pctEl.textContent,10)||0)+"%";
+    });
+  }
+  function updateHeroRing(){
+    var pct=parseInt(($("stPct")||{}).textContent,10)||0;
+    var fg=$("heroRingFg"), label=$("heroRingPct");
+    if(fg) fg.style.strokeDashoffset=(326.7*(1-pct/100)).toFixed(1);
+    if(label) label.textContent=pct+"%";
+  }
+
+  /* ---------- Wrap existing renderers (logic untouched) ---------- */
+  var origSyncAvailability=syncAvailabilityUI;
+  syncAvailabilityUI=function(){
+    origSyncAvailability();
+    syncPlanWheels(); syncYtUI();
+  };
+  var origWizardRender=wizardRender;
+  wizardRender=function(){
+    origWizardRender();
+    syncWizardWheels();
+    var stepEl=document.querySelector('[data-wizard-step="'+wizardStep+'"]');
+    if(stepEl&&!reduced){
+      stepEl.classList.remove("wizard-step-anim");
+      void stepEl.offsetWidth;
+      stepEl.classList.add("wizard-step-anim");
+    }
+  };
+  var origRenderWeeks=renderWeeks;
+  renderWeeks=function(){ origRenderWeeks(); enhanceWeeks(); };
+  var origRefreshStats=refreshStats;
+  refreshStats=function(){
+    origRefreshStats();
+    enhanceLevelCards(); updateWeekBars(); updateHeroRing();
+  };
+
+
+  /* ---------- Focus / Theatre mode (trial) ----------
+     Clicking a video (embedded mode) opens it large on near-black.
+     The existing video frame element is moved into the overlay, so
+     the official player, watch tracking and resume all keep working.
+     Exit: close button, Escape, click outside, or browser Back. */
+  var focusOverlay=null, focusId=null, focusTimer=null, focusPushed=false,
+      focusSuppressFeedback=false, focusPlaceholder=null;
+  function setFocusModeSetting(mode,rerenderPanels){
+    if(rerenderPanels){ updateSettings({focusMode:mode}); return; }
+    var s=getSettings(); s.focusMode=mode; s.settingsUpdatedAt=nowISO();
+    state.settings=s; touch(); syncYtUI();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-video-focus]"),function(b){
+      b.textContent=mode==="trial"?"Focus mode (trial)":"Focus mode";
+      b.classList.toggle("hidden",mode==="off");
+    });
+  }
+  function buildFocusOverlay(){
+    if(focusOverlay) return;
+    focusOverlay=document.createElement("div");
+    focusOverlay.className="focus-overlay hidden";
+    focusOverlay.id="focusOverlay";
+    focusOverlay.setAttribute("role","dialog");
+    focusOverlay.setAttribute("aria-modal","true");
+    focusOverlay.setAttribute("aria-label","Focus mode video player");
+    focusOverlay.innerHTML=
+      '<div class="focus-top"><b id="focusTitle"></b>'
+      +'<span class="focus-watched" id="focusWatched"></span>'
+      +'<button type="button" class="focus-close" id="focusClose" aria-label="Exit focus mode">✕</button></div>'
+      +'<div class="focus-stage" id="focusStage"></div>'
+      +'<div class="focus-bottom"><span id="focusHint">Focus mode'
+      +(getSettings().focusMode==="trial"?" (trial)":"")
+      +' · Esc, click outside, or Back to exit</span><span class="spacer"></span>'
+      +'<button type="button" class="btn" id="focusQuestions" disabled>Questions unlock at 90% watched</button></div>';
+    document.body.appendChild(focusOverlay);
+    $("focusClose").addEventListener("click",function(){ exitFocus(false); });
+    focusOverlay.addEventListener("click",function(ev){
+      if(ev.target===focusOverlay) exitFocus(false);
+    });
+    $("focusQuestions").addEventListener("click",function(){
+      var id=focusId; if(!id) return;
+      focusSuppressFeedback=true;
+      exitFocus(false);
+      setTimeout(function(){
+        var btn=document.querySelector('[data-video-check="'+id+'"]');
+        if(btn&&!btn.disabled) btn.click();
+      },80);
+    });
+  }
+  function updateFocusMeta(){
+    if(!focusId) return;
+    var item=ALL_TASKS[TASK_INDEX[focusId]];
+    var pct=Math.floor(watchedPct(focusId));
+    var w=$("focusWatched"); if(w) w.textContent=pct+"% watched";
+    var q=$("focusQuestions");
+    if(q&&item){
+      var passed=!!(state.checks[focusId]&&state.checks[focusId].passed);
+      q.disabled=!(videoWatched(focusId)&&!state.done[focusId]);
+      q.textContent=state.done[focusId]?"Completed ✓"
+        :passed?"Mark complete ✓"
+        :videoWatched(focusId)?"Take the questions ("+mandatoryQuestionCount(item)+")"
+        :"Questions unlock at 90% watched · "+pct+"%";
+    }
+  }
+  function enterFocus(id,autoplay){
+    var item=ALL_TASKS[TASK_INDEX[id]];
+    var frame=$("video-frame-"+id);
+    if(!item||!frame) return;
+    buildFocusOverlay();
+    focusId=id;
+    focusPlaceholder=document.createComment("focus-frame-home");
+    frame.parentNode.insertBefore(focusPlaceholder,frame);
+    $("focusStage").appendChild(frame);
+    $("focusTitle").textContent=item.task.video.title;
+    var hint=$("focusHint");
+    if(hint) hint.textContent="Focus mode"
+      +(getSettings().focusMode==="trial"?" (trial)":"")
+      +" · Esc, click outside, or Back to exit";
+    focusOverlay.classList.remove("hidden");
+    document.body.classList.add("focus-open");
+    try{ history.pushState({focusMode:true},""); focusPushed=true; }
+    catch(e){ focusPushed=false; }
+    updateFocusMeta();
+    clearInterval(focusTimer);
+    focusTimer=setInterval(updateFocusMeta,1000);
+    var close=$("focusClose"); if(close) close.focus();
+    if(autoplay&&activeVideoTaskId!==id) startVideoPlayer(id);
+  }
+  function exitFocus(fromPop){
+    if(!focusId||!focusOverlay||focusOverlay.classList.contains("hidden")) return;
+    var frame=$("video-frame-"+focusId);
+    if(frame&&focusPlaceholder&&focusPlaceholder.parentNode){
+      focusPlaceholder.parentNode.insertBefore(frame,focusPlaceholder);
+      focusPlaceholder.parentNode.removeChild(focusPlaceholder);
+    }
+    focusPlaceholder=null;
+    focusOverlay.classList.add("hidden");
+    document.body.classList.remove("focus-open");
+    clearInterval(focusTimer); focusTimer=null;
+    var wasTrial=getSettings().focusMode==="trial";
+    focusId=null;
+    if(focusPushed&&!fromPop){
+      focusPushed=false;
+      try{ history.back(); }catch(e){}
+    }else focusPushed=false;
+    if(wasTrial&&!focusSuppressFeedback) showFocusFeedback();
+    focusSuppressFeedback=false;
+  }
+  function showFocusFeedback(){
+    var box=$("focusFeedback");
+    if(!box){
+      box=document.createElement("div");
+      box.className="focus-feedback hidden"; box.id="focusFeedback";
+      box.setAttribute("role","dialog");
+      box.setAttribute("aria-label","Focus mode trial feedback");
+      box.innerHTML="<h3>Keep focus mode?</h3>"
+        +"<p>That was the focus mode trial — videos open large with everything else hidden. "
+        +"Keep it, or go back to watching inline? You can change this any time in "
+        +"<b>Menu → YouTube &amp; ads</b>.</p>"
+        +'<div class="row"><button type="button" class="btn" id="focusKeep">Yes, keep it</button>'
+        +'<button type="button" class="btn secondary" id="focusDecline">Not for me</button></div>';
+      document.body.appendChild(box);
+      $("focusKeep").addEventListener("click",function(){
+        box.classList.add("hidden"); setFocusModeSetting("on",false);
+      });
+      $("focusDecline").addEventListener("click",function(){
+        box.classList.add("hidden"); setFocusModeSetting("off",false);
+      });
+    }
+    box.classList.remove("hidden");
+    var keep=$("focusKeep"); if(keep) keep.focus();
+  }
+  window.addEventListener("popstate",function(){
+    if(focusId) exitFocus(true);
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&focusId) exitFocus(false);
+  });
+  /* Intercept video clicks for focus mode (capture, before inline play) */
+  document.addEventListener("click",function(ev){
+    var focusBtn=ev.target.closest("[data-video-focus]");
+    if(focusBtn){
+      ev.preventDefault(); ev.stopPropagation();
+      enterFocus(focusBtn.getAttribute("data-video-focus"),
+        activeVideoTaskId!==focusBtn.getAttribute("data-video-focus"));
+      return;
+    }
+    var playBtn=ev.target.closest("[data-video-play]");
+    if(playBtn&&getSettings().focusMode!=="off"
+       &&getSettings().ytWatchMode!=="external"){
+      ev.preventDefault(); ev.stopPropagation();
+      enterFocus(playBtn.getAttribute("data-video-play"),true);
+    }
+  },true);
+  var focusModeBtn=$("focusModeBtn");
+  if(focusModeBtn) focusModeBtn.addEventListener("click",function(){
+    var mode=getSettings().focusMode;
+    setFocusModeSetting(mode==="off"?"trial":"off",true);
+  });
+
+
+  /* Wheels built inside hidden views lose scrollTop; re-centre them
+     whenever a view becomes visible. */
+  var origShowView=showView;
+  showView=function(which){
+    origShowView(which);
+    requestAnimationFrame(function(){
+      syncPlanWheels(); syncYtUI();
+      if(wizardDraftSafe()) syncWizardWheels();
+    });
+  };
+
+  /* Initial paint for content rendered before this script */
+  enhanceLevelCards(); enhanceWeeks(); updateHeroRing();
+  syncPlanWheels(); syncYtUI();
+  if(wizardDraftSafe()) syncWizardWheels();
+})();
+</script>
+
 </body>
 </html>
