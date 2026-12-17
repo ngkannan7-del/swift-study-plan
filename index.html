@@ -198,6 +198,9 @@ details.card summary:hover{color:var(--accent)}
 input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
 .dur-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
 .dur-value{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.dur-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dur-finish{font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.95rem;line-height:1.35}
 .dur-readout{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.6;margin:8px 0 4px}
 .wizard-overlay{position:fixed;inset:0;z-index:60;background:rgba(10,14,22,.62);display:flex;
   align-items:flex-start;justify-content:center;overflow-y:auto;
@@ -505,7 +508,7 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
         <button type="button" data-dur-unit="months" aria-pressed="false">Months</button>
       </div>
     </div>
-    <div class="dur-value" id="durValue">24 weeks</div>
+    <div class="dur-line"><span class="dur-value" id="durValue">24 weeks</span><span class="dur-finish" id="durFinish"></span></div>
     <input type="range" id="durSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take">
     <div class="dur-readout" id="durReadout" aria-live="polite"></div>
 
@@ -529,7 +532,7 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
       <div class="stat"><b id="avHoursWeek">8h</b><span>hours per week</span></div>
       <div class="stat"><b id="avWeeks">24</b><span>weeks to finish</span></div>
       <div class="stat"><b id="avSessions">96</b><span>study sessions</span></div>
-      <div class="stat"><b class="small-b" id="avFinish">—</b><span>estimated finish date</span></div>
+      <div class="stat"><b class="small-b" id="avFinish">—</b><span>last session at current rhythm</span></div>
     </div>
     <p class="small" id="availSummary" aria-live="polite"></p>
     <div class="banner hidden" id="availWarn"></div>
@@ -656,6 +659,7 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <h3>Changelog</h3>
     <ul class="roadmap">
+      <li><b>Version 2.1 — expected finish date next to your duration.</b> Wherever you choose how long to take — the setup wizard and <b>My plan</b> — the real calendar date now sits right beside it, like “68 weeks · Expected finish: Thu, 6 Apr 2028”, and updates live as you slide, switch between weeks and months, or change your start date. The wizard summary shows the same expected finish date, and the pace-based last-session date is labelled separately so the two never get mixed up.</li>
       <li><b>Version 2.1 — Developer options reset.</b> A password-locked <b>Developer options</b> section in the menu (a casual lock against accidental taps, not real security on a static site) lets the owner reset task progress only — keeping profile, credits, styles, chats and Recap marks — or do a full reset of everything, after a confirmation dialog explaining exactly what clears. The cleared state syncs to Google Drive so other devices match.</li>
       <li><b>Version 2.1 — bonus credits and the Style shop.</b> Questions beyond the mandatory set are bonus tasks that earn spendable credits: 1 correct bonus answer = 1 🪙 credit. Mandatory questions still earn ⭐ points only, so credits reward extra effort. Your wallet (balance and activity history) is in the header, on the home page and in the new <b>Style shop</b> menu section, and it syncs through Google Drive without ever double-counting. Spend credits on colour palettes (Ocean, Sunset, Forest, Royal Purple, Mono), accent colours, fonts, card styles and name flair — preview first, owned styles switch free forever, and Light/Dark/System stays free. Credits are cosmetic and for future purposes only: they cannot buy a pass, complete a task or skip watching. Save credits for future features if you prefer.</li>
       <li><b>Version 2.1 — concept questions, Recap and Help me.</b> Every Swift Basics video is now tagged with its own concepts. After watching at least 90%, you answer mandatory questions based only on that video's concepts: more concepts means more questions (up to 10), and any video 30 minutes or longer always asks at least 10. You see your score, the reason for every wrong answer, a retake prompt below 50%, and a celebration when you beat your previous best. After the mandatory set, an optional bonus round asks as many variant questions as you want for ⭐ points. The new <b>Recap</b> section is a searchable concept library (summary, code example, common mistake, link back to the exact video, Test me, mark reviewed), and <b>Help me</b> is a chat that answers instantly from that built-in knowledge base — free and offline, honestly not a live AI model — with saved chat history and one-tap copy-prompt buttons for Gemini and ChatGPT.</li>
@@ -785,7 +789,7 @@ html[data-cards="pattern"] body{background-image:radial-gradient(var(--line) 1.3
       <h2>How long do you want to take?</h2>
       <p class="small muted">First, the honest total for your goal is shown below. Slide to choose how long you want to take — we'll show the weekly pace that gets you there. No forced deadline.</p>
       <div class="dur-head">
-        <span class="dur-value" id="wDurValue">24 weeks</span>
+        <span class="dur-line"><span class="dur-value" id="wDurValue">24 weeks</span><span class="dur-finish" id="wDurFinish"></span></span>
         <div class="seg-toggle" role="group" aria-label="Duration unit">
           <button type="button" data-wdur-unit="weeks" aria-pressed="true">Weeks</button>
           <button type="button" data-wdur-unit="months" aria-pressed="false">Months</button>
@@ -1902,6 +1906,9 @@ function weeksForTarget(startKey,targetKey){
   return Math.max(1,Math.round(daysBetween(startKey,targetKey)/7*10)/10);
 }
 function targetForWeeks(startKey,weeks){ return dateKeyOf(addDays(startKey,Math.round(weeks*7))); }
+function expectedFinishLabel(startKey,weeks){
+  return "Expected finish: "+fmtDate(parseKey(targetForWeeks(startKey,weeks)));
+}
 function requiredHpw(durationWeeks,goalLevel){
   return goalHours(goalLevel||getSettings().goalLevel)/Math.max(1,durationWeeks);
 }
@@ -2729,6 +2736,7 @@ function syncAvailabilityUI(){
   if(document.activeElement!==slider)
     slider.value=s.durationUnit==="months"?(Math.round(durWeeks/WEEKS_PER_MONTH*2)/2):Math.round(durWeeks);
   $("durValue").textContent=fmtDuration(durWeeks,s.durationUnit);
+  $("durFinish").textContent=expectedFinishLabel(s.startDate,durWeeks);
   var req=requiredHpw(durWeeks);
   var finishKey=dateKeyOf(schedule.finishDate);
   var targetLine="";
@@ -2744,8 +2752,7 @@ function syncAvailabilityUI(){
     +fmtHours(goalHours(s.goalLevel))+"</b> (estimate). To cover it in <b>"+fmtDuration(durWeeks,s.durationUnit)
     +"</b> you need about <b>"+fmtHours(Math.round(req*2)/2)+" a week</b> — that's roughly <b>"
     +fmtHours(suggestedHours(s.daysPerWeek,durWeeks))+" a day</b> over "+s.daysPerWeek
-    +" study day"+(s.daysPerWeek===1?"":"s")+". Computed finish: <b>"
-    +fmtDate(parseKey(targetForWeeks(s.startDate,durWeeks)))+"</b>."+targetLine;
+    +" study day"+(s.daysPerWeek===1?"":"s")+"."+targetLine;
   $("avHoursWeek").textContent=fmtHours(hpw);
   $("avWeeks").textContent=schedule.totalWeeks;
   $("avSessions").textContent=schedule.sessions.length;
@@ -2754,7 +2761,7 @@ function syncAvailabilityUI(){
     +fmtHours(s.hoursPerDay)+"</b> ("+fmtHours(hpw)+" a week) you cover the full curriculum — "
     +"<b>"+tasksUpToLevel(s.goalLevel).length+" tasks, ~"+fmtHours(goalHours(s.goalLevel))
     +"</b> to finish "+esc(levelByKey(s.goalLevel).name)+" — in <b>"+schedule.totalWeeks+" weeks</b> ("
-    +schedule.sessions.length+" study sessions), finishing around <b>"+fmtDate(schedule.finishDate)
+    +schedule.sessions.length+" study sessions), with the last session around <b>"+fmtDate(schedule.finishDate)
     +"</b> if you start "+fmtDate(addDays(s.startDate,0))+" and keep the pace. "
     +"Changing pace never loses completed tasks, quizzes or notes.";
   var warn=$("availWarn");
@@ -2860,13 +2867,13 @@ function updateSettings(patch){
   $("durSlider").addEventListener("input",function(){
     var cur=getSettings(), weeks=sliderWeeks();
     $("durValue").textContent=fmtDuration(weeks,cur.durationUnit);
+    $("durFinish").textContent=expectedFinishLabel(cur.startDate,weeks);
     if(cur.targetDate) $("targetDate").value=targetForWeeks(cur.startDate,weeks);
     $("durReadout").innerHTML="Total learning time for "+esc(levelByKey(cur.goalLevel).name)+": <b>~"
       +fmtHours(goalHours(cur.goalLevel))+"</b> (estimate). To cover it in <b>"+fmtDuration(weeks,cur.durationUnit)
       +"</b> you need about <b>"+fmtHours(Math.round(requiredHpw(weeks)*2)/2)+" a week</b> — roughly <b>"
       +fmtHours(suggestedHours(cur.daysPerWeek,weeks))+" a day</b> over "+cur.daysPerWeek
-      +" study day"+(cur.daysPerWeek===1?"":"s")+". Computed finish: <b>"
-      +fmtDate(parseKey(targetForWeeks(cur.startDate,weeks)))+"</b>.";
+      +" study day"+(cur.daysPerWeek===1?"":"s")+".";
   });
   $("durSlider").addEventListener("change",function(){
     var cur=getSettings(), weeks=Math.round(sliderWeeks()*10)/10;
@@ -2952,14 +2959,12 @@ function wizardRender(){
       ?Math.min(24,Math.max(1,Math.round(d.durationWeeks/WEEKS_PER_MONTH*2)/2))
       :Math.min(104,Math.max(1,Math.round(d.durationWeeks)));
   $("wDurValue").textContent=fmtDuration(d.durationWeeks,d.durationUnit);
-  var finishKey=targetForWeeks(d.startDate,d.durationWeeks);
+  $("wDurFinish").textContent=expectedFinishLabel(d.startDate,d.durationWeeks);
   $("wDurReadout").innerHTML="Total learning time for "+esc(levelByKey(d.goalLevel).name)
     +": <b>~"+fmtHours(goalHours(d.goalLevel))+"</b> (estimate). Covering it in <b>"
     +fmtDuration(d.durationWeeks,d.durationUnit)
-    +"</b> needs about <b>"+fmtHours(Math.round(requiredHpw(d.durationWeeks,d.goalLevel)*2)/2)+" a week</b>. "
-    +(d.targetDate&&!d.targetSkipped
-      ?"That lands on your target: <b>"+fmtDate(parseKey(d.targetDate))+"</b>."
-      :"You'd finish around <b>"+fmtDate(parseKey(finishKey))+"</b>.");
+    +"</b> needs about <b>"+fmtHours(Math.round(requiredHpw(d.durationWeeks,d.goalLevel)*2)/2)+" a week</b>."
+    +(d.targetDate&&!d.targetSkipped?" That lands on your target date.":"");
   /* Rhythm step */
   Array.prototype.forEach.call(document.querySelectorAll("[data-wdays]"),function(b){
     var active=Number(b.getAttribute("data-wdays"))===d.daysPerWeek;
@@ -2974,7 +2979,7 @@ function wizardRender(){
   var actualWeeks=weeksAtPace(d.daysPerWeek,d.hoursPerDay,d.goalLevel);
   $("wRhythmReadout").innerHTML="<b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "
     +fmtHours(d.hoursPerDay)+"</b> = "+fmtHours(hpw)+" a week → about <b>"+actualWeeks
-    +" weeks</b>, finishing around <b>"
+    +" weeks</b> of sessions, last session around <b>"
     +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>.";
   var req=requiredHpw(d.durationWeeks,d.goalLevel), warn=$("wWarn");
   if(req>35||req/d.daysPerWeek>8){
@@ -2997,9 +3002,9 @@ function wizardRender(){
     +esc(levelByKey(d.goalLevel).ai)+"<br>"
     +"Pace: <b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "+fmtHours(d.hoursPerDay)
     +"</b> ("+fmtHours(hpw)+" a week)<br>"
-    +"Timeline: <b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b>, finishing around <b>"
-    +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>"
-    +(d.targetDate&&!d.targetSkipped?"<br>Target date: <b>"+fmtDate(parseKey(d.targetDate))+"</b>":"")
+    +"Timeline: <b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b> · Expected finish: <b>"
+    +fmtDate(parseKey(targetForWeeks(d.startDate,d.durationWeeks)))+"</b>"
+    +(d.targetDate&&!d.targetSkipped?" (your target date)":"")
     +"<br>"+tasksUpToLevel(d.goalLevel).length+" tasks to your goal · full path "
     +ALL_TASKS.length+" tasks, ~"+fmtHours(TOTAL_HOURS)+" · quizzes and notes along the way";
 }
