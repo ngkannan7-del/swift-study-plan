@@ -230,6 +230,48 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 .check-feedback.hint{background:var(--warn-soft)}
 .check-feedback.good{background:var(--good-soft)}
 .opt:disabled{cursor:default;opacity:.85}
+/* ---- v2.2: embedded video lessons ---- */
+.video-panel{margin:4px 0 16px 40px;border:1px solid var(--line);border-radius:12px;
+  padding:14px;background:var(--bg)}
+.video-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.video-head b{flex:1;min-width:200px;line-height:1.4}
+.video-state{font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--chip);color:var(--muted)}
+.video-state.watching{background:var(--warn-soft);color:var(--warn)}
+.video-state.ready{background:var(--accent-soft);color:var(--accent)}
+.video-state.done{background:var(--good-soft);color:var(--good)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-thumb{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111;color:#fff;display:block}
+.video-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  background:rgba(10,14,22,.78);border-radius:16px;padding:16px 22px;font-weight:800;line-height:1.35;max-width:88%}
+.video-play .tri{font-size:2rem;line-height:1;color:#ff7a3c}
+.video-play small{font-weight:600;opacity:.9}
+.watch-bar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.watch-bar i{display:block;height:100%;background:var(--good);border-radius:999px;transition:width .4s}
+.video-meta{font-size:.88rem;line-height:1.55;color:var(--muted)}
+.video-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.video-actions .btn{padding:10px 16px}
+.video-note{font-size:.8rem;line-height:1.55;color:var(--muted);margin-top:10px}
+.video-fallback{border:1px solid var(--line);background:var(--warn-soft);border-radius:10px;
+  padding:12px 14px;line-height:1.55;margin-top:12px}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+.level-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.level-card.current{border:2px solid var(--accent)}
+.level-card h3{margin:0 0 6px;font-size:1.15rem}
+.level-card .bar{margin:12px 0 8px}
+.goal-choices{display:grid;gap:10px;margin:14px 0}
+.goal-choice{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px;text-align:left;color:var(--ink);line-height:1.5;width:100%}
+.goal-choice b{display:block;font-size:1.02rem}
+.goal-choice.active{background:var(--accent-soft);border:2px solid var(--accent)}
+.celebration{background:var(--good-soft);border:1px solid var(--good);border-radius:var(--radius);padding:18px;margin:16px 0;line-height:1.55}
+.celebration h2{margin:0 0 8px}
+.ai-panel{margin:4px 0 16px 40px;border:1px dashed var(--line);border-radius:12px;padding:14px;background:var(--accent-soft)}
+.ai-panel h5{margin:0 0 8px;font-size:.95rem}
+.ai-prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  font-size:.9rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.chip.ai{background:var(--accent-soft);color:var(--accent)}
 @media(max-width:900px){
   .menu-btn{display:inline-block}
   .signin-btn{order:2}.menu-btn{order:3}
@@ -242,7 +284,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
   .menu-panel .theme-toggle{align-self:flex-start}
   .brand{flex:1;min-width:0}
 }
-@media(max-width:720px){.grid2{grid-template-columns:1fr}.status{margin-left:0}.avail-grid{grid-template-columns:1fr}
+@media(max-width:720px){.video-panel,.ai-panel{margin-left:0}.grid2{grid-template-columns:1fr}.status{margin-left:0}.avail-grid{grid-template-columns:1fr}
   .tab{padding:8px 12px}.theme-toggle button{padding:8px 9px}
   .wizard-card{padding:20px 16px}.wizard-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -250,7 +292,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <div class="brand"><span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.1</span></div>
+  <div class="brand"><span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.1 rebuilt</span></div>
   <button class="tab signin-btn" id="headerSignInBtn" type="button">Sign in</button>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
   <div class="menu-panel" id="menuPanel">
@@ -278,15 +320,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
     <p class="motivation" id="motivationLine"></p>
     <p class="plan-line" id="heroSub"></p>
     <div class="milestone hidden" id="milestoneLine"></div>
-    <div class="bar" aria-label="Overall progress"><i id="overallBar" style="width:0%"></i></div>
+    <div class="bar" aria-label="Goal progress"><i id="overallBar" style="width:0%"></i></div>
+    <p class="small muted" id="levelProgressLine"></p>
     <div class="stats">
       <div class="stat"><b id="stHours">0h</b><span>hours of learning completed</span></div>
       <div class="stat"><b id="stPct">0%</b><span>overall complete</span></div>
-      <div class="stat"><b id="stTasks">0 / 384</b><span>tasks done</span></div>
-      <div class="stat"><b id="stHoursLeft">192h</b><span>hours remaining</span></div>
+      <div class="stat"><b id="stTotalHours">~40h</b><span id="stTotalLabel">total learning time for your goal (estimate)</span></div>
+      <div class="stat"><b id="stTasks">0 / 79</b><span id="stTasksLabel">goal tasks done</span></div>
+      <div class="stat"><b id="stHoursLeft">40h</b><span>hours remaining in your goal</span></div>
       <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days logged</span></div>
       <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
       <div class="stat"><b id="stPoints">⭐ 0</b><span>bonus points earned</span></div>
+      <div class="stat"><b id="stAI" style="font-size:1.05rem;padding-top:.5rem">AI-ready: starting</b><span id="stAILabel">AI tasks completed</span></div>
     </div>
     <p class="small muted" id="nextSessionLine"></p>
     <div class="row">
@@ -300,13 +345,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
       <button class="btn ghost" id="personaliseDismiss" type="button">Not now</button>
     </div>
   </div>
+  <div id="celebration"></div>
+  <section aria-labelledby="levelsTitle"><h2 id="levelsTitle">Your learning path</h2><p class="small muted">Start with Basics. Continue to Intermediate and Advanced only if you like — your achievement and progress are saved either way. Times are honest estimates: video time plus practice, checks and project work.</p><div class="level-grid" id="levelCards"></div></section>
   <div id="weeks"></div>
 </section>
 
 <section id="view-plan" class="hidden">
   <section class="card" id="availability" aria-labelledby="availTitle">
     <h2 id="availTitle">My plan</h2>
-    <p class="small muted">Your name, your target and your pace. The curriculum never changes — 24 modules, 384 bite-size tasks, 192 hours, each task about 30 minutes — only how it is sliced into study days and weeks. Changing anything here never loses completed tasks, quiz scores or notes, and your settings sync with your progress through Google Drive.</p>
+    <p class="small muted">Your name, your goal level, your target and your pace. The full path is <b>399 tasks and about 200 hours</b> of learning (estimate): <b>Basics ~40h</b> (19 Swift Basics videos, about 6.5h of video plus practice and checks, then Modules 1–4), <b>Intermediate +64h</b> (Modules 5–12), <b>Advanced +96h</b> (Modules 13–24). Choose how far you want to go — your pace and finish date are worked out from that honest total, never squeezed into a forced deadline. Changing anything here never loses progress, and settings sync through Google Drive.</p>
+    <h3>How far do you want to go?</h3>
+    <div class="goal-choices" id="goalChoices" role="group" aria-label="Goal level"></div>
 
     <label class="field" for="nameInput">What should we call you?</label>
     <input type="text" id="nameInput" placeholder="e.g. Gopi" maxlength="40" autocomplete="given-name">
@@ -326,7 +375,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
       </div>
     </div>
     <div class="dur-value" id="durValue">24 weeks</div>
-    <input type="range" id="durSlider" min="4" max="104" step="1" value="24" aria-label="How long you want to take">
+    <input type="range" id="durSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take">
     <div class="dur-readout" id="durReadout" aria-live="polite"></div>
 
     <h3>Study rhythm</h3>
@@ -366,6 +415,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <h3>Changelog</h3>
     <ul class="roadmap">
+      <li><b>Version 2.1 rebuilt — Swift Basics videos, honest totals and 3 levels.</b> The old first task linked a whole multi-hour course and ticked itself complete on click. It is now split into the 19 individual Swift Basics videos by Swiftful Thinking, each played inside this site with the official YouTube player (loaded only when you press play), watched-progress tracking with resume, and completion only after watching at least 90% and passing its topic check. The path is grouped into Basics (~40h), Intermediate (+64h) and Advanced (+96h) — about 200 hours in total, shown up front, with pace worked out from the total you choose. Other courses are unchanged in this rebuild. AI use now grows by level — guided occasional AI in Basics (try first, no copy-paste), AI pair-programming with verification in Intermediate, AI-assisted pro judgement in Advanced — with copy-ready prompts and an AI-ready badge.</li>
       <li><b>v2.1 — learning-first home page, menu, personal setup wizard and welcome back.</b> The home page is now just for learning; My plan, Sign in &amp; sync and Future updates live in the menu. New learners are asked their name, a target finish date (skippable) and how long they want to take, with a weeks/months slider — and the site becomes “{Your name}'s Study Plan”. Returning learners get a welcome-back message, a nudge about their next task, and their hours of learning completed up front. Ticking a task now opens a short topic check (difficulty rising from Easy to Expert across the modules), and each module has an optional bonus challenge worth ⭐ points.</li>
       <li><b>v2 — personalised availability plan, simple Google sign-in, and Light/Dark/System themes.</b> Choose 1–7 study days a week and 0.5–8 hours a day (or a preset), set a start date, and the schedule, session sizes, week count and finish estimate rebuild around you. Progress, quizzes, notes and settings carry over and sync via Google Drive.</li>
       <li><b>v1 — Google Drive sync.</b> Sign in with Gmail; progress lives in your own Drive app data folder. Open source under the MIT Licence.</li>
@@ -385,7 +435,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
       You can still use the full plan right now — your progress saves on this device, and it will carry over when sign-in is ready.</div>
       <button class="btn btn-google big" id="googleSignInBtn"><span class="gmark" aria-hidden="true">G</span> Continue with Google</button>
       <div class="msg" id="authMsg"></div>
-      <p class="privacy-line">We never see your password. Only this app's progress file is stored, in your own Google Drive — nobody else can see it, not even the site owner. <a href="privacy.html">Privacy policy</a></p>
+      <p class="privacy-line">Video progress is saved with your study progress. We never see your password. Only this app's progress file is stored, in your own Google Drive — nobody else can see it, not even the site owner. <a href="privacy.html">Privacy policy</a></p>
     </div>
     <div id="authSignedIn" class="hidden">
       <h2>You're signed in</h2>
@@ -436,7 +486,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
     </ol>
     <div class="banner"><b>The Client ID is a public identifier, not a secret.</b>
     It is safe to commit to a public GitHub repository and safe for visitors to see — Google checks the website address, not secrecy. Never paste a <b>client secret</b> (it starts with <code>GOCSPX-</code>) into this site or into GitHub; this site does not need one and will refuse it.</div>
-    <p class="small muted">Where the data goes: each signed-in user's progress is one JSON file (<code>swift-study-plan-progress.json</code>) in the hidden application data folder of <b>their own</b> Google Drive. It does not show up in their normal Drive view, only this app can access it, it counts against their own Drive storage (it is tiny), and they can revoke the app's access at any time from their Google Account permissions. The site owner has no access to any user's file. There is no server behind this site, no database, no analytics and no tracking.</p>
+    <p class="small muted">Where the data goes: each signed-in user's progress is one JSON file (<code>swift-study-plan-progress.json</code>) in the hidden application data folder of <b>their own</b> Google Drive. It does not show up in their normal Drive view, only this app can access it, it counts against their own Drive storage (it is tiny), and they can revoke the app's access at any time from their Google Account permissions. The site owner has no access to any user's file. There is no server behind this site, no database and no analytics. Video lessons use YouTube's official embedded player, loaded only after you press play; YouTube may then set cookies under its own policy. Your watch progress (position, percentage watched, play/pause/seek counts) is stored with your study progress on this device and, if you sign in, in your own Drive file.</p>
     <h3>Google Client ID (test on this device)</h3>
     <p class="small muted">Paste your OAuth Web Client ID here to test before committing it as the default. It is stored only on this device.</p>
     <label class="field" for="cfgClientId">Google OAuth Web Client ID</label>
@@ -460,10 +510,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 <div class="wizard-overlay hidden" id="wizardOverlay">
   <div class="wizard-card" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
     <div class="wizard-top">
-      <span class="wizard-step-label" id="wizardStepLabel">Step 1 of 5</span>
+      <span class="wizard-step-label" id="wizardStepLabel">Step 1 of 6</span>
       <button class="wizard-close" id="wizardClose" type="button" aria-label="Skip setup">✕</button>
     </div>
-    <div class="wizard-dots" id="wizardDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wizard-dots" id="wizardDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div data-wizard-step="0">
       <h2 id="wizardTitle">Welcome! What should we call you?</h2>
@@ -473,16 +523,22 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
     </div>
 
     <div data-wizard-step="1" class="hidden">
-      <h2>When do you want to finish the course?</h2>
+      <h2>How far do you want to go?</h2>
+      <p class="small muted">Most people start with <b>Basics</b> and continue if they enjoy it. You can change this later — progress is never lost.</p>
+      <div class="goal-choices" id="wGoalChoices" role="group" aria-label="Goal level"></div>
+    </div>
+
+    <div data-wizard-step="2" class="hidden">
+      <h2>When do you want to finish?</h2>
       <p class="small muted">Pick a target date and we'll work out the pace you need. No deadline? Skip this — you can set one any time in My plan.</p>
       <label class="field" for="wTarget">Target finish date</label>
       <input type="date" id="wTarget">
       <div class="msg" id="wTargetMsg"></div>
     </div>
 
-    <div data-wizard-step="2" class="hidden">
+    <div data-wizard-step="3" class="hidden">
       <h2>How long do you want to take?</h2>
-      <p class="small muted">Slide to choose. The full course is 192 hours of bite-size tasks — we'll show the weekly pace that gets you there.</p>
+      <p class="small muted">First, the honest total for your goal is shown below. Slide to choose how long you want to take — we'll show the weekly pace that gets you there. No forced deadline.</p>
       <div class="dur-head">
         <span class="dur-value" id="wDurValue">24 weeks</span>
         <div class="seg-toggle" role="group" aria-label="Duration unit">
@@ -490,11 +546,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
           <button type="button" data-wdur-unit="months" aria-pressed="false">Months</button>
         </div>
       </div>
-      <input type="range" id="wDurSlider" min="4" max="104" step="1" value="24" aria-label="How long you want to take">
+      <input type="range" id="wDurSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take">
       <div class="dur-readout" id="wDurReadout" aria-live="polite"></div>
     </div>
 
-    <div data-wizard-step="3" class="hidden">
+    <div data-wizard-step="4" class="hidden">
       <h2>Your study rhythm</h2>
       <p class="small muted">We've suggested hours per day to hit your timeline. Adjust the days and we'll re-suggest — or tap a preset.</p>
       <div class="presets" id="wPresetRow" role="group" aria-label="Pace presets"></div>
@@ -506,7 +562,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
       <div class="banner hidden" id="wWarn"></div>
     </div>
 
-    <div data-wizard-step="4" class="hidden">
+    <div data-wizard-step="5" class="hidden">
       <h2 id="wSummaryTitle">You're all set</h2>
       <div class="wizard-summary" id="wSummary"></div>
       <p class="small muted">You can change any of this later in <b>My plan</b> — your progress always stays put.</p>
@@ -542,9 +598,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
   </div>
 </div>
 <footer class="footer">
-  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.1</span> — an open-source, personalised plan from beginner to UK junior iOS developer (24 weeks at the standard 4 days × 2 hours pace; faster or slower if your availability says so), released under the MIT Licence.
-  v2.1: learning-first home page with menu, personal setup wizard (name, target date, weeks/months slider), welcome-back motivation and hours completed. v2: personalised availability plan with progress preserved across pace changes.
-  Sign in with Google and your progress is stored in your own Google Drive app data folder; no server, no tracking, and the site owner cannot see your progress.
+  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.1 rebuilt</span> — an open-source, personalised plan in 3 levels — Basics (~40h), Intermediate (+64h), Advanced (+96h), about 200 hours in total (estimate) — released under the MIT Licence.
+  Version 2.1 rebuilt: the 19 Swift Basics videos by Swiftful Thinking play inside the site with watched-progress tracking and quiz-gated completion; honest totals first, pace derived from your goal. Videos are streamed by YouTube's official player only after you press play (YouTube may set cookies); nothing is downloaded or rehosted, and ads are never blocked.
+  Sign in with Google and your progress, including video progress, is stored in your own Google Drive app data folder; no server, no analytics, and the site owner cannot see your progress.
   <a href="privacy.html">Privacy policy</a> · Source: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>
 </footer>
 </main>
@@ -559,6 +615,173 @@ var LINKS = {
   appleApp: {label:"App Dev Tutorials — Apple Developer", url:"https://developer.apple.com/tutorials/app-dev-training"},
   stanford: {label:"Stanford CS193p SwiftUI lectures — YouTube playlist", url:"https://www.youtube.com/playlist?list=PLoROMvodv4rPHblRXKsJCQs8TLGpiCTrG"}
 };
+/* ---------- Swift Basics video course (Version 2.1 rebuilt) ----------
+   Swiftful Thinking, "Learn Swift in 24 hours" / YouTube playlist
+   "Swift Basics (Beginner Level)" PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB.
+   19 videos (#0-#18), verified against the playlist Dec 2026, including
+   #15 For Loops = 7hAmXRwBQxc and #16 Filter/Sort/Map = NkOU60vwUEY
+   (the course web page embeds #16 twice). Durations are the real video
+   lengths; each task adds 10 minutes of practice + its topic check.
+   Videos stream from YouTube's official player; nothing is rehosted. */
+var SWIFT_BASICS_COURSE_URL="https://www.swiftful-thinking.com/blog/learn-swift-in-24-hours-free-online-course";
+var SWIFT_BASICS=[
+[0,"PwXgg9adkdM","Learn Swift online for FREE | Swift Basics #0",141,
+ "Write down, in your notes, what you want to build by the end of Basics — one sentence is enough.",
+ "What is this Swift Basics series for?",
+ "Learning the fundamentals of the Swift language so you can start building iPhone apps",
+ ["Memorising every Apple framework before writing code","Learning only design tools, with no code","Replacing Xcode with a web browser"],
+ "Think about the promise in the introduction: basics first, then apps.",
+ "The series teaches Swift fundamentals step by step so a complete beginner can start building iPhone apps."],
+[1,"xfvdxQJj7Vw","How to code in Swift | Swift Basics #1",1105,
+ "Type the same code as the video in Swift Playgrounds. Change one value, predict the output, then run it.",
+ "In Swift, which naming style is the industry standard shown in the video?",
+ "camelCase — like myVariableName",
+ ["snake_case — like my_variable_name","ALLCAPS for every variable","Names with spaces, like my variable"],
+ "Look at how variable names were written in the video.",
+ "Swift uses camelCase: first word lowercase, following words capitalised, no spaces or underscores."],
+[2,"JeoaCW9fO0w","How to use basic Types in Swift (Bool, String, Int) | Swift Basics #2",990,
+ "Create one Bool, one String and one Int about your London life (for example isRaining, borough, tubeStops) and print them.",
+ "Which line correctly creates a Bool?",
+ "let isRaining: Bool = true",
+ ["let isRaining: Bool = \"yes\"","let isRaining: Bool = 1","Bool isRaining = maybe"],
+ "A Bool can only hold true or false.",
+ "Bool holds exactly true or false. Text needs a String and whole numbers need an Int — Swift is type-safe."],
+[3,"jRNa6hYTJLo","How to use Variables and Constants | Swift Basics #3",730,
+ "Build a tiny salary example: let yearlySalary, then var monthlyPay that you change once. Try changing the let and read the error.",
+ "What is the difference between let and var?",
+ "let creates a constant that cannot change; var creates a variable that can",
+ ["let is for numbers and var is for text","var is faster than let","There is no difference"],
+ "One of them locks the value after it is set.",
+ "Use let for values that never change and var only when the value must change — the compiler protects constants for you."],
+[4,"Q0DBDJqT3Ps","How to write if-statements and use operators | Swift Basics #4",1449,
+ "Write an if/else that prints a different message for a salary above and below £30,000. Test both sides.",
+ "What does the operator == do in an if-statement?",
+ "It compares two values and gives true if they are equal",
+ ["It assigns a value to a variable","It adds two numbers together","It ends the program"],
+ "Single = assigns; double == asks a question.",
+ "== compares for equality inside conditions, while = assigns a value. Mixing them up is a classic beginner bug."],
+[5,"kr3SSplrJlw","How to use Functions in Swift | Swift Basics #5",2185,
+ "Write a function monthlyPay(yearly:) that returns yearly / 12, then call it with three different salaries.",
+ "Why do we write functions?",
+ "To package reusable logic once and call it whenever needed, with different inputs",
+ ["To make code longer and harder to read","Because Swift cannot do maths outside functions","Only for printing text"],
+ "Think about the salary maths you would otherwise copy again and again.",
+ "Functions take inputs, do work and can return a result, so the same logic is written once and reused everywhere."],
+[6,"PDWNf4pBI64","How to use Optionals in Swift | Swift Basics #6",3237,
+ "Make an optional user name. Unwrap it safely with if let, then with guard let. Never use ! in this practice.",
+ "What is an Optional in Swift?",
+ "A value that either holds something or is nil, and Swift makes you handle the nil case",
+ ["A setting you can ignore","A faster kind of variable","A value that is always a String"],
+ "Optionals exist because real data is sometimes missing.",
+ "An Optional wraps a value that may be nil. Safe unwrapping with if let or guard let prevents crashes from missing data."],
+[7,"zsjCrtENsZA","How to use Tuples in Swift | Swift Basics #7",824,
+ "Create a tuple for a job (title, company, salary) and print each part by name.",
+ "What is a tuple best for?",
+ "Grouping a few related values together temporarily, like a name and a score",
+ ["Storing thousands of database records","Replacing all structs in an app","Making values optional"],
+ "Tuples are lightweight groupings, often returned from functions.",
+ "A tuple groups a small number of related values with optional labels — handy for returning two things from a function."],
+[8,"XdZUVmqIkJE","What is Object Oriented Programming for Swift | Swift Basics #8",2400,
+ "In your notes, describe one real thing (a Tube train) as an object: its properties and its actions.",
+ "In object-oriented programming, what is an object?",
+ "A thing that bundles data (properties) with behaviour (methods)",
+ ["Only a picture on the screen","A type of loop","A file in Xcode"],
+ "Think of a car: colour and speed are data; drive and brake are behaviour.",
+ "Objects bundle properties and methods together, modelling real things in code. Structs and classes are how Swift creates them."],
+[9,"gRKlprUj-I8","How to use Structs in Swift | Swift Basics #9",1824,
+ "Define a Job struct with title, company and salary. Create two jobs and print them.",
+ "Structs in Swift are value types. What does that mean?",
+ "Copying a struct gives an independent copy — changing the copy does not change the original",
+ ["Structs can only hold one value","Structs are always shared everywhere","Structs cannot have methods"],
+ "Value types copy; reference types share.",
+ "Structs are value types: each copy is independent, which makes data flow predictable and safe."],
+[10,"YPUCML__Md8","How to use Enums in Swift | Swift Basics #10",901,
+ "Make an ApplicationStatus enum (applied, interview, offer, rejected) and switch over one value.",
+ "Why use an enum instead of a String for status?",
+ "An enum limits values to a fixed set of cases, so typos and invalid states are impossible",
+ ["Enums use less battery","Strings cannot be printed","Enums are required by the App Store"],
+ "With a String, \"aplied\" compiles. With an enum, it cannot exist.",
+ "Enums model a fixed set of choices safely — the compiler checks every case is handled."],
+[11,"xJgtknc-7CA","How to use Classes in Swift | Swift Basics #11",902,
+ "Create a simple class, make two references to the same object, change it through one and print through the other.",
+ "How is a class different from a struct?",
+ "Classes are reference types — two variables can point at the same shared object",
+ ["Classes cannot have properties","Structs support inheritance but classes do not","Classes are only for numbers"],
+ "Remember: structs copy, classes share.",
+ "Classes are reference types with identity and inheritance; structs are value types. SwiftUI models often use classes, data often uses structs."],
+[12,"UbX2UtgZTJI","How to use Access Control (Private vs Public) | Swift Basics #12",1139,
+ "Take your Job struct and mark one property private. Try to read it from outside and read the compiler error.",
+ "What does private do?",
+ "It hides a property or method so only code inside that type can use it",
+ ["It encrypts the value on disk","It makes the app private on the App Store","It deletes the property after use"],
+ "Access control is about who is allowed to touch what.",
+ "private restricts access to inside the type, protecting your data from accidental changes elsewhere."],
+[13,"_SRaZjPuYOQ","How to use Arrays and Sets in Swift | Swift Basics #13",1752,
+ "Make an array of Tube lines and a set of zones you have visited. Add a duplicate to each and see what happens.",
+ "What is the key difference between an Array and a Set?",
+ "An Array is ordered and allows duplicates; a Set holds unique values with no order",
+ ["Sets are always sorted","Arrays cannot hold Strings","Sets allow duplicates but arrays do not"],
+ "One keeps order and repeats; the other guarantees uniqueness.",
+ "Arrays keep order and duplicates. Sets store unique values and check membership fast."],
+[14,"ctBEqA0wh3M","How to use Dictionaries in Swift | Swift Basics #14",1131,
+ "Build a dictionary of Tube line to zone, look up two lines, and handle a missing key safely.",
+ "What does a dictionary lookup return, and why?",
+ "An Optional, because the key might not exist",
+ ["Always a String","A crash if the key is missing","The first value in the dictionary"],
+ "Connect this to the Optionals video.",
+ "Dictionary lookups return an Optional since the key may be absent — unwrap safely instead of force-unwrapping."],
+[15,"7hAmXRwBQxc","How to use For Loops in Swift | Swift Basics #15",971,
+ "Loop over your Tube lines array and print each with its index using enumerated().",
+ "What does a for loop do?",
+ "It repeats a block of code once for each item in a collection",
+ ["It runs code only if a condition is true once","It creates a new type","It sorts an array automatically"],
+ "Loops are for doing the same thing to every item.",
+ "A for-in loop visits each element in turn, so you can print, total or transform a whole collection."],
+[16,"NkOU60vwUEY","How to Filter, Sort, and Map in Swift | Swift Basics #16",986,
+ "Take salaries [24000, 31000, 28000, 45000]: filter above 30000, sort them, then map to monthly pay.",
+ "What does map do to an array?",
+ "It transforms every element into a new value, returning a new array of the same length",
+ ["It removes elements that fail a test","It sorts the array in place","It finds one element on a map"],
+ "filter keeps, sorted orders, map transforms.",
+ "map transforms each element; filter keeps matching elements; sorted returns them in order — together they replace many manual loops."],
+[17,"nJmrkRlRu88","What is a Protocol in Swift and SwiftUI View protocol | Swift Basics #17",587,
+ "In your notes, write what the View protocol requires every SwiftUI screen to provide.",
+ "What is a protocol?",
+ "A contract of requirements that a type promises to fulfil — like View requiring a body",
+ ["A network rule for the internet","A type of variable","An Apple design guideline only"],
+ "Think contract: conform and you must provide what it lists.",
+ "Protocols define requirements without implementation. Every SwiftUI view conforms to View by providing a body."],
+[18,"3284ruY8jbg","Learn Swift online for FREE Series Conclusion | Swift Basics #18",225,
+ "Re-type one small example from earlier in the series from memory. Note what felt easy and what to revisit.",
+ "You finished Swift Basics. What is the best next step in this plan?",
+ "Keep building: the Module 1–4 code practice and your first SwiftUI screens",
+ ["Stop coding until you buy a Mac","Memorise the whole Swift book first","Delete your practice code and start again"],
+ "Basics plus building is how it sticks.",
+ "You now know Swift fundamentals. The plan continues with hands-on practice and SwiftUI — still no Mac needed."]
+];
+/* Levels: every module belongs to exactly one level.
+   Basics = Swift Basics videos + Modules 1-4 (language + first SwiftUI)
+   Intermediate = Modules 5-12 (apps, data, networking, MVVM)
+   Advanced = Modules 13-24 (Xcode, UIKit, capstone, interview) */
+var LEVELS=[
+ {key:"basics",name:"Basics",modules:[1,2,3,4],
+  blurb:"Swift language fundamentals: the 19 Swift Basics videos, then your first SwiftUI screens, lists and navigation. No Mac needed.",
+  ai:"AI-ready outcome: guided, occasional AI — ask it to explain errors simply and quiz you. Try yourself first; you type every line."},
+ {key:"intermediate",name:"Intermediate",modules:[5,6,7,8,9,10,11,12],
+  blurb:"Real apps: data flow, networking and JSON, MVVM, accessibility, SwiftData, concurrency, testing and Git — plus the Mac decision.",
+  ai:"AI-ready outcome: AI as a regular pair-programmer — prompt for features and tests, then verify everything by running and explaining it."},
+ {key:"advanced",name:"Advanced",modules:[13,14,15,16,17,18,19,20,21,22,23,24],
+  blurb:"Professional level: Xcode, UIKit, performance and ARC, a full capstone app, interview theory, take-homes and UK applications.",
+  ai:"AI-ready outcome: AI-assisted pro — architecture, review, audits and mock interviews, with your judgement owning the final code."}
+];
+function levelIndexForModule(m){
+  for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].modules.indexOf(m)!==-1) return i;
+  return LEVELS.length-1;
+}
+function levelByKey(key){
+  for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].key===key) return LEVELS[i];
+  return LEVELS[0];
+}
 /* [title, goal, milestone, linkKey, sessions[[title, build] x4], concepts[[term, definition] x4]] */
 var WEEKS = [
 ["Setup & your first Swift","Get every tool ready and write real Swift from day one.","Swift Playgrounds + GitHub ready; first code pushed.","swiftfulSwift",
@@ -792,10 +1015,10 @@ function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMo
 
 /* ---------------- State ---------------- */
 var LS_STATE="swift-study-state-v1";
-function blankState(){ return {v:1, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0}; }
+function blankState(){ return {v:2, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0, videos:{}, achievements:{}}; }
 function normalizeState(s){
   var out=Object.assign(blankState(), (s&&typeof s==="object")?s:{});
-  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings","checks","bonus"].forEach(function(k){
+  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings","checks","bonus","videos","achievements"].forEach(function(k){
     if(!out[k]||typeof out[k]!=="object"||Array.isArray(out[k])) out[k]={};
   });
   if(!Array.isArray(out.studyDays)) out.studyDays=[];
@@ -980,18 +1203,20 @@ var BONUS_TEMPLATES=[
  ["Tiny refactor","Pick the messiest 10 lines from {topic} and make them cleaner without changing behaviour. Commit it with a proud message."]
 ];
 
-/* ---------------- Version 2: personalised availability ----------------
-   The curriculum is fixed: 24 modules, 384 bite-size tasks, 192 hours.
-   Each task counts as ~30 minutes. The learner's availability decides how
-   tasks are chunked into study sessions (days) and personal plan weeks:
-     tasks per session = hours per day x 2  (5h = 10 tasks, 1h = 2, 0.5h = 1)
-     sessions per week = study days per week
-   Task IDs never change, so completed tasks, quiz answers and notes survive
-   any pace change. Settings live in state.settings, so they are saved
-   locally, included in backup export/import, and synced via Google Drive. */
+/* ---------------- Personalised availability + levels ----------------
+   Honest totals first (Version 2.1 rebuilt): 399 tasks, about 200 hours.
+   Basics ~40h (19 Swift Basics videos: ~6.5h video + 10 min practice and
+   check each, then Modules 1-4), Intermediate +64h (Modules 5-12),
+   Advanced +96h (Modules 13-24). The learner chooses a goal level; pace,
+   duration and finish date are derived from that goal's total, never
+   squeezed into a forced deadline. Sessions are packed in half-hour
+   slots (a long video takes 2-3 slots) so a study day matches the chosen
+   hours. Existing task IDs never change; the four old Module 1 "watch the
+   whole course" tasks are replaced by the 19 video tasks (sb-0..sb-18). */
 function defaultSettings(){
   return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:"",
           displayName:"", targetDate:"", durationWeeks:null, durationUnit:"weeks",
+          goalLevel:"basics", celebrationDismissed:"",
           profileSetupDone:false, profilePromptDismissed:false};
 }
 function getSettings(){
@@ -1010,11 +1235,17 @@ function getSettings(){
           targetDate:/^\d{4}-\d{2}-\d{2}$/.test(raw.targetDate||"")?raw.targetDate:"",
           durationWeeks:(dur>=1&&dur<=260)?dur:null,
           durationUnit:raw.durationUnit==="months"?"months":"weeks",
+          /* New learners default to Basics; existing v2.1 users with a saved
+             profile keep the full Advanced path they already had. */
+          goalLevel:["basics","intermediate","advanced"].indexOf(raw.goalLevel)!==-1?raw.goalLevel
+            :((raw.profileSetupDone||raw.settingsUpdatedAt||raw.displayName||raw.targetDate||raw.durationWeeks)
+              ?"advanced":"basics"),
+          celebrationDismissed:String(raw.celebrationDismissed||""),
           profileSetupDone:!!raw.profileSetupDone,
           profilePromptDismissed:!!raw.profilePromptDismissed};
 }
 /* ---- v2.1 profile helpers: name, target date, duration ---- */
-var TOTAL_HOURS=192, WEEKS_PER_MONTH=4.345;
+var WEEKS_PER_MONTH=4.345; /* TOTAL_HOURS is computed from the curriculum below */
 function prettyName(name){
   name=String(name||"").trim().slice(0,40);
   return name?name.charAt(0).toUpperCase()+name.slice(1):"";
@@ -1037,9 +1268,11 @@ function weeksForTarget(startKey,targetKey){
   return Math.max(1,Math.round(daysBetween(startKey,targetKey)/7*10)/10);
 }
 function targetForWeeks(startKey,weeks){ return dateKeyOf(addDays(startKey,Math.round(weeks*7))); }
-function requiredHpw(durationWeeks){ return TOTAL_HOURS/Math.max(1,durationWeeks); }
-function suggestedHours(days,durationWeeks){
-  var h=Math.round((requiredHpw(durationWeeks)/Math.max(1,days))*2)/2;
+function requiredHpw(durationWeeks,goalLevel){
+  return goalHours(goalLevel||getSettings().goalLevel)/Math.max(1,durationWeeks);
+}
+function suggestedHours(days,durationWeeks,goalLevel){
+  var h=Math.ceil((requiredHpw(durationWeeks,goalLevel)/Math.max(1,days))*2)/2;
   return Math.min(8,Math.max(0.5,h));
 }
 function fmtDuration(weeks,unit){
@@ -1054,7 +1287,8 @@ function doneCount(){
   var n=0; ALL_TASKS.forEach(function(t){ if(state.done[t.id]) n++; }); return n;
 }
 function nextTaskItem(){
-  for(var i=0;i<ALL_TASKS.length;i++) if(!state.done[ALL_TASKS[i].id]) return ALL_TASKS[i];
+  var list=tasksUpToLevel(getSettings().goalLevel);
+  for(var i=0;i<list.length;i++) if(!state.done[list[i].id]) return list[i];
   return null;
 }
 function studyStreak(){
@@ -1064,7 +1298,8 @@ function studyStreak(){
   while(days[dateKeyOf(cursor)]){ streak++; cursor.setDate(cursor.getDate()-1); }
   return streak;
 }
-function fmtHours(h){ return (h%1===0?String(h):h.toFixed(1))+"h"; }
+function fmtHours(h){ h=Math.round(h*10)/10; return (h%1===0?String(h):h.toFixed(1))+"h"; }
+function fmtClock(sec){ sec=Math.max(0,Math.round(sec||0)); var m=Math.floor(sec/60), r=sec%60; return m+":"+(r<10?"0":"")+r; }
 function addDays(key,n){
   var p=key.split("-").map(Number);
   return new Date(p[0],p[1]-1,p[2]+n);
@@ -1073,41 +1308,116 @@ function fmtDate(d){
   return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 }
 var ALL_TASKS=[], TASK_INDEX={};
+function addTask(item){ TASK_INDEX[item.id]=ALL_TASKS.length; ALL_TASKS.push(item); }
+/* The 19 Swift Basics videos come first, one video = one task. */
+SWIFT_BASICS.forEach(function(v){
+  var mins=Math.round(v[3]/60+10); /* real video length + 10 min practice/check */
+  addTask({id:"sb-"+v[0], module:1, session:1, ti:10+v[0], level:"basics",
+    task:{kind:"Watch", mins:mins, slots:Math.max(1,Math.ceil(mins/30)),
+      device:"Windows / iPad / iPhone",
+      title:"Swift Basics #"+v[0]+" — "+v[2].replace(/ \| Swift Basics #\d+$/,""),
+      body:"Watch the full video here in the site, then practise for about 10 minutes: "+v[4],
+      video:{n:v[0], id:v[1], title:v[2], secs:v[3], channel:"Swiftful Thinking",
+             courseUrl:SWIFT_BASICS_COURSE_URL},
+      check:{prompt:v[5], correct:v[6], wrongs:v[7], hint:v[8], explanation:v[9]}}});
+});
 WEEKS.forEach(function(week,wi){
   week[4].forEach(function(sess,si){
     taskList(wi+1,si+1).forEach(function(t,ti){
-      var id=(wi+1)+"-"+(si+1)+"-"+ti;
-      TASK_INDEX[id]=ALL_TASKS.length;
-      ALL_TASKS.push({id:id, module:wi+1, session:si+1, ti:ti, task:t});
+      /* Module 1's old generic "watch the whole course" tasks are replaced
+         by the 19 individual Swift Basics video tasks above. */
+      if(wi===0&&ti===0) return;
+      t.slots=1;
+      addTask({id:(wi+1)+"-"+(si+1)+"-"+ti, module:wi+1, session:si+1, ti:ti,
+        level:LEVELS[levelIndexForModule(wi+1)].key, task:t});
     });
   });
 });
+var TOTAL_MINS=ALL_TASKS.reduce(function(a,t){return a+t.task.mins;},0);
+var TOTAL_HOURS=TOTAL_MINS/60;
+var VIDEO_SECS=SWIFT_BASICS.reduce(function(a,v){return a+v[3];},0);
+function tasksUpToLevel(goalLevel){
+  var upto=LEVELS.indexOf(levelByKey(goalLevel));
+  return ALL_TASKS.filter(function(t){ return LEVELS.indexOf(levelByKey(t.level))<=upto; });
+}
+function levelTasks(key){ return ALL_TASKS.filter(function(t){return t.level===key;}); }
+function tasksMins(list){ return list.reduce(function(a,t){return a+t.task.mins;},0); }
+function goalHours(goalLevel){ return tasksMins(tasksUpToLevel(goalLevel))/60; }
+function levelHours(key){ return tasksMins(levelTasks(key))/60; }
+function doneIn(list){ return list.filter(function(t){return state.done[t.id];}).length; }
+function minsDoneIn(list){
+  return list.filter(function(t){return state.done[t.id];})
+             .reduce(function(a,t){return a+t.task.mins;},0);
+}
+function levelStatus(key){
+  var list=levelTasks(key), done=doneIn(list);
+  if(done>=list.length) return "Complete";
+  return done>0?"In progress":"Not started";
+}
+function currentLevelKey(){
+  var goal=getSettings().goalLevel, upto=LEVELS.indexOf(levelByKey(goal));
+  for(var i=0;i<=upto;i++) if(levelStatus(LEVELS[i].key)!=="Complete") return LEVELS[i].key;
+  return goal;
+}
+/* Grandfather sensible old progress: an old Module 1 watch task only
+   credits its nearest video if its topic check was actually passed.
+   A bare click (the old flaw) earns nothing. */
+var LEGACY_VIDEO_MAP={"1-1-0":"sb-0","1-2-0":"sb-3","1-3-0":"sb-4","1-4-0":"sb-13"};
+function migrateLegacyVideoProgress(){
+  var changed=false;
+  Object.keys(LEGACY_VIDEO_MAP).forEach(function(oldId){
+    var newId=LEGACY_VIDEO_MAP[oldId];
+    if(state.done[oldId]&&state.checks[oldId]&&state.checks[oldId].passed&&!state.done[newId]){
+      state.done[newId]=true; state.doneAt[newId]=state.doneAt[oldId]||nowISO();
+      state.checks[newId]={passed:true,attempts:1,passedAt:state.checks[oldId].passedAt||nowISO(),assisted:true};
+      if(!state.videos[newId]) state.videos[newId]={};
+      state.videos[newId].completed=true; state.videos[newId].manual=true;
+      state.videos[newId].grandfathered=true; state.videos[newId].updatedAt=nowISO();
+      changed=true;
+    }
+  });
+  if(changed) saveLocal();
+  return changed;
+}
 function buildSchedule(settings){
-  var perSession=Math.max(1,Math.round(settings.hoursPerDay*2));
-  var sessions=[];
-  for(var i=0;i<ALL_TASKS.length;i+=perSession){
-    var chunk=ALL_TASKS.slice(i,i+perSession);
+  var list=tasksUpToLevel(settings.goalLevel);
+  var capacity=Math.max(1,Math.round(settings.hoursPerDay*2)); /* half-hour slots */
+  var sessions=[], chunk=[], slots=0;
+  function flush(){
+    if(!chunk.length) return;
     var idx=sessions.length;
     var weekIdx=Math.floor(idx/settings.daysPerWeek);
     var dayIdx=idx%settings.daysPerWeek;
     sessions.push({index:idx, week:weekIdx+1, day:dayIdx+1,
       date:addDays(settings.startDate, weekIdx*7+dayIdx),
-      tasks:chunk, hours:chunk.length/2});
+      tasks:chunk, hours:slots/2, slots:slots});
+    chunk=[]; slots=0;
   }
-  var weeks=[];
+  list.forEach(function(item){
+    var need=item.task.slots||1;
+    if(chunk.length&&slots+need>capacity) flush();
+    chunk.push(item); slots+=need;
+  });
+  flush();
+  var weeks=[], taskSession={};
   sessions.forEach(function(sess){
     if(!weeks[sess.week-1]) weeks[sess.week-1]={week:sess.week, sessions:[]};
     weeks[sess.week-1].sessions.push(sess);
+    sess.tasks.forEach(function(t){ taskSession[t.id]=sess; });
   });
-  return {perSession:perSession, sessions:sessions, weeks:weeks,
+  return {sessions:sessions, weeks:weeks, taskSession:taskSession,
           totalWeeks:weeks.length,
           finishDate:sessions.length?sessions[sessions.length-1].date:null};
 }
+function weeksAtPace(days,hours,goalLevel){
+  var s=getSettings();
+  return buildSchedule({daysPerWeek:days,hoursPerDay:hours,startDate:s.startDate,
+                        goalLevel:goalLevel||s.goalLevel}).totalWeeks;
+}
 function planWeekForTaskId(id){
-  var settings=getSettings();
-  var perSession=Math.max(1,Math.round(settings.hoursPerDay*2));
-  var sessionIdx=Math.floor((TASK_INDEX[id]||0)/perSession);
-  return Math.floor(sessionIdx/settings.daysPerWeek)+1;
+  var schedule=buildSchedule(getSettings());
+  var sess=schedule.taskSession[id];
+  return sess?sess.week:schedule.totalWeeks;
 }
 function quizHTML(w){
   var week=WEEKS[w-1], qz=state.quiz[w]||{answers:{},best:null}, html="";
@@ -1131,22 +1441,277 @@ function quizHTML(w){
     +esc(state.notes[w]||"")+'</textarea>';
   return html;
 }
+/* ---------------- Embedded video lessons (reusable) ----------------
+   Official YouTube IFrame Player API on the youtube-nocookie host.
+   Click-to-load: no YouTube script, iframe or cookie until the learner
+   presses play on the thumbnail. Watch progress is tracked from real
+   playback (unique watched ranges, so seeking to the end does not count),
+   stored locally and synced in the Drive progress file. A video task can
+   only be completed at >=90% watched (or manual fallback confirm) AND
+   after passing its topic check. Clicking never completes a task. */
+function videoState(id){
+  if(!state.videos[id]||typeof state.videos[id]!=="object") state.videos[id]={};
+  var v=state.videos[id];
+  v.pos=v.pos||0; v.maxPct=v.maxPct||0; v.watchSecs=v.watchSecs||0;
+  v.plays=v.plays||0; v.pauses=v.pauses||0; v.seeks=v.seeks||0;
+  v.ranges=Array.isArray(v.ranges)?v.ranges:[];
+  return v;
+}
+function watchedPct(id){
+  var item=ALL_TASKS[TASK_INDEX[id]], v=videoState(id);
+  var dur=v.duration||(item&&item.task.video?item.task.video.secs:0);
+  if(!dur) return v.maxPct||0;
+  var covered=0;
+  v.ranges.forEach(function(r){ covered+=Math.max(0,r[1]-r[0]); });
+  return Math.min(100,Math.max(v.maxPct||0,covered/dur*100));
+}
+function videoWatched(id){
+  var v=videoState(id);
+  return !!(v.completed||v.manual||watchedPct(id)>=90);
+}
+function videoStatusLabel(item){
+  var id=item.id, v=videoState(id), pct=Math.floor(watchedPct(id));
+  if(state.done[id]) return {text:"Completed ✓", cls:"done"};
+  if(videoWatched(id)) return {text:"Watched — take the check", cls:"ready"};
+  if(pct>0||v.pos>5) return {text:"Watching · "+pct+"% watched", cls:"watching"};
+  return {text:"Not started", cls:""};
+}
+function mergeRanges(ranges){
+  var sorted=ranges.filter(function(r){return r&&r[1]>r[0];})
+    .sort(function(a,b){return a[0]-b[0];}), out=[];
+  sorted.forEach(function(r){
+    var last=out[out.length-1];
+    if(last&&r[0]<=last[1]+1.5) last[1]=Math.max(last[1],r[1]);
+    else out.push([r[0],r[1]]);
+  });
+  return out;
+}
+function addWatchedRange(id,start,end){
+  if(!(end>start)) return;
+  var v=videoState(id);
+  v.ranges=mergeRanges(v.ranges.concat([[start,end]]));
+  v.maxPct=Math.max(v.maxPct||0,watchedPct(id));
+  if(v.maxPct>=90) v.completed=true;
+}
+function videoPanelHTML(item){
+  var t=item.task, vid=t.video, v=videoState(item.id);
+  var pct=Math.floor(watchedPct(item.id));
+  var status=videoStatusLabel(item);
+  var passed=!!(state.checks[item.id]&&state.checks[item.id].passed);
+  var watched=videoWatched(item.id);
+  var resume=(v.pos>5&&!state.done[item.id])?(" · resume at "+fmtClock(v.pos)):"";
+  var playLabel=pct>0?("Resume video · "+pct+"% watched"+resume):"Play video here";
+  return '<div class="video-panel" id="video-panel-'+item.id+'">'
+    +'<div class="video-head"><b>'+esc(vid.title)+'</b>'
+    +'<span class="video-state '+status.cls+'" data-video-state>'+esc(status.text)+'</span></div>'
+    +'<div class="video-frame" id="video-frame-'+item.id+'">'
+    +'<button type="button" class="video-thumb" data-video-play="'+item.id+'" '
+    +'aria-label="Play '+esc(vid.title)+' inside this site">'
+    +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
+    +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
+    +'<span data-video-play-label>'+esc(playLabel)+'</span>'
+    +'<small>Video '+fmtClock(vid.secs)+' · then ~10 min practice + quick check</small></span>'
+    +'</button></div>'
+    +'<div class="watch-bar" role="progressbar" aria-label="Watched progress" '
+    +'aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" data-video-bar-wrap>'
+    +'<i data-video-bar style="width:'+pct+'%"></i></div>'
+    +'<div class="video-meta" data-video-meta>Watched '+pct+'%'+resume
+    +' · Complete at 90% watched + check passed. Clicking play never ticks the task off.</div>'
+    +'<div class="video-actions">'
+    +'<button type="button" class="btn" data-video-check="'+item.id+'" '
+    +(watched&&!state.done[item.id]?"":"disabled")+'>'
+    +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Take the check")+'</button>'
+    +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
+    +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
+    +'target="_blank" rel="noopener">Watch on YouTube</a>'
+    +'<button type="button" class="btn ghost" data-video-fallback="'+item.id+'">Player not loading?</button>'
+    +'</div>'
+    +'<div class="video-fallback hidden" data-video-fallback-box>'
+    +'<b>Can\'t play it here?</b> Watch it on YouTube instead, then confirm honestly — '
+    +'the topic check still has to be passed.<div class="video-actions">'
+    +'<button type="button" class="btn secondary" disabled data-video-manual="'+item.id+'">I watched the full video</button>'
+    +'</div></div>'
+    +'<p class="video-note">Video by <b>'+esc(vid.channel)+'</b> · '
+    +'<a href="'+vid.courseUrl+'" target="_blank" rel="noopener">Original course page</a>. '
+    +'The player loads from YouTube (privacy-enhanced youtube-nocookie host) only when you press play; '
+    +'YouTube may then set cookies under its own policy. Your watch progress — position, % watched, '
+    +'play/pause/seek counts — is saved on this device and, if signed in, in your own Google Drive. '
+    +'Ads, if YouTube shows them, are never blocked.</p>'
+    +'</div>';
+}
+function refreshVideoPanel(id){
+  var panel=$("video-panel-"+id); if(!panel) return;
+  var item=ALL_TASKS[TASK_INDEX[id]], v=videoState(id);
+  var pct=Math.floor(watchedPct(id)), status=videoStatusLabel(item);
+  var stateEl=panel.querySelector("[data-video-state]");
+  if(stateEl){ stateEl.textContent=status.text; stateEl.className="video-state "+status.cls; }
+  var bar=panel.querySelector("[data-video-bar]");
+  if(bar) bar.style.width=pct+"%";
+  var wrap=panel.querySelector("[data-video-bar-wrap]");
+  if(wrap) wrap.setAttribute("aria-valuenow",pct);
+  var meta=panel.querySelector("[data-video-meta]");
+  if(meta) meta.textContent="Watched "+pct+"%"
+    +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"")
+    +" · Complete at 90% watched + check passed. Clicking play never ticks the task off.";
+  var checkBtn=panel.querySelector("[data-video-check]");
+  if(checkBtn){
+    var passed=!!(state.checks[id]&&state.checks[id].passed);
+    checkBtn.disabled=!(videoWatched(id)&&!state.done[id]);
+    checkBtn.textContent=state.done[id]?"Completed ✓":passed?"Mark complete ✓":"Take the check";
+  }
+  var playLabel=panel.querySelector("[data-video-play-label]");
+  if(playLabel&&pct>0) playLabel.textContent="Resume video · "+pct+"% watched"
+    +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"");
+}
+var ytApiPromise=null, activePlayer=null, activeVideoTaskId=null,
+    playerPollTimer=null, playerLastPos=null, playerLastSave=0, playerWasPlaying=false;
+function loadYouTubeApi(){
+  if(window.YT&&window.YT.Player) return Promise.resolve();
+  if(ytApiPromise) return ytApiPromise;
+  ytApiPromise=new Promise(function(resolve,reject){
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){ if(prev) prev(); resolve(); };
+    var tag=document.createElement("script");
+    tag.src="https://www.youtube.com/iframe_api";
+    tag.onerror=function(){ ytApiPromise=null; reject(new Error("api")); };
+    document.head.appendChild(tag);
+    setTimeout(function(){
+      if(!(window.YT&&window.YT.Player)){ ytApiPromise=null; reject(new Error("timeout")); }
+    },12000);
+  });
+  return ytApiPromise;
+}
+function destroyActivePlayer(save){
+  if(playerPollTimer){ clearInterval(playerPollTimer); playerPollTimer=null; }
+  if(activePlayer){
+    try{
+      if(save&&activeVideoTaskId){
+        var pos=activePlayer.getCurrentTime?activePlayer.getCurrentTime():0;
+        if(pos>0){ videoState(activeVideoTaskId).pos=pos;
+          videoState(activeVideoTaskId).updatedAt=nowISO(); saveLocal(); }
+      }
+      if(activePlayer.destroy) activePlayer.destroy();
+    }catch(e){}
+  }
+  activePlayer=null; activeVideoTaskId=null; playerLastPos=null; playerWasPlaying=false;
+}
+function showVideoFallback(id){
+  var panel=$("video-panel-"+id); if(!panel) return;
+  var box=panel.querySelector("[data-video-fallback-box]");
+  if(box){ box.classList.remove("hidden");
+    var mb=box.querySelector("[data-video-manual]"); if(mb) mb.disabled=false; }
+}
+function persistVideo(id,forceSync){
+  var v=videoState(id);
+  v.updatedAt=nowISO(); v.maxPct=Math.max(v.maxPct||0,watchedPct(id));
+  if(v.maxPct>=90) v.completed=true;
+  var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+  saveLocal();
+  var now=Date.now();
+  if(forceSync||now-playerLastSave>15000){ playerLastSave=now; scheduleSync(); }
+  refreshVideoPanel(id);
+}
+function playerTick(){
+  if(!activePlayer||!activeVideoTaskId) return;
+  var id=activeVideoTaskId, v=videoState(id);
+  try{
+    var pos=activePlayer.getCurrentTime(), dur=activePlayer.getDuration();
+    if(dur>0) v.duration=dur;
+    if(playerLastPos!=null&&pos>=0){
+      var delta=pos-playerLastPos;
+      if(delta>0&&delta<=2.6){
+        addWatchedRange(id,playerLastPos,pos);
+        v.watchSecs=(v.watchSecs||0)+delta;
+      }else if(delta>2.6||delta<-1.6){
+        v.seeks=(v.seeks||0)+1; /* seek: the jumped-over part does not count */
+      }
+    }
+    if(pos>=0){ v.pos=pos; playerLastPos=pos; }
+    persistVideo(id,false);
+  }catch(e){}
+}
+function startVideoPlayer(id){
+  var item=ALL_TASKS[TASK_INDEX[id]]; if(!item||!item.task.video) return;
+  var frame=$("video-frame-"+id); if(!frame) return;
+  destroyActivePlayer(true);
+  frame.innerHTML='<div id="yt-player-'+id+'" style="position:absolute;inset:0"></div>';
+  activeVideoTaskId=id;
+  var v=videoState(id);
+  var startAt=(v.pos>5&&watchedPct(id)<90)?Math.floor(v.pos):0;
+  loadYouTubeApi().then(function(){
+    if(activeVideoTaskId!==id) return;
+    var vars={rel:0,modestbranding:1,playsinline:1,enablejsapi:1,start:startAt};
+    activePlayer=new YT.Player("yt-player-"+id,{
+      host:"https://www.youtube-nocookie.com",
+      videoId:item.task.video.id,
+      playerVars:vars,
+      events:{
+        onReady:function(ev){
+          try{
+            var dur=ev.target.getDuration();
+            if(dur>0){ v.duration=dur; persistVideo(id,false); }
+            ev.target.playVideo();
+          }catch(e){}
+        },
+        onStateChange:function(ev){
+          var st=ev.data;
+          if(st===YT.PlayerState.PLAYING){
+            if(!playerWasPlaying){ v.plays=(v.plays||0)+1; }
+            playerWasPlaying=true;
+            try{ playerLastPos=ev.target.getCurrentTime(); }catch(e){}
+            if(playerPollTimer) clearInterval(playerPollTimer);
+            playerPollTimer=setInterval(playerTick,1000);
+            persistVideo(id,false);
+          }else if(st===YT.PlayerState.PAUSED){
+            if(playerWasPlaying) v.pauses=(v.pauses||0)+1;
+            playerWasPlaying=false;
+            playerTick();
+            if(playerPollTimer){ clearInterval(playerPollTimer); playerPollTimer=null; }
+            persistVideo(id,true);
+          }else if(st===YT.PlayerState.ENDED){
+            playerWasPlaying=false;
+            playerTick();
+            if(playerPollTimer){ clearInterval(playerPollTimer); playerPollTimer=null; }
+            v.pos=0;
+            if(watchedPct(id)>=90) v.completed=true;
+            persistVideo(id,true);
+          }
+        },
+        onError:function(){ showVideoFallback(id); }
+      }
+    });
+  }).catch(function(){ showVideoFallback(id); });
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&activeVideoTaskId){ playerTick(); persistVideo(activeVideoTaskId,true); }
+});
+window.addEventListener("beforeunload",function(){
+  if(activeVideoTaskId){ playerTick(); saveLocal(); }
+});
+
 function renderWeeks(){
+  destroyActivePlayer(true);
   var settings=getSettings(), schedule=buildSchedule(settings), html="";
+  var goalList=tasksUpToLevel(settings.goalLevel);
   var nextItem=nextTaskItem(), nextId=nextItem?nextItem.id:null, lockedId=null;
   if(nextItem){
-    for(var li=TASK_INDEX[nextId]+1;li<ALL_TASKS.length;li++)
-      if(!state.done[ALL_TASKS[li].id]){ lockedId=ALL_TASKS[li].id; break; }
+    var startAt=goalList.indexOf(nextItem);
+    for(var li=startAt+1;li<goalList.length;li++)
+      if(!state.done[goalList[li].id]){ lockedId=goalList[li].id; break; }
   }
   schedule.weeks.forEach(function(pw){
     var modules=[];
     pw.sessions.forEach(function(sess){
       sess.tasks.forEach(function(t){ if(modules.indexOf(t.module)===-1) modules.push(t.module); });
     });
+    var hasVideo=pw.sessions.some(function(sess){
+      return sess.tasks.some(function(t){return !!t.task.video;}); });
     var modLabel=modules.length===1
       ? "Module "+modules[0]+" · "+WEEKS[modules[0]-1][0]
       : "Modules "+modules[0]+"–"+modules[modules.length-1]+" · "
         +WEEKS[modules[0]-1][0]+" → "+WEEKS[modules[modules.length-1]-1][0];
+    if(hasVideo) modLabel="Basics · Swift Basics videos"+(pw.sessions.some(function(sess){
+      return sess.tasks.some(function(t){return !t.task.video;}); })?" → "+modLabel:"");
     var first=pw.sessions[0], last=pw.sessions[pw.sessions.length-1];
     html+='<div class="week" id="week-'+pw.week+'"><button class="week-head" data-week-toggle="'+pw.week+'" aria-expanded="false">'
       +'<span class="wnum">'+pw.week+'</span><span class="t"><b>Your Week '+pw.week+'</b><span>'
@@ -1156,7 +1721,7 @@ function renderWeeks(){
     pw.sessions.forEach(function(sess){
       html+='<div class="session" id="plan-session-'+sess.index+'"><h4>Day '+sess.day+' · '+fmtDate(sess.date)+'</h4>'
         +'<div class="sub">'+fmtHours(sess.hours)+' · '+sess.tasks.length+' task'+(sess.tasks.length===1?"":"s")
-        +' · Watch → Code → AI/vibe-code → Recall, in curriculum order</div>';
+        +' · in curriculum order</div>';
       [3,12].forEach(function(m){
         var starts=sess.tasks.some(function(t){return t.module===m&&t.session===1&&t.ti===0;});
         if(starts&&CHECKPOINTS[m]) html+='<div class="checkpoint">'+CHECKPOINTS[m]+'</div>';
@@ -1170,15 +1735,21 @@ function renderWeeks(){
           +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" — "+esc(t.title)+'</b>'
           +esc(t.body)
           +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
-          +'<span class="chips"><span class="chip module">Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>'
-          +'<span class="chip">≈30 min</span>'
+          +'<span class="chips">'
+          +(t.video?'<span class="chip module">Basics · Swift Basics #'+t.video.n+' · Swiftful Thinking</span>'
+                   :'<span class="chip module">'+esc(levelByKey(item.level).name)+' · Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>')
+          +(t.video?'<span class="chip">Video '+fmtClock(t.video.secs)+' + 10 min practice · ≈'+t.mins+' min</span>'
+                   :'<span class="chip">≈30 min</span>')
           +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
           +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
           +(isNext?'<span class="chip next">▶ Next up — pass its check to tick it off</span>':"")
           +(isLocked?'<span class="chip locked">🔒 Unlocks after the next task</span>':"")
+          +(t.kind.indexOf("AI")===0?'<span class="chip ai">🤖 '+esc(aiTagFor(item))+'</span>':"")
           +(passed?'<span class="chip check">✓ Check passed · '+difficultyFor(item.module)+'</span>'
                    :(!done?'<span class="chip">Quick check · '+difficultyFor(item.module)+'</span>':""))
-          +'</span></span></button>';
+          +'</span></span></button>'
+          +(t.video?videoPanelHTML(item):"")
+          +(t.kind.indexOf("AI")===0?aiPanelHTML(item):"");
       });
       var completedModules=[];
       sess.tasks.forEach(function(t){ if(t.session===4&&t.ti===3) completedModules.push(t.module); });
@@ -1189,10 +1760,136 @@ function renderWeeks(){
   });
   $("weeks").innerHTML=html;
 }
+function recordAchievements(){
+  var changed=false;
+  LEVELS.forEach(function(lv){
+    if(levelStatus(lv.key)==="Complete"&&!state.achievements[lv.key]){
+      state.achievements[lv.key]=nowISO(); changed=true;
+    }
+  });
+  if(changed){ saveLocal(); scheduleSync(); }
+}
+/* AI-learning progression: guided occasional AI in Basics, AI pair-
+   programming in Intermediate, AI-assisted pro in Advanced. Employers
+   need AI-ready workers; judgement and verification grow with the level. */
+function aiTagFor(item){
+  if(item.level==="basics") return "Occasional AI";
+  if(item.level==="intermediate") return "AI pair-programming";
+  return "AI-assisted pro";
+}
+function aiPromptFor(item){
+  var topic=WEEKS[item.module-1][4][item.session-1][0];
+  var v=(item.module+item.session)%4;
+  if(item.level==="basics"){
+    var basics=[
+      "Explain this Swift error in simple words, like I'm a beginner. Do not rewrite my code — give me one hint so I can fix it myself. Topic: "+topic+". My error is: [paste error]",
+      "Quiz me on "+topic+" in Swift: ask one question at a time, wait for my answer, then explain. Do not give me code to copy-paste.",
+      "I wrote this Swift code for "+topic+". Check my understanding: ask me what each line does before telling me if it's right. [paste your code]",
+      "Give me one small practice question about "+topic+" in Swift, with no solution. I'll type the code myself, then you check it."
+    ];
+    return {rule:"Basics rule: try yourself first, AI explains, you type the code. No copy-paste solutions.",
+            prompt:basics[v]};
+  }
+  if(item.level==="intermediate"){
+    var inter=[
+      "Act as my Swift pair-programmer for "+topic+". Suggest an approach and boilerplate, then stop. I will review, refactor and run it, and tell you what you got wrong.",
+      "Help me debug this Swift problem in "+topic+": ask what I've tried, propose a hypothesis and a test to prove it. I will run the test and report back. [paste code + error]",
+      "Generate unit tests for this Swift code ("+topic+"), including edge cases. I will run them, fix failures myself, and explain any test that was wrong. [paste code]",
+      "Compare your answer about "+topic+" with Apple's official documentation: quote what the docs say, flag any difference, and let me decide which to follow."
+    ];
+    return {rule:"Verification step (always): run it, test it, and write down one thing the AI got wrong or you changed.",
+            prompt:inter[v]};
+  }
+  var adv=[
+    "Review this Swift code for "+topic+" like a senior engineer: architecture, performance and security risks, in priority order. I will decide what to change and own the final code. [paste code — never secrets or client code]",
+    "Act as an iOS interviewer on "+topic+": ask one question at a time, push back on weak answers, then score me and list what to revise.",
+    "Help me plan a migration/refactor for "+topic+": options, trade-offs, risks and a step-by-step plan I can verify with tests at each step.",
+    "Audit this Swift feature ("+topic+") for performance and security/privacy issues. Explain each finding so I can verify it myself before changing anything."
+  ];
+  return {rule:"Pro rule: never paste secrets, keys or client code into AI. Your judgement owns the final code.",
+          prompt:adv[v]};
+}
+function aiPanelHTML(item){
+  var a=aiPromptFor(item);
+  return '<div class="ai-panel"><h5>🤖 AI prompt of the task · '+esc(aiTagFor(item))+'</h5>'
+    +'<div class="small" style="margin-bottom:8px"><b>'+esc(a.rule)+'</b></div>'
+    +'<div class="ai-prompt" id="ai-prompt-'+item.id+'">'+esc(a.prompt)+'</div>'
+    +'<div class="row" style="margin-top:10px"><button type="button" class="btn secondary" '
+    +'data-copy-prompt="'+item.id+'">Copy prompt</button>'
+    +'<span class="small muted" data-copy-msg></span></div></div>';
+}
+function aiTaskStats(){
+  var ai=ALL_TASKS.filter(function(t){return t.task.kind.indexOf("AI")===0;});
+  var done=ai.filter(function(t){return state.done[t.id];});
+  var byLevel={};
+  LEVELS.forEach(function(lv){
+    byLevel[lv.key]={
+      total:ai.filter(function(t){return t.level===lv.key;}).length,
+      done:done.filter(function(t){return t.level===lv.key;}).length};
+  });
+  var badge="AI-ready: starting";
+  if(byLevel.advanced.done>=12) badge="🏅 AI-assisted pro";
+  else if(byLevel.intermediate.done>=16) badge="🏅 AI pair-programmer";
+  else if(byLevel.basics.done>=8) badge="🏅 AI-ready Basics";
+  else if(done.length>0) badge="AI-ready: building";
+  return {total:ai.length,done:done.length,byLevel:byLevel,badge:badge};
+}
+function renderLevelCards(){
+  recordAchievements();
+  var settings=getSettings(), cur=currentLevelKey();
+  $("levelCards").innerHTML=LEVELS.map(function(lv,i){
+    var list=levelTasks(lv.key), done=doneIn(list);
+    var pct=list.length?Math.round(done/list.length*100):0;
+    var status=levelStatus(lv.key);
+    var isGoal=settings.goalLevel===lv.key;
+    var btnLabel=status==="Complete"?"Review "+lv.name
+      :i===0?(done?"Continue Basics":"Start Basics")
+      :"Continue to "+lv.name;
+    return '<article class="level-card'+(cur===lv.key?" current":"")+'">'
+      +'<h3>'+esc(lv.name)+(isGoal?' <span class="chip next">Your goal</span>':"")
+      +(status==="Complete"?' <span class="chip check">🏆 Complete</span>':"")+'</h3>'
+      +'<div class="small muted">'+esc(lv.blurb)+'</div>'
+      +'<div class="small" style="margin-top:8px"><b>'+esc(lv.ai)+'</b></div>'
+      +'<div class="bar" aria-label="'+esc(lv.name)+' progress"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="small"><b>~'+fmtHours(levelHours(lv.key))+'</b> for this level · '
+      +list.length+' tasks · '+done+' done · <b>'+pct+'%</b> · '+status
+      +(i>0?' · cumulative ~'+fmtHours(goalHours(lv.key)):"")+'</div>'
+      +'<div class="row" style="margin-top:12px"><button type="button" class="btn '
+      +(cur===lv.key?"":"secondary")+'" data-level-go="'+lv.key+'">'+esc(btnLabel)+'</button></div>'
+      +'</article>';
+  }).join("");
+}
+function renderCelebration(){
+  var settings=getSettings(), goal=settings.goalLevel;
+  var idx=LEVELS.indexOf(levelByKey(goal));
+  var box=$("celebration");
+  if(idx>=LEVELS.length-1||levelStatus(goal)!=="Complete"
+     ||settings.celebrationDismissed===goal){ box.innerHTML=""; return; }
+  var next=LEVELS[idx+1];
+  box.innerHTML='<div class="celebration"><h2>🎉 '+esc(levelByKey(goal).name)
+    +' complete — achievement saved!</h2>'
+    +'<p>You finished '+esc(levelByKey(goal).name)+' (~'+fmtHours(levelHours(goal))
+    +' of learning). Stop here with pride, or continue to <b>'+esc(next.name)
+    +'</b> (+~'+fmtHours(levelHours(next.key))+', cumulative ~'
+    +fmtHours(goalHours(next.key))+'). Either way, your progress stays saved.</p>'
+    +'<div class="row"><button type="button" class="btn" data-level-go="'+next.key+'">'
+    +'Continue to '+esc(next.name)+'</button>'
+    +'<button type="button" class="btn secondary" data-celebration-stop="'+goal+'">'
+    +'Stop here for now</button></div></div>';
+}
+function goalChoicesHTML(selected){
+  return LEVELS.map(function(lv,i){
+    var label=i===0?"Basics only":i===1?"Up to Intermediate":"Full path — Advanced";
+    return '<button type="button" class="goal-choice'+(selected===lv.key?" active":"")
+      +'" data-goal-choice="'+lv.key+'" aria-pressed="'+(selected===lv.key)+'">'
+      +'<b>'+esc(label)+' · ~'+fmtHours(goalHours(lv.key))+' total</b>'
+      +esc(lv.blurb)+' '+esc(lv.ai)+' '+tasksUpToLevel(lv.key).length+' tasks.</button>';
+  }).join("");
+}
 function refreshStats(){
   var settings=getSettings(), schedule=buildSchedule(settings);
-  var done=0;
-  ALL_TASKS.forEach(function(t){ if(state.done[t.id]) done++; });
+  var goalList=tasksUpToLevel(settings.goalLevel);
+  var done=doneIn(goalList);
   var sessionsDone=0;
   schedule.sessions.forEach(function(sess){
     if(sess.tasks.every(function(t){return state.done[t.id];})) sessionsDone++;
@@ -1205,26 +1902,45 @@ function refreshStats(){
     var el=$("wpct-"+pw.week);
     if(el) el.textContent=(total?Math.round(wd/total*100):0)+"%";
   });
-  var pct=ALL_TASKS.length?Math.round(done/ALL_TASKS.length*100):0;
+  var pct=goalList.length?Math.round(done/goalList.length*100):0;
   $("stPct").textContent=pct+"%"; $("overallBar").style.width=pct+"%";
-  $("stTasks").textContent=done+" / "+ALL_TASKS.length;
-  $("stHours").textContent=fmtHours(done*0.5);
+  $("stTotalHours").textContent="~"+fmtHours(goalHours(settings.goalLevel));
+  $("stTotalLabel").textContent="total learning time to finish "+levelByKey(settings.goalLevel).name+" (estimate)";
+  $("stTasks").textContent=done+" / "+goalList.length;
+  $("stTasksLabel").textContent="tasks done (goal: "+levelByKey(settings.goalLevel).name+")";
+  $("stHours").textContent=fmtHours(minsDoneIn(goalList)/60);
   $("stPoints").textContent="⭐ "+totalPoints();
-  $("stHoursLeft").textContent=fmtHours((ALL_TASKS.length-done)*0.5);
+  $("stHoursLeft").textContent=fmtHours((tasksMins(goalList)-minsDoneIn(goalList))/60);
+  var curKey=currentLevelKey(), curList=levelTasks(curKey);
+  var overallDone=doneIn(ALL_TASKS);
+  $("levelProgressLine").textContent="Current level: "+levelByKey(curKey).name+" — "
+    +doneIn(curList)+" of "+curList.length+" tasks ("+Math.round(doneIn(curList)/curList.length*100)
+    +"%). Overall path: "+overallDone+" of "+ALL_TASKS.length+" tasks, about "
+    +fmtHours(TOTAL_HOURS)+" in total.";
+  var aiStats=aiTaskStats();
+  $("stAI").textContent=aiStats.badge;
+  $("stAILabel").textContent="AI tasks completed: "+aiStats.done+" of "+aiStats.total
+    +" (Basics "+aiStats.byLevel.basics.done+"/"+aiStats.byLevel.basics.total
+    +" · Intermediate "+aiStats.byLevel.intermediate.done+"/"+aiStats.byLevel.intermediate.total
+    +" · Advanced "+aiStats.byLevel.advanced.done+"/"+aiStats.byLevel.advanced.total+")";
+  renderLevelCards(); renderCelebration();
   var streak=studyStreak();
   $("stDays").textContent=(state.studyDays||[]).length;
   $("stDaysLabel").textContent=streak>1?("study days logged · "+streak+"-day streak"):"study days logged";
   var next=nextTaskItem();
   if(next){
-    var sess=schedule.sessions[Math.floor(TASK_INDEX[next.id]/schedule.perSession)];
+    var sess=schedule.taskSession[next.id];
     var leftInSession=sess.tasks.filter(function(t){return !state.done[t.id];}).length;
     $("nextSessionLine").textContent="Next session: Your Week "+sess.week+", Day "+sess.day+" · "
       +fmtDate(sess.date)+" · "+leftInSession+" task"+(leftInSession===1?"":"s")+" to go in this session ("
       +sessionsDone+" of "+schedule.sessions.length+" sessions finished).";
     $("continueBtn").textContent=done?"Continue where I left off":"Start my first session";
   }else{
-    $("nextSessionLine").textContent="Every session finished — the full curriculum is complete.";
-    $("continueBtn").textContent="Review my plan";
+    var goalName=levelByKey(settings.goalLevel).name;
+    $("nextSessionLine").textContent=settings.goalLevel==="advanced"
+      ?"Every session finished — the full curriculum is complete."
+      :"Goal complete: "+goalName+" is finished. Continue to the next level whenever you like — or stop here with the achievement saved.";
+    $("continueBtn").textContent=settings.goalLevel==="advanced"?"Review my plan":"Continue to the next level";
   }
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
@@ -1244,6 +1960,8 @@ var PRESETS=[
    "Future updates" section at the bottom of the plan page.
    ============================================================ */
 var ROADMAP=[
+  {title:"Embedded videos for other courses", status:"Considering",
+   detail:"Swift Basics now plays inside the site with watch tracking. If it works well, the same treatment can roll out to the SwiftUI course and other video lessons — one course at a time."},
   {title:"Choose your study weekdays", status:"Planned",
    detail:"Pick exact days (for example Monday, Wednesday, Friday) instead of the first days of each week, with optional reminder times."},
   {title:"Streaks and gentle reminders", status:"Planned",
@@ -1262,7 +1980,8 @@ var MOTIVATION=[
 ];
 function updateHero(){
   var s=getSettings(), schedule=buildSchedule(s);
-  var name=prettyName(s.displayName), done=doneCount(), hoursDone=done*0.5;
+  var name=prettyName(s.displayName), done=doneCount(), hoursDone=minsDoneIn(ALL_TASKS)/60;
+  var goalList=tasksUpToLevel(s.goalLevel), goalDone=doneIn(goalList);
   /* Personalised site name everywhere */
   $("brandName").textContent=siteTitle();
   document.title=siteTitle();
@@ -1282,13 +2001,17 @@ function updateHero(){
     .replace("{goal}",goal).replace("{goalCap}",goal.charAt(0).toUpperCase()+goal.slice(1));
   if(next){
     $("motivationLine").innerHTML="Next up: <b>"+esc(next.task.kind)+": "
-      +esc(WEEKS[next.module-1][4][next.session-1][0])
-      +"</b> (Module "+next.module+"), about 30 minutes. "+esc(line)
+      +esc(next.task.video?next.task.title:WEEKS[next.module-1][4][next.session-1][0])
+      +"</b> ("+(next.task.video?"Basics video":"Module "+next.module)+"), about "
+      +(next.task.video?next.task.mins+" minutes":"30 minutes")+". "+esc(line)
       +(totalPoints()>0?" You've earned <b>⭐ "+totalPoints()+" points</b> so far"
         +(bonusCount()>0?" ("+bonusCount()+" bonus challenge"+(bonusCount()===1?"":"s")+" done)":"")+".":"");
   }else{
-    $("motivationLine").innerHTML="<b>You finished the whole curriculum"+(name?", "+esc(name):"")
-      +".</b> 384 tasks, 192 hours — now go and get that junior iOS role.";
+    $("motivationLine").innerHTML=s.goalLevel==="advanced"
+      ?"<b>You finished the whole path"+(name?", "+esc(name):"")+".</b> "
+        +ALL_TASKS.length+" tasks, about "+fmtHours(TOTAL_HOURS)+" — now go and get that junior iOS role."
+      :"<b>"+esc(levelByKey(s.goalLevel).name)+" complete"+(name?", "+esc(name):"")
+        +" — achievement saved.</b> Continue to the next level below whenever you like.";
   }
   /* Plan summary + target countdown */
   var countdown="";
@@ -1298,14 +2021,17 @@ function updateHero(){
       :(dleft===0?" <b>Today is your target date — you've got this.</b>"
                  :" Your target date has passed — set a fresh one in My plan whenever you're ready.");
   }
-  $("heroSub").innerHTML="Beginner to UK junior iOS developer, at your pace: <b>"
-    +s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" a week × "+fmtHours(s.hoursPerDay)+"</b> — "
+  $("heroSub").innerHTML="Goal: <b>"+esc(levelByKey(s.goalLevel).name)+"</b> — total learning time "
+    +"<b>~"+fmtHours(goalHours(s.goalLevel))+"</b> (estimate), "+goalList.length+" tasks. At your pace of <b>"
+    +s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" a week × "+fmtHours(s.hoursPerDay)+"</b> that is "
     +schedule.totalWeeks+" weeks, "+schedule.sessions.length+" sessions, finishing around "
     +fmtDate(schedule.finishDate)+"."+countdown
-    +" Modules 1–12 need no Mac: Windows for videos, Git and AI tools · iPad Swift Playgrounds · iPhone for testing.";
+    +" Built for efficient learning and rapid advancement: employers want AI-ready developers, so AI use grows with you — guided in Basics, pair-programming in Intermediate, pro-level in Advanced."
+    +" Basics and Intermediate need no Mac: Windows for videos, Git and AI tools · iPad Swift Playgrounds · iPhone for testing.";
   /* Milestones */
-  var pct=ALL_TASKS.length?done/ALL_TASKS.length*100:0, milestone="";
-  if(done>=ALL_TASKS.length) milestone="Course complete — 192 hours of learning. Incredible work.";
+  var pct=goalList.length?goalDone/goalList.length*100:0, milestone="";
+  if(done>=ALL_TASKS.length) milestone="Full path complete — about "+fmtHours(TOTAL_HOURS)+" of learning. Incredible work.";
+  else if(goalDone>=goalList.length) milestone=levelByKey(s.goalLevel).name+" complete — achievement saved. Continue below whenever you're ready.";
   else if(pct>=75) milestone="Over three-quarters done — "+fmtHours(hoursDone)+" of learning completed. The finish line is in sight.";
   else if(pct>=50) milestone="Halfway there — "+fmtHours(hoursDone)+" of learning completed. Keep going.";
   else if(pct>=25) milestone="A quarter of the course done — "+fmtHours(hoursDone)+" of learning completed.";
@@ -1322,6 +2048,7 @@ function updateHero(){
 }
 function syncAvailabilityUI(){
   var s=getSettings(), schedule=buildSchedule(s), hpw=s.daysPerWeek*s.hoursPerDay;
+  $("goalChoices").innerHTML=goalChoicesHTML(s.goalLevel);
   Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(b){
     var active=Number(b.getAttribute("data-days"))===s.daysPerWeek;
     b.classList.toggle("active",active);
@@ -1345,8 +2072,8 @@ function syncAvailabilityUI(){
     b.classList.toggle("active",active); b.setAttribute("aria-pressed",active);
   });
   var slider=$("durSlider");
-  if(s.durationUnit==="months"){ slider.min="1"; slider.max="24"; slider.step="0.5"; }
-  else { slider.min="4"; slider.max="104"; slider.step="1"; }
+  if(s.durationUnit==="months"){ slider.min="0.5"; slider.max="24"; slider.step="0.5"; }
+  else { slider.min="1"; slider.max="104"; slider.step="1"; }
   if(document.activeElement!==slider)
     slider.value=s.durationUnit==="months"?(Math.round(durWeeks/WEEKS_PER_MONTH*2)/2):Math.round(durWeeks);
   $("durValue").textContent=fmtDuration(durWeeks,s.durationUnit);
@@ -1361,7 +2088,8 @@ function syncAvailabilityUI(){
       : " At your current pace you'd finish <b>"+fmtDate(schedule.finishDate)+"</b> — "
         +Math.abs(diff)+" day"+(diff===-1?"":"s")+" after your target. Add a study day, longer sessions, or a later target to close the gap.";
   }
-  $("durReadout").innerHTML="To cover <b>192 hours</b> in <b>"+fmtDuration(durWeeks,s.durationUnit)
+  $("durReadout").innerHTML="Total learning time for "+esc(levelByKey(s.goalLevel).name)+": <b>~"
+    +fmtHours(goalHours(s.goalLevel))+"</b> (estimate). To cover it in <b>"+fmtDuration(durWeeks,s.durationUnit)
     +"</b> you need about <b>"+fmtHours(Math.round(req*2)/2)+" a week</b> — that's roughly <b>"
     +fmtHours(suggestedHours(s.daysPerWeek,durWeeks))+" a day</b> over "+s.daysPerWeek
     +" study day"+(s.daysPerWeek===1?"":"s")+". Computed finish: <b>"
@@ -1372,7 +2100,8 @@ function syncAvailabilityUI(){
   $("avFinish").textContent=schedule.finishDate?fmtDate(schedule.finishDate):"—";
   $("availSummary").innerHTML="At <b>"+s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" × "
     +fmtHours(s.hoursPerDay)+"</b> ("+fmtHours(hpw)+" a week) you cover the full curriculum — "
-    +"<b>384 tasks, 192 hours</b> — in <b>"+schedule.totalWeeks+" weeks</b> ("
+    +"<b>"+tasksUpToLevel(s.goalLevel).length+" tasks, ~"+fmtHours(goalHours(s.goalLevel))
+    +"</b> to finish "+esc(levelByKey(s.goalLevel).name)+" — in <b>"+schedule.totalWeeks+" weeks</b> ("
     +schedule.sessions.length+" study sessions), finishing around <b>"+fmtDate(schedule.finishDate)
     +"</b> if you start "+fmtDate(addDays(s.startDate,0))+" and keep the pace. "
     +"Changing pace never loses completed tasks, quizzes or notes.";
@@ -1436,7 +2165,7 @@ function updateSettings(patch){
     var pb=ev.target.closest("[data-preset]");
     if(pb){
       var p=pb.getAttribute("data-preset").split(",").map(Number), cur2=getSettings();
-      var dur=Math.ceil(TOTAL_HOURS/(p[0]*p[1]));
+      var dur=weeksAtPace(p[0],p[1],cur2.goalLevel);
       updateSettings({daysPerWeek:p[0], hoursPerDay:p[1], durationWeeks:dur,
         targetDate:cur2.targetDate?targetForWeeks(cur2.startDate,dur):""});
     }
@@ -1480,7 +2209,8 @@ function updateSettings(patch){
     var cur=getSettings(), weeks=sliderWeeks();
     $("durValue").textContent=fmtDuration(weeks,cur.durationUnit);
     if(cur.targetDate) $("targetDate").value=targetForWeeks(cur.startDate,weeks);
-    $("durReadout").innerHTML="To cover <b>192 hours</b> in <b>"+fmtDuration(weeks,cur.durationUnit)
+    $("durReadout").innerHTML="Total learning time for "+esc(levelByKey(cur.goalLevel).name)+": <b>~"
+      +fmtHours(goalHours(cur.goalLevel))+"</b> (estimate). To cover it in <b>"+fmtDuration(weeks,cur.durationUnit)
       +"</b> you need about <b>"+fmtHours(Math.round(requiredHpw(weeks)*2)/2)+" a week</b> — roughly <b>"
       +fmtHours(suggestedHours(cur.daysPerWeek,weeks))+" a day</b> over "+cur.daysPerWeek
       +" study day"+(cur.daysPerWeek===1?"":"s")+". Computed finish: <b>"
@@ -1516,9 +2246,12 @@ function updateSettings(patch){
 var wizardStep=0, wizardDraft=null;
 function wizardInitDraft(){
   var s=getSettings(), schedule=buildSchedule(s);
+  var hasProfile=!!(s.displayName||s.targetDate||s.durationWeeks||s.profileSetupDone);
   wizardDraft={
     displayName:s.displayName, targetDate:s.targetDate, targetSkipped:false,
-    durationWeeks:s.durationWeeks||schedule.totalWeeks, durationUnit:s.durationUnit,
+    goalLevel:hasProfile?s.goalLevel:"basics",
+    durationWeeks:s.durationWeeks||weeksAtPace(s.daysPerWeek,s.hoursPerDay,hasProfile?s.goalLevel:"basics"),
+    durationUnit:s.durationUnit,
     daysPerWeek:s.daysPerWeek, hoursPerDay:s.hoursPerDay, startDate:s.startDate
   };
   $("wName").value=wizardDraft.displayName;
@@ -1545,30 +2278,33 @@ function wizardRender(){
   Array.prototype.forEach.call($("wizardDots").children,function(el,i){
     el.classList.toggle("on",i<=wizardStep);
   });
-  $("wizardStepLabel").textContent="Step "+(wizardStep+1)+" of 5";
+  $("wizardStepLabel").textContent="Step "+(wizardStep+1)+" of 6";
   $("wizardBack").classList.toggle("hidden",wizardStep===0);
-  $("wizardSkip").classList.toggle("hidden",wizardStep===4);
-  $("wizardSkip").textContent=wizardStep===1?"I don't have a target date":"Skip";
-  $("wizardNext").textContent=wizardStep===4?"Start learning":"Next";
+  $("wizardSkip").classList.toggle("hidden",wizardStep===5);
+  $("wizardSkip").textContent=wizardStep===2?"I don't have a target date":"Skip";
+  $("wizardNext").textContent=wizardStep===5?"Start learning":"Next";
   var googleBtn=$("wizardGoogle");
   googleBtn.classList.toggle("hidden",
-    !(wizardStep===4&&!(typeof signedIn!=="undefined"&&signedIn)&&effectiveClientId()));
+    !(wizardStep===5&&!(typeof signedIn!=="undefined"&&signedIn)&&effectiveClientId()));
+  $("wGoalChoices").innerHTML=goalChoicesHTML(d.goalLevel);
   /* Duration step */
   Array.prototype.forEach.call(document.querySelectorAll("[data-wdur-unit]"),function(b){
     var active=b.getAttribute("data-wdur-unit")===d.durationUnit;
     b.classList.toggle("active",active); b.setAttribute("aria-pressed",active);
   });
   var slider=$("wDurSlider");
-  if(d.durationUnit==="months"){ slider.min="1"; slider.max="24"; slider.step="0.5"; }
-  else { slider.min="4"; slider.max="104"; slider.step="1"; }
+  if(d.durationUnit==="months"){ slider.min="0.5"; slider.max="24"; slider.step="0.5"; }
+  else { slider.min="1"; slider.max="104"; slider.step="1"; }
   if(document.activeElement!==slider)
     slider.value=d.durationUnit==="months"
       ?Math.min(24,Math.max(1,Math.round(d.durationWeeks/WEEKS_PER_MONTH*2)/2))
-      :Math.min(104,Math.max(4,Math.round(d.durationWeeks)));
+      :Math.min(104,Math.max(1,Math.round(d.durationWeeks)));
   $("wDurValue").textContent=fmtDuration(d.durationWeeks,d.durationUnit);
   var finishKey=targetForWeeks(d.startDate,d.durationWeeks);
-  $("wDurReadout").innerHTML="192 hours in <b>"+fmtDuration(d.durationWeeks,d.durationUnit)
-    +"</b> needs about <b>"+fmtHours(Math.round(requiredHpw(d.durationWeeks)*2)/2)+" a week</b>. "
+  $("wDurReadout").innerHTML="Total learning time for "+esc(levelByKey(d.goalLevel).name)
+    +": <b>~"+fmtHours(goalHours(d.goalLevel))+"</b> (estimate). Covering it in <b>"
+    +fmtDuration(d.durationWeeks,d.durationUnit)
+    +"</b> needs about <b>"+fmtHours(Math.round(requiredHpw(d.durationWeeks,d.goalLevel)*2)/2)+" a week</b>. "
     +(d.targetDate&&!d.targetSkipped
       ?"That lands on your target: <b>"+fmtDate(parseKey(d.targetDate))+"</b>."
       :"You'd finish around <b>"+fmtDate(parseKey(finishKey))+"</b>.");
@@ -1583,12 +2319,12 @@ function wizardRender(){
   });
   if(document.activeElement!==$("wHoursSel")) $("wHoursSel").value=String(d.hoursPerDay);
   var hpw=d.daysPerWeek*d.hoursPerDay;
-  var actualWeeks=Math.ceil(TOTAL_HOURS/hpw);
+  var actualWeeks=weeksAtPace(d.daysPerWeek,d.hoursPerDay,d.goalLevel);
   $("wRhythmReadout").innerHTML="<b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "
     +fmtHours(d.hoursPerDay)+"</b> = "+fmtHours(hpw)+" a week → about <b>"+actualWeeks
     +" weeks</b>, finishing around <b>"
     +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>.";
-  var req=requiredHpw(d.durationWeeks), warn=$("wWarn");
+  var req=requiredHpw(d.durationWeeks,d.goalLevel), warn=$("wWarn");
   if(req>35||req/d.daysPerWeek>8){
     warn.className="banner";
     warn.innerHTML="<b>Heads up:</b> hitting "+fmtDuration(d.durationWeeks,d.durationUnit)
@@ -1604,12 +2340,16 @@ function wizardRender(){
   $("wSummaryTitle").textContent=name?("You're all set, "+name):"You're all set";
   $("wSummary").innerHTML=
     (name?"<b>"+esc(possessive(name))+" Study Plan</b><br>":"<b>Swift Study Plan</b><br>")
+    +"Goal: <b>"+esc(levelByKey(d.goalLevel).name)+"</b><br>"
+    +"Total learning time: <b>~"+fmtHours(goalHours(d.goalLevel))+" hours</b> (estimate)<br>"
+    +esc(levelByKey(d.goalLevel).ai)+"<br>"
     +"Pace: <b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "+fmtHours(d.hoursPerDay)
     +"</b> ("+fmtHours(hpw)+" a week)<br>"
     +"Timeline: <b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b>, finishing around <b>"
     +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>"
     +(d.targetDate&&!d.targetSkipped?"<br>Target date: <b>"+fmtDate(parseKey(d.targetDate))+"</b>":"")
-    +"<br>384 bite-size tasks · 192 hours · quizzes and notes along the way";
+    +"<br>"+tasksUpToLevel(d.goalLevel).length+" tasks to your goal · full path "
+    +ALL_TASKS.length+" tasks, ~"+fmtHours(TOTAL_HOURS)+" · quizzes and notes along the way";
 }
 function openWizard(){
   wizardInitDraft(); wizardStep=0;
@@ -1625,7 +2365,7 @@ function wizardFinish(thenGoogle){
     targetDate:d.targetSkipped?"":d.targetDate,
     durationWeeks:Math.round(d.durationWeeks*10)/10,
     durationUnit:d.durationUnit,
-    daysPerWeek:d.daysPerWeek, hoursPerDay:d.hoursPerDay,
+    daysPerWeek:d.daysPerWeek, hoursPerDay:d.hoursPerDay, goalLevel:d.goalLevel,
     profileSetupDone:true, profilePromptDismissed:false
   });
   closeWizard(); showView("home"); window.scrollTo({top:0});
@@ -1640,22 +2380,23 @@ function wizardSkipSetup(){
 function wizardNextStep(){
   var d=wizardDraft;
   if(wizardStep===0){ d.displayName=$("wName").value.trim().slice(0,40); }
-  if(wizardStep===1){
+  if(wizardStep===2){
     var v=$("wTarget").value;
     if(v&&daysBetween(todayKey(),v)<7){
       var msg=$("wTargetMsg");
-      msg.textContent="That date is very soon for a 192-hour course — pick a date at least a week away, or skip and choose a duration next.";
+      msg.textContent="That date is very soon for ~"+fmtHours(goalHours(d.goalLevel))
+        +" of learning — pick a date at least a week away, or skip and choose a duration next.";
       msg.className="msg show err"; return;
     }
     $("wTargetMsg").className="msg";
     if(v){ d.targetDate=v; d.targetSkipped=false;
-      d.durationWeeks=Math.min(104,Math.max(4,weeksForTarget(d.startDate,v))); }
+      d.durationWeeks=Math.min(104,Math.max(1,weeksForTarget(d.startDate,v))); }
     else { d.targetDate=""; d.targetSkipped=true; }
   }
-  if(wizardStep===2){
-    d.hoursPerDay=suggestedHours(d.daysPerWeek,d.durationWeeks);
+  if(wizardStep===3){
+    d.hoursPerDay=suggestedHours(d.daysPerWeek,d.durationWeeks,d.goalLevel);
   }
-  if(wizardStep===4){ wizardFinish(false); return; }
+  if(wizardStep===5){ wizardFinish(false); return; }
   wizardStep++; wizardRender();
 }
 (function initWizard(){
@@ -1666,9 +2407,9 @@ function wizardNextStep(){
   $("wizardSkip").addEventListener("click",function(){
     var d=wizardDraft;
     if(wizardStep===0){ d.displayName=""; $("wName").value=""; wizardStep=1; wizardRender(); }
-    else if(wizardStep===1){ d.targetDate=""; d.targetSkipped=true; $("wTarget").value="";
-      $("wTargetMsg").className="msg"; wizardStep=2; wizardRender(); }
-    else if(wizardStep<4){ wizardStep++; wizardRender(); }
+    else if(wizardStep===2){ d.targetDate=""; d.targetSkipped=true; $("wTarget").value="";
+      $("wTargetMsg").className="msg"; wizardStep=3; wizardRender(); }
+    else if(wizardStep<5){ wizardStep++; wizardRender(); }
   });
   $("wizardClose").addEventListener("click",wizardSkipSetup);
   $("wizardGoogle").addEventListener("click",function(){ wizardFinish(true); });
@@ -1691,12 +2432,12 @@ function wizardNextStep(){
     if(!wizardDraft) return;
     var db=ev.target.closest("[data-wdays]");
     if(db){ wizardDraft.daysPerWeek=Number(db.getAttribute("data-wdays"));
-      wizardDraft.hoursPerDay=suggestedHours(wizardDraft.daysPerWeek,wizardDraft.durationWeeks);
+      wizardDraft.hoursPerDay=suggestedHours(wizardDraft.daysPerWeek,wizardDraft.durationWeeks,wizardDraft.goalLevel);
       wizardRender(); return; }
     var pb=ev.target.closest("[data-wpreset]");
     if(pb){ var p=pb.getAttribute("data-wpreset").split(",").map(Number);
       wizardDraft.daysPerWeek=p[0]; wizardDraft.hoursPerDay=p[1];
-      wizardDraft.durationWeeks=Math.ceil(TOTAL_HOURS/(p[0]*p[1]));
+      wizardDraft.durationWeeks=weeksAtPace(p[0],p[1],wizardDraft.goalLevel);
       if(wizardDraft.targetDate&&!wizardDraft.targetSkipped)
         wizardDraft.targetDate=targetForWeeks(wizardDraft.startDate,wizardDraft.durationWeeks);
       wizardRender(); }
@@ -1840,6 +2581,12 @@ function bankQuestion(item,kind){
     explanation:bank[4]+". "+bank[6]};
 }
 function checkQuestionsFor(item){
+  if(item.task.video){
+    var c=item.task.check;
+    return [{type:"Video check",code:"",prompt:c.prompt,
+      options:shuffledOptions(c.correct,c.wrongs,item.task.video.n*7+3),
+      hint:"Hint: "+c.hint,explanation:c.explanation}];
+  }
   var s=item.session;
   if(item.ti===0) return [conceptQuestion(item,s-1,"mc")];                    /* Watch: 1 */
   if(item.ti===3) return [conceptQuestion(item,s+2,"tf")];                    /* Recall: 1 */
@@ -1857,7 +2604,8 @@ function bonusFor(module){
 }
 function bonusCount(){ return Object.keys(state.bonus||{}).length; }
 function passedCheckCount(){
-  return Object.keys(state.checks||{}).filter(function(id){return state.checks[id]&&state.checks[id].passed;}).length;
+  return Object.keys(state.checks||{}).filter(function(id){
+    return state.checks[id]&&state.checks[id].passed&&TASK_INDEX[id]!=null; }).length;
 }
 function totalPoints(){ return bonusCount()*10+passedCheckCount()*2; }
 function syncPoints(){ state.points=totalPoints(); }
@@ -1888,7 +2636,9 @@ function renderCheckQuestion(){
   $("checkStepLabel").textContent="Quick check · question "+(c.qi+1)+" of "+c.questions.length+" · "+q.type;
   $("checkDiff").textContent=difficultyFor(c.item.module);
   $("checkTitle").textContent=c.item.task.kind+" check";
-  $("checkTaskLine").textContent="Module "+c.item.module+" · "+WEEKS[c.item.module-1][0]
+  $("checkTaskLine").textContent=(c.item.task.video
+      ?"Basics · Swift Basics #"+c.item.task.video.n+" · watched ✓"
+      :"Module "+c.item.module+" · "+WEEKS[c.item.module-1][0])
     +" — pass this to tick off “"+c.item.task.title+"”. Wrong answers just give you a hint; no penalty.";
   $("checkPrompt").textContent=q.prompt;
   var code=$("checkCode");
@@ -1947,6 +2697,7 @@ function checkAnswered(optIdx,btn){
     var c=currentCheck; if(!c) return;
     if(c.qi+1<c.questions.length){ c.qi++; renderCheckQuestion(); return; }
     var id=c.item.id, assisted=c.assisted;
+    if(c.item.task.video&&!videoWatched(id)){ closeCheck(); return; }
     if(!state.checks[id]) state.checks[id]={passed:false,attempts:0};
     state.checks[id].passed=true; state.checks[id].passedAt=nowISO();
     if(assisted) state.checks[id].assisted=true;
@@ -1963,6 +2714,54 @@ function checkAnswered(optIdx,btn){
 /* ---------------- Interactions ---------------- */
 document.addEventListener("click",function(ev){
   var link=ev.target.closest("[data-stop]"); if(link){ ev.stopPropagation(); return; }
+  var copyBtn=ev.target.closest("[data-copy-prompt]");
+  if(copyBtn){ var promptEl=$("ai-prompt-"+copyBtn.getAttribute("data-copy-prompt"));
+    var msgEl=copyBtn.parentElement.querySelector("[data-copy-msg]");
+    if(promptEl&&typeof copyText==="function") copyText(promptEl.textContent,msgEl);
+    return; }
+  var playBtn=ev.target.closest("[data-video-play]");
+  if(playBtn){ startVideoPlayer(playBtn.getAttribute("data-video-play")); return; }
+  var fbBtn=ev.target.closest("[data-video-fallback]");
+  if(fbBtn){ showVideoFallback(fbBtn.getAttribute("data-video-fallback")); return; }
+  var manualBtn=ev.target.closest("[data-video-manual]");
+  if(manualBtn){ var mid=manualBtn.getAttribute("data-video-manual");
+    var mv=videoState(mid); mv.manual=true; mv.completed=true;
+    persistVideo(mid,true); refreshVideoPanel(mid); return; }
+  var vCheckBtn=ev.target.closest("[data-video-check]");
+  if(vCheckBtn){ var vid2=vCheckBtn.getAttribute("data-video-check");
+    if(state.done[vid2]||!videoWatched(vid2)) return;
+    if(state.checks[vid2]&&state.checks[vid2].passed) completeTask(vid2);
+    else openCheck(ALL_TASKS[TASK_INDEX[vid2]]);
+    return; }
+  var levelBtn=ev.target.closest("[data-level-go]");
+  if(levelBtn){ var lk=levelBtn.getAttribute("data-level-go");
+    updateSettings({goalLevel:lk,celebrationDismissed:""});
+    showView("home");
+    var nx=nextTaskItem();
+    if(nx){ var sch=buildSchedule(getSettings()), ss=sch.taskSession[nx.id];
+      if(ss){ var wkEl=$("week-"+ss.week); if(wkEl) wkEl.classList.add("open");
+        var sessEl=$("plan-session-"+ss.index);
+        if(sessEl) sessEl.scrollIntoView({behavior:"smooth",block:"start"}); } }
+    return; }
+  var stopBtn=ev.target.closest("[data-celebration-stop]");
+  if(stopBtn){ updateSettings({celebrationDismissed:stopBtn.getAttribute("data-celebration-stop")});
+    return; }
+  var goalBtn=ev.target.closest("[data-goal-choice]");
+  if(goalBtn){ var gk=goalBtn.getAttribute("data-goal-choice");
+    if(!$("wizardOverlay").classList.contains("hidden")&&wizardDraft){
+      wizardDraft.goalLevel=gk;
+      wizardDraft.durationWeeks=weeksAtPace(wizardDraft.daysPerWeek,wizardDraft.hoursPerDay,gk);
+      if(wizardDraft.targetDate&&!wizardDraft.targetSkipped)
+        wizardDraft.targetDate=targetForWeeks(wizardDraft.startDate,wizardDraft.durationWeeks);
+      wizardRender();
+    }else{
+      var curG=getSettings();
+      updateSettings({goalLevel:gk,
+        durationWeeks:weeksAtPace(curG.daysPerWeek,curG.hoursPerDay,gk),
+        targetDate:curG.targetDate?targetForWeeks(curG.startDate,
+          weeksAtPace(curG.daysPerWeek,curG.hoursPerDay,gk)):""});
+    }
+    return; }
   var head=ev.target.closest("[data-week-toggle]");
   if(head){ var wk=$("week-"+head.getAttribute("data-week-toggle"));
     wk.classList.toggle("open"); head.setAttribute("aria-expanded", wk.classList.contains("open")); return; }
@@ -1975,13 +2774,24 @@ document.addEventListener("click",function(ev){
     return; }
   var task=ev.target.closest("[data-task]");
   if(task){ var id=task.getAttribute("data-task");
+    var item=ALL_TASKS[TASK_INDEX[id]];
     if(state.done[id]){
       delete state.done[id]; delete state.doneAt[id]; state.deletedTasks[id]=nowISO();
       syncPoints(); touch(); rerender(); reopenAround(id);
+    }else if(item.task.video&&!videoWatched(id)){
+      /* Clicking never completes a video task: send them to the player. */
+      var panel=$("video-panel-"+id);
+      if(panel){ panel.scrollIntoView({behavior:"smooth",block:"center"});
+        var meta=panel.querySelector("[data-video-meta]");
+        if(meta) meta.textContent="Watch at least 90% of the video first (currently "
+          +Math.floor(watchedPct(id))+"%), then take the check. Clicking never ticks it off.";
+        var pb=panel.querySelector("[data-video-play]");
+        if(pb) pb.focus();
+      }
     }else if(state.checks[id]&&state.checks[id].passed){
       completeTask(id); /* already passed once — no re-check needed */
     }else{
-      openCheck(ALL_TASKS[TASK_INDEX[id]]);
+      openCheck(item);
     }
     return; }
   var quizBtn=ev.target.closest("[data-quiz]");
@@ -2002,14 +2812,22 @@ document.addEventListener("change",function(ev){
   if(n){ state.notes[n.getAttribute("data-notes")]=n.value; state.notesAt[n.getAttribute("data-notes")]=nowISO(); touch(); }
 });
 $("continueBtn").addEventListener("click",function(){
-  var schedule=buildSchedule(getSettings());
-  for(var i=0;i<ALL_TASKS.length;i++){
-    if(!state.done[ALL_TASKS[i].id]){
-      var sess=schedule.sessions[Math.floor(i/schedule.perSession)];
-      $("week-"+sess.week).classList.add("open");
-      $("plan-session-"+sess.index).scrollIntoView({behavior:"smooth",block:"start"});
-      return;
-    }
+  var settings=getSettings(), schedule=buildSchedule(settings);
+  var next=nextTaskItem();
+  if(next){
+    var sess=schedule.taskSession[next.id];
+    $("week-"+sess.week).classList.add("open");
+    $("plan-session-"+sess.index).scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  var idx=LEVELS.indexOf(levelByKey(settings.goalLevel));
+  if(idx<LEVELS.length-1){
+    updateSettings({goalLevel:LEVELS[idx+1].key,celebrationDismissed:""});
+    var nx=nextTaskItem(), sch2=buildSchedule(getSettings());
+    if(nx){ var ss2=sch2.taskSession[nx.id];
+      $("week-"+ss2.week).classList.add("open");
+      $("plan-session-"+ss2.index).scrollIntoView({behavior:"smooth",block:"start"}); }
+    return;
   }
   window.scrollTo({top:0,behavior:"smooth"});
 });
@@ -2294,6 +3112,32 @@ function mergeStates(local,cloud){
     var a=(local.bonus||{})[m], b=(cloud.bonus||{})[m];
     out.bonus[m]=a&&b?[a,b].sort()[0]:(a||b);
   });
+  var videoIds={};
+  Object.keys(local.videos||{}).concat(Object.keys(cloud.videos||{})).forEach(function(id){ videoIds[id]=true; });
+  Object.keys(videoIds).forEach(function(id){
+    var a=(local.videos||{})[id]||{}, b=(cloud.videos||{})[id]||{};
+    var newer=((a.updatedAt||"")>=(b.updatedAt||""))?a:b;
+    var ranges=mergeRanges((a.ranges||[]).concat(b.ranges||[]));
+    out.videos[id]={
+      pos:newer.pos||0,
+      maxPct:Math.max(a.maxPct||0,b.maxPct||0),
+      watchSecs:Math.max(a.watchSecs||0,b.watchSecs||0),
+      plays:Math.max(a.plays||0,b.plays||0),
+      pauses:Math.max(a.pauses||0,b.pauses||0),
+      seeks:Math.max(a.seeks||0,b.seeks||0),
+      duration:Math.max(a.duration||0,b.duration||0)||undefined,
+      ranges:ranges,
+      completed:!!(a.completed||b.completed)||undefined,
+      manual:!!(a.manual||b.manual)||undefined,
+      grandfathered:!!(a.grandfathered||b.grandfathered)||undefined,
+      updatedAt:[a.updatedAt||"",b.updatedAt||""].sort().pop()||undefined
+    };
+    if(out.videos[id].maxPct>=90) out.videos[id].completed=true;
+  });
+  Object.keys(local.achievements||{}).concat(Object.keys(cloud.achievements||{})).forEach(function(k){
+    var a=(local.achievements||{})[k], b=(cloud.achievements||{})[k];
+    out.achievements[k]=a&&b?[a,b].sort()[0]:(a||b);
+  });
   var derived=Object.keys(out.bonus).length*10
     +Object.keys(out.checks).filter(function(id){return out.checks[id].passed;}).length*2;
   out.points=Math.max(local.points||0,cloud.points||0,derived);
@@ -2302,6 +3146,7 @@ function mergeStates(local,cloud){
 function adoptState(incoming){
   var openWeeks=Array.prototype.map.call(document.querySelectorAll(".week.open"),function(el){return el.id;});
   state=normalizeState(incoming);
+  migrateLegacyVideoProgress();
   saveLocal(); rerender();
   if(getSettings().profileSetupDone||getSettings().displayName) closeWizard();
   applyTheme(getSettings().theme||"system",true);
@@ -2417,6 +3262,7 @@ function importState(text){
     var parsed=JSON.parse(text);
     if(!parsed||typeof parsed!=="object"||!("done" in parsed)) throw new Error("shape");
     state=normalizeState(parsed);
+    migrateLegacyVideoProgress();
     state.updatedAt=nowISO(); saveLocal(); rerender(); applyTheme(getSettings().theme||"system",true); scheduleSync();
     showMsg("importMsg","Backup restored. "+Object.keys(state.done).length+" completed tasks are back"+(signedIn?" and saving to your Google Drive.":". Sign in to save them to your Google Drive."),"ok");
   }catch(e){ showMsg("importMsg","That does not look like a backup from this site. Paste the full JSON text and try again.","err"); }
@@ -2435,6 +3281,7 @@ try{
   window.__visitedBefore=!!(lastVisit&&lastVisit!==todayKey());
   localStorage.setItem("swift-last-visit",todayKey());
 }catch(e){}
+migrateLegacyVideoProgress();
 rerender();
 maybeShowWizard();
 if(cameFromSetupLink && config){
