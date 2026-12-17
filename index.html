@@ -985,6 +985,26 @@ body.focus-open{overflow:hidden}
   .focus-top b{font-size:.98rem}
 }
 
+/* Collapsed detail: How it works */
+.how{margin-top:10px}
+.how summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;
+  display:flex;align-items:center;padding:6px 2px}
+.how .video-note{margin-top:2px}
+
+/* Simple home: greeting + Continue only. Stats/ring live in My plan. */
+.hero-simple{max-width:760px;padding:40px 0 10px}
+.hero-simple .greeting{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:20px}
+.hero-simple .continue-card{margin:0}
+.hero-simple .next-session{font-size:1.08rem;color:var(--ink);font-weight:600;margin-bottom:18px}
+.hero-simple .continue-card .btn-hero{width:100%}
+#view-stats .hero-side{margin-bottom:14px}
+.hero-simple .stats-primary{margin:14px 0 0}
+@media(max-width:720px){.hero-simple{padding-top:24px}}
+
+/* Learning path lives in My plan, not on the home page */
+#view-plan .path-section .section-head{margin-top:24px}
+#view-plan .path-section{margin-bottom:8px}
+
 </style>
 </head>
 <body>
@@ -1009,10 +1029,12 @@ body.focus-open{overflow:hidden}
     <nav class="tabs" role="tablist" aria-label="Menu">
       <p class="menu-group">Learn</p>
       <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="menu-label">Home</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-sessions" role="tab" aria-selected="false" data-view="sessions"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="menu-label">All sessions</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-recap" role="tab" aria-selected="false" data-view="recap"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg></span><span class="menu-label">Recap</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-help" role="tab" aria-selected="false" data-view="help"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="menu-label">Help me</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <p class="menu-group">My stuff</p>
       <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="menu-label">My plan</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-stats" role="tab" aria-selected="false" data-view="stats"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="menu-label">Stats</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="menuYtBtn" type="button"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">YouTube &amp; ads</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-1-1-2 .4-.8 1.4-1 2.5-1H17a4 4 0 0 0 4-4"/></svg></span><span class="menu-label">Style shop</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 3.8 3.8 0 0 0 6 19z"/><path d="M12 12v7M9.5 14.5 12 12l2.5 2.5"/></svg></span><span class="menu-label">Sign in &amp; sync</span><span class="menu-chev" aria-hidden="true">›</span></button>
@@ -1036,68 +1058,21 @@ body.focus-open{overflow:hidden}
 
 <main class="wrap">
 <section id="view-home">
-  <div class="hero">
-    <div class="hero-grid">
-      <div class="hero-main">
-        <p class="hero-eyebrow">Swift · iOS development</p>
-        <h1 class="greeting" id="heroTitle">Welcome</h1>
-        <p class="motivation" id="motivationLine"></p>
-        <div class="milestone hidden" id="milestoneLine"></div>
-        <div class="continue-card">
-          <p class="continue-label">Continue learning</p>
-          <p class="next-session" id="nextSessionLine"></p>
-          <div class="row">
-            <button class="btn btn-hero" id="continueBtn">Continue my course</button>
-            <button class="btn secondary" id="goPlanBtn" type="button">My plan &amp; pace</button>
-          </div>
-          <p class="continue-stats" id="continueStats" aria-live="polite"></p>
-          <div class="bar" style="margin-top:10px" aria-label="Course progress"><i id="continueBar" style="width:0%"></i></div>
-        </div>
-        <p class="plan-line" id="heroSub"></p>
-      </div>
-      <aside class="hero-side" aria-label="Your progress">
-        <div class="ring-wrap">
-          <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Goal progress ring">
-            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
-            <circle class="ring-fg" id="heroRingFg" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="ring-centre"><b id="heroRingPct">0%</b><span>complete</span></div>
-        </div>
-        <div class="bar" aria-label="Goal progress"><i id="overallBar" style="width:0%"></i></div>
-        <p class="small muted" id="levelProgressLine"></p>
-      </aside>
+  <div class="hero hero-simple">
+    <h1 class="greeting" id="heroTitle">Welcome.</h1>
+    <div class="continue-card">
+      <p class="next-session" id="nextSessionLine"></p>
+      <button class="btn btn-hero" id="continueBtn">Continue my course</button>
+      <p class="continue-stats" id="continueStats" aria-live="polite"></p>
+      <div class="bar" style="margin-top:10px" aria-label="Course progress"><i id="continueBar" style="width:0%"></i></div>
     </div>
     <div class="stats stats-primary">
-      <div class="stat"><b id="stHours">0h</b><span>hours of learning completed</span></div>
-      <div class="stat"><b id="stPct">0%</b><span>overall complete</span></div>
-      <div class="stat"><b id="stTasks">0 / 79</b><span id="stTasksLabel">goal tasks done</span></div>
-      <div class="stat"><b id="stPoints">⭐ 0</b><span>points — your achievement score</span></div>
-    </div>
-    <details class="more-stats">
-      <summary>All your stats</summary>
-      <div class="stats">
-        <div class="stat"><b id="stTotalHours">~40h</b><span id="stTotalLabel">total learning time for your goal (estimate)</span></div>
-        <div class="stat"><b id="stHoursLeft">40h</b><span>hours remaining in your goal</span></div>
-        <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days logged</span></div>
-        <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
-        <div class="stat"><b id="stCredits">🪙 0</b><span>credits — spendable in the Style shop</span></div>
-        <div class="stat"><b id="stAI" style="font-size:1.05rem;padding-top:.5rem">AI-ready: starting</b><span id="stAILabel">AI tasks completed</span></div>
-      </div>
-    </details>
-    <div class="prompt-card hidden" id="personalisePrompt">
-      <div class="grow"><b>Make this plan yours.</b><br>
-      <span class="small">Add your name, a target finish date and the pace that suits your life — it takes under a minute and never loses your progress.</span></div>
-      <button class="btn" id="personaliseBtn" type="button">Personalise</button>
-      <button class="btn ghost" id="personaliseDismiss" type="button">Not now</button>
+      <div class="stat"><b id="stHours">0h</b><span>hours done</span></div>
+      <div class="stat"><b id="stPct">0%</b><span>complete</span></div>
+      <div class="stat"><b id="stTasks">0 / 79</b><span id="stTasksLabel">tasks done</span></div>
+      <div class="stat"><b id="stPoints">⭐ 0</b><span>points</span></div>
     </div>
   </div>
-  <div id="celebration"></div>
-  <section class="path-section" aria-labelledby="levelsTitle"><div class="section-head"><h2 id="levelsTitle">Your learning path</h2><p class="small muted">Start with Basics. Continue to Intermediate and Advanced only if you like — your achievement and progress are saved either way. Times are honest estimates: video time plus practice, checks and project work.</p></div><div class="level-grid" id="levelCards"></div></section>
-  <section class="sessions-section" aria-labelledby="sessionsTitle">
-    <div class="section-head"><h2 id="sessionsTitle">Your sessions</h2>
-    <p class="small muted">Your personal plan weeks, in curriculum order. Open a week to see its study days, videos and tasks.</p></div>
-    <div id="weeks"></div>
-  </section>
 </section>
 
 <section id="view-course" class="hidden" aria-labelledby="courseTitle">
@@ -1119,10 +1094,42 @@ body.focus-open{overflow:hidden}
   <div id="courseNextList" class="hidden"></div>
 </section>
 
+<section id="view-sessions" class="hidden">
+  <div class="section-head"><h2>All sessions</h2>
+  <p class="small muted">Open a week for its days, videos and tasks.</p></div>
+  <div id="weeks"></div>
+</section>
+
+<section id="view-stats" class="hidden">
+  <div class="section-head"><h2>Stats</h2></div>
+<aside class="hero-side" aria-label="Your progress">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Goal progress ring">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="heroRingFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-centre"><b id="heroRingPct">0%</b><span>complete</span></div>
+        </div>
+        <div class="bar" aria-label="Goal progress"><i id="overallBar" style="width:0%"></i></div>
+        <p class="small muted" id="levelProgressLine"></p>
+      </aside>
+      <div class="stats">
+        <div class="stat"><b id="stTotalHours">~40h</b><span id="stTotalLabel">total estimate</span></div>
+        <div class="stat"><b id="stHoursLeft">40h</b><span>hours left</span></div>
+        <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days</span></div>
+        <div class="stat"><b id="stQuiz">—</b><span>quiz average</span></div>
+        <div class="stat"><b id="stCredits">🪙 0</b><span>credits</span></div>
+        <div class="stat"><b id="stAI" style="font-size:1.05rem;padding-top:.5rem">AI-ready: starting</b><span id="stAILabel">AI tasks done</span></div>
+      </div>
+</section>
+
 <section id="view-plan" class="hidden">
+  <section class="path-section" aria-labelledby="levelsTitle"><div class="section-head"><h2 id="levelsTitle">Your learning path</h2><p class="small muted">Basics → Intermediate → Advanced. Progress always saved.</p></div><div class="level-grid" id="levelCards"></div></section>
   <section class="card" id="availability" aria-labelledby="availTitle">
     <h2 id="availTitle">My plan</h2>
-    <p class="small muted">Your name, your goal level, your target and your pace. The full path is <b>399 tasks and about 200 hours</b> of learning (estimate): <b>Basics ~40h</b> (19 Swift Basics videos, about 6.5h of video plus practice and checks, then Modules 1–4), <b>Intermediate +64h</b> (Modules 5–12), <b>Advanced +96h</b> (Modules 13–24). Choose how far you want to go — your pace and finish date are worked out from that honest total, never squeezed into a forced deadline. Changing anything here never loses progress, and settings sync through Google Drive.</p>
+    <p class="small muted">Goal, target and pace. Changes never lose progress.</p>
+    <details class="how"><summary>How it works</summary>
+    <p class="small muted">Full path: 399 tasks, ~200h estimate — Basics ~40h, Intermediate +64h, Advanced +96h. Pace and finish come from your goal total. Settings sync via Google Drive.</p></details>
     <h3>How far do you want to go?</h3>
     <div class="goal-choices" id="goalChoices" role="group" aria-label="Goal level"></div>
 
@@ -1160,8 +1167,8 @@ body.focus-open{overflow:hidden}
     </div>
     <input class="legacy-hidden" type="range" id="durSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take" tabindex="-1" aria-hidden="true">
 
-    <h3>Your availability calendar</h3>
-    <p class="small muted">Tap the dates you're available to study. Turn on <b>repeat this weekly pattern</b> and your plan follows those weekdays every week — then tap a specific future date to switch it off for holidays or busy days. Presets set a pattern in one tap and keep your holiday exceptions.</p>
+    <h3>Availability</h3>
+    <p class="small muted">Tap available dates. Repeat weekly, or tap dates off for holidays.</p>
     <div class="presets" id="presetRow" role="group" aria-label="Pace presets"></div>
     <div id="planCalendar"></div>
     <div class="daybtns legacy-hidden" id="dayBtns" aria-hidden="true"></div>
@@ -1179,7 +1186,7 @@ body.focus-open{overflow:hidden}
           <button type="button" class="date-chip" data-date-chip="startDate" data-special="today">Today</button>
           <button type="button" class="date-chip" data-date-chip="startDate" data-special="monday">Next Monday</button>
         </div>
-        <p class="small muted date-note">Sessions are placed only on your available calendar dates, starting from your start date.</p>
+        <p class="small muted date-note">Sessions only on available dates.</p>
       </div>
     </div>
     <div class="stats">
@@ -1191,47 +1198,46 @@ body.focus-open{overflow:hidden}
     <div class="next-sessions" id="nextSessions" aria-live="polite"></div>
     <p class="small" id="availSummary" aria-live="polite"></p>
     <div class="banner hidden" id="availWarn"></div>
-    <p class="small muted">Sessions land only on dates you marked available — unavailable days, holidays and busy dates are skipped automatically. “Your Week” headings on the home page are calendar weeks from your start date; “Module” labels show where each task sits in the 24-module curriculum. Your availability calendar syncs with your settings through Google Drive.</p>
     <div class="row">
-      <button class="btn secondary" id="redoWizardBtn" type="button">Redo the setup wizard</button>
+      <button class="btn secondary" id="redoWizardBtn" type="button">Setup wizard</button>
       <button class="btn" id="backHomeBtn" type="button">Back to learning</button>
     </div>
   </section>
 
   <section class="card" id="youtubeSettings" aria-labelledby="ytTitle">
     <h2 id="ytTitle">YouTube &amp; ads</h2>
-    <p class="small muted">Lessons play through YouTube's official player. <b>This site cannot make videos ad-free and never blocks ads.</b> Ad-free watching comes from your own <b>YouTube Premium</b> membership: sign in to that account in this same browser, and embedded lessons will typically play without ads. With a free account, YouTube may show ads before or during a lesson. We never see or store your YouTube password — sign-in happens on YouTube/Google's own pages.</p>
+    <p class="small muted"><b>Ads are never blocked.</b> Ad-free needs your own <b>YouTube Premium</b>, signed in to this browser.</p>
+    <details class="how"><summary>How it works</summary>
+    <p class="small muted">Connect opens YouTube — sign in there, then return. Free accounts may see ads. We never see your password. Player is YouTube's official privacy-enhanced embed, loaded on play.</p></details>
     <div class="row">
-      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Connect YouTube account</a>
-      <a class="btn secondary" href="https://support.google.com/youtube/answer/7437519?hl=en-GB&amp;ref_topic=16855842" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Still seeing ads? YouTube help</a>
+      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Connect YouTube</a>
+      <a class="btn secondary" href="https://support.google.com/youtube/answer/7437519?hl=en-GB&amp;ref_topic=16855842" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Ads help</a>
     </div>
-    <p class="small muted">“Connect” opens YouTube in a new tab — sign in there with the Google account that has Premium, then come back here. On phone/tablet, also sign in to the YouTube app with the same account.</p>
 
     <div class="yt-row">
       <div class="grow">
         <b>I have YouTube Premium</b>
-        <p class="small muted" style="margin:4px 0 0">Tell the site, so lesson panels can remind you to stay signed in to that account in this browser for ad-free embeds.</p>
+        <p class="small muted" style="margin:4px 0 0">Stay signed in here for ad-free embeds.</p>
       </div>
       <button type="button" class="switch" id="ytPremiumToggle" role="switch" aria-checked="false" aria-label="I have YouTube Premium"><span class="switch-knob" aria-hidden="true"></span></button>
     </div>
 
-    <h3>How do you want to watch?</h3>
+    <h3>Watch mode</h3>
     <div class="yt-modes" role="group" aria-label="Watch mode">
       <button type="button" class="yt-mode" data-yt-mode="embedded" aria-pressed="true">
         <b>Embedded player</b>
-        <span>Watch inside this site. Progress is tracked automatically — complete at 90% watched + questions. Premium signed in here = typically ad-free; free account may see ads.</span>
+        <span>Watch here. Progress tracked. Questions at 90%.</span>
       </button>
       <button type="button" class="yt-mode" data-yt-mode="external" aria-pressed="false">
         <b>Open in YouTube</b>
-        <span>Videos open in YouTube or the YouTube app (ad-free there with Premium). No automatic tracking — come back, confirm you watched, then take the questions.</span>
+        <span>Watch in YouTube, confirm here, then questions.</span>
       </button>
     </div>
-    <p class="small muted"><b>Fewest ads:</b> YouTube Premium signed in to this same browser. This site minimises distractions around the player — privacy-enhanced youtube-nocookie embed, related videos and annotations off, click-to-load so nothing loads until you press play — but it does not block ads, because that would break YouTube's terms and doesn't work reliably.</p>
 
     <div class="yt-row">
       <div class="grow">
         <b>Focus mode (trial)</b>
-        <p class="small muted" id="focusStatus" style="margin:4px 0 0">Clicking a video opens it large on a near-black background with everything else hidden. Exit with ✕, Escape, clicking outside, or your browser Back button.</p>
+        <p class="small muted" id="focusStatus" style="margin:4px 0 0">Video opens large, everything else hidden.</p>
       </div>
       <button type="button" class="btn secondary" id="focusModeBtn">Turn off</button>
     </div>
@@ -1243,7 +1249,7 @@ body.focus-open{overflow:hidden}
 <section id="view-recap" class="hidden">
   <div class="hero" style="padding-top:20px">
     <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Recap by concept</h1>
-    <p class="motivation">Quickly recall any idea from your videos and modules: a two-line summary, a tiny code example, the common mistake to avoid, and a link straight back to the exact lesson.</p>
+    <p class="motivation">Search a concept. Summary, code, mistake, lesson.</p>
     <p class="small muted" id="recapCount" aria-live="polite"></p>
   </div>
   <div class="recap-controls">
@@ -1260,21 +1266,22 @@ body.focus-open{overflow:hidden}
       <select id="recapModule"><option value="all">All modules</option></select></div>
   </div>
   <div class="recap-grid" id="recapGrid"></div>
-  <p class="small muted" id="recapEmpty" style="display:none">No concepts match that search yet. Try a shorter keyword — for example “optional”, “loop” or “struct” — or ask in <b>Help me</b>.</p>
+  <p class="small muted" id="recapEmpty" style="display:none">No match. Try a shorter keyword, or ask in <b>Help me</b>.</p>
 </section>
 
 <section id="view-help" class="hidden">
   <div class="hero" style="padding-top:20px">
     <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Help me recall</h1>
-    <p class="motivation">Search a topic or keyword and get an instant explanation with a code example and the exact video to revisit.</p>
-    <div class="banner ok"><b>Free, built-in Swift knowledge base — not a live AI model.</b>
-    Answers come from this site's own concept library (the same ideas as your Recap cards), so they work offline, cost nothing, and never send your questions anywhere. A downloadable in-browser AI model would mean a multi-gigabyte download, so it is not loaded. For a full AI answer, copy a ready-made prompt into Gemini or ChatGPT below. Your chats save on this device and, if you sign in, in your own Google Drive.</div>
+    <p class="motivation">Ask a topic. Instant answer, code, video.</p>
+    <div class="banner ok"><b>Built-in knowledge base — not a live AI model.</b> Free, offline, nothing sent anywhere.</div>
+    <details class="how"><summary>How it works</summary>
+    <p class="small muted">Answers come from this site's concept library. For a full AI answer, copy a prompt into Gemini or ChatGPT below. Chats save on this device and, if signed in, your Google Drive.</p></details>
   </div>
   <div class="chat-layout">
     <aside class="chat-side" aria-label="Saved chats">
       <button class="btn" id="newChatBtn" type="button" style="width:100%">+ New chat</button>
       <div class="chat-list" id="chatList"></div>
-      <p class="small muted">Chats are saved automatically. Keep the ones that help; clear a chat any time.</p>
+      <p class="small muted">Chats save automatically.</p>
     </aside>
     <div class="chat-main">
       <div class="suggested" id="chatSuggested" aria-label="Suggested questions"></div>
@@ -1289,7 +1296,7 @@ body.focus-open{overflow:hidden}
         <button class="btn ghost" id="clearChatBtn" type="button">Clear this chat</button>
         <span class="small muted" id="chatCopyMsg" aria-live="polite"></span>
       </div>
-      <p class="small muted">The copied prompt includes your question, your goal level and the current topic, and asks the AI to explain simply, give one small Swift example, and quiz you — so you stay in charge of the learning.</p>
+      <p class="small muted">Prompt includes your question and goal.</p>
     </div>
   </div>
 </section>
@@ -1298,8 +1305,8 @@ body.focus-open{overflow:hidden}
 <section id="view-shop" class="hidden">
   <div class="hero" style="padding-top:20px">
     <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Style shop</h1>
-    <p class="motivation">Questions beyond the mandatory set are <b>bonus tasks</b>: <b>1 correct bonus answer = 1 🪙 credit</b>. Spend credits here to make the website yours.</p>
-    <p class="small muted"><b>⭐ Points</b> are your achievement score and are never spent. <b>🪙 Credits</b> are spendable. Mandatory questions earn points only — credits reward the extra effort. Credits are cosmetic and for future purposes only: they can never buy a mandatory pass, complete a task, or skip watching a video. <b>Save credits for future features</b> if you prefer — more ways to spend them are planned.</p>
+    <p class="motivation"><b>1 correct bonus answer = 1 🪙.</b> Spend on styles.</p>
+    <p class="small muted">⭐ Points are never spent. 🪙 Credits are cosmetic only — never buy a pass or skip watching. Save for future features.</p>
   </div>
   <section class="card" aria-labelledby="walletTitle">
     <h2 id="walletTitle">Your wallet</h2>
@@ -1310,25 +1317,25 @@ body.focus-open{overflow:hidden}
     <div class="msg" id="shopMsg" aria-live="polite"></div>
     <h3>Recent activity</h3>
     <ul class="ledger" id="ledgerList"></ul>
-    <p class="small muted" id="ledgerEmpty">No credits yet. Pass a video check, then tap <b>Bonus questions</b> on that video — 1 correct bonus answer = 1 credit. Your wallet syncs through Google Drive with your progress.</p>
+    <p class="small muted" id="ledgerEmpty">No credits yet. Pass a video, then tap <b>Bonus</b>.</p>
   </section>
   <div class="preview-bar hidden" id="previewBar">
     <div class="grow" id="previewText"></div>
     <button class="btn secondary" id="previewExitBtn" type="button">Exit preview</button>
   </div>
   <div id="shopCatalog"></div>
-  <p class="small muted">Owned styles are yours forever: switch between them free at any time, in light or dark mode. The default style and Light / Dark / System always stay free.</p>
+  <p class="small muted">Owned styles switch free forever. Default + Light/Dark/System always free.</p>
 </section>
 
 <section id="view-developer" class="hidden">
   <div class="hero" style="padding-top:20px">
     <h1 class="greeting" style="font-size:clamp(1.5rem,4vw,2.2rem)">Developer options</h1>
-    <p class="motivation">Owner tools for testing and starting again. This section is password-locked for this session.</p>
-    <p class="small muted">Honest note: on a static website this password is a casual lock to prevent accidental taps — it is not real security, and anyone technical could bypass it. Your learning data itself still lives only on this device and in your own Google Drive.</p>
+    <p class="motivation">Owner tools. Locked for this session.</p>
+    <p class="small muted">Casual lock against accidental taps — not real security.</p>
   </div>
   <section class="card" id="devLocked" aria-labelledby="devLockTitle">
     <h2 id="devLockTitle">🔒 Locked</h2>
-    <p class="small muted">Enter the owner password to unlock Developer options for this session. Reloading the page locks it again.</p>
+    <p class="small muted">Unlock for this session.</p>
     <form id="devUnlockForm">
       <label class="field" for="devPassword">Owner password</label>
       <input type="password" id="devPassword" autocomplete="current-password" placeholder="Password">
@@ -1341,10 +1348,10 @@ body.focus-open{overflow:hidden}
     <button class="btn ghost" id="devLockBtn" type="button" style="padding:6px 12px;min-height:36px">Lock again</button></p>
     <details class="card" id="devResetDetails">
       <summary>Developer options — reset progress</summary>
-      <p class="small muted">Start the learning path again. You will choose exactly what resets in a confirmation dialog before anything is cleared — nothing happens from this button alone.</p>
+      <p class="small muted">Choose what resets in the next step. Nothing clears yet.</p>
       <div class="msg" id="resetMsg" aria-live="polite"></div>
       <div class="row"><button class="btn danger" id="openResetBtn" type="button">Reset task progress…</button></div>
-      <p class="small muted">Tip: download a backup first in <b>Sign in &amp; sync → Backup your progress</b> if you might want this progress back.</p>
+      <p class="small muted">Tip: backup first in <b>Sign in &amp; sync</b>.</p>
     </details>
   </div>
 </section>
@@ -1352,7 +1359,7 @@ body.focus-open{overflow:hidden}
 <section id="view-future" class="hidden">
   <section class="card" id="roadmap" aria-labelledby="roadmapTitle">
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
-    <h3>Changelog</h3>
+    <details class="how"><summary>Changelog</summary>
     <ul class="roadmap">
       <li><b>Version 2.4 — availability calendar.</b> Instead of just “days per week”, tap the actual dates you're available in the setup wizard or <b>My plan</b>: quick actions for Weekdays, Weekends, Every day and Clear, a <b>repeat this weekly pattern</b> switch, and tap any specific future date off for holidays or on as a one-off. Presets set a calendar pattern in one tap. Sessions are placed only on available dates, your expected finish and next 7 session dates update live, and if your target date needs more hours per available day than you've chosen, the plan says so and suggests adding days or hours. Your calendar syncs through Google Drive with your settings.</li>
       <li><b>Version 2.3 — simple home, course view and Skip intro.</b> The home page now leads with one big <b>Continue my course</b> button — no scrolling to find it on your phone — with your task number, % completed and hours/tasks left right on the card. Continuing opens your <b>current task only</b>, with <b>Previous tasks</b> and <b>What's coming next</b> lists you can open when you want them, and the stats header stays visible. Leaving <b>Focus mode</b> now pauses the video and saves your place. Videos gained <b>Skip intro ⏭</b> and <b>+30s</b> buttons: skipped time never counts as watched, and a skipped intro is removed from the 90% calculation so it cannot block completion.</li>
@@ -1365,9 +1372,9 @@ body.focus-open{overflow:hidden}
       <li><b>v2.1 — learning-first home page, menu, personal setup wizard and welcome back.</b> The home page is now just for learning; My plan, Sign in &amp; sync and Future updates live in the menu. New learners are asked their name, a target finish date (skippable) and how long they want to take, with a weeks/months slider — and the site becomes “{Your name}'s Study Plan”. Returning learners get a welcome-back message, a nudge about their next task, and their hours of learning completed up front. Ticking a task now opens a short topic check (difficulty rising from Easy to Expert across the modules), and each module has an optional bonus challenge worth ⭐ points.</li>
       <li><b>v2 — personalised availability plan, simple Google sign-in, and Light/Dark/System themes.</b> Choose 1–7 study days a week and 0.5–8 hours a day (or a preset), set a start date, and the schedule, session sizes, week count and finish estimate rebuild around you. Progress, quizzes, notes and settings carry over and sync via Google Drive.</li>
       <li><b>v1 — Google Drive sync.</b> Sign in with Gmail; progress lives in your own Drive app data folder. Open source under the MIT Licence.</li>
-    </ul>
+    </ul></details>
     <h3>Future updates</h3>
-    <p class="small muted">Ideas the owner is considering for later versions — nothing here is promised yet:</p>
+    <p class="small muted">Ideas — nothing promised.</p>
     <ul class="roadmap" id="roadmapList"></ul>
   </section>
 </section>
@@ -1376,17 +1383,16 @@ body.focus-open{overflow:hidden}
   <div class="card signin-card">
     <div id="authSignedOut">
       <h2>Save your progress</h2>
-      <p class="small">Use your Gmail. Your progress saves to your own Google Drive and follows you on phone, tablet and computer.</p>
-      <div class="banner hidden" id="signinSetupNote"><b>Sign-in is being set up by the site owner.</b>
-      You can still use the full plan right now — your progress saves on this device, and it will carry over when sign-in is ready.</div>
+      <p class="small">Progress saves to your Google Drive, on every device.</p>
+      <div class="banner hidden" id="signinSetupNote"><b>Sign-in is being set up.</b> Progress saves on this device meanwhile.</div>
       <button class="btn btn-google big" id="googleSignInBtn"><span class="gmark" aria-hidden="true">G</span> Continue with Google</button>
       <div class="msg" id="authMsg"></div>
-      <p class="privacy-line">Video progress is saved with your study progress. We never see your password. Only this app's progress file is stored, in your own Google Drive — nobody else can see it, not even the site owner. <a href="privacy.html">Privacy policy</a></p>
+      <p class="privacy-line">Only your progress file, in your Drive. We never see your password. <a href="privacy.html">Privacy</a></p>
     </div>
     <div id="authSignedIn" class="hidden">
       <h2>You're signed in</h2>
       <p class="connected-line">Connected ✓</p>
-      <p class="small muted" id="cloudDetail">Your progress is saved to your own Google Drive and follows you on phone, tablet and computer.</p>
+      <p class="small muted" id="cloudDetail">Saved to your Google Drive.</p>
       <p class="small muted" id="lastSynced">Your progress saves automatically.</p>
       <div class="row">
         <button class="btn secondary" id="syncNowBtn">Save now</button>
@@ -1399,7 +1405,7 @@ body.focus-open{overflow:hidden}
 
   <details class="card" id="backupDetails">
     <summary>Backup your progress (optional)</summary>
-    <p class="small muted">Download a backup file of your progress, quiz scores and notes, or restore one. Handy before changing phones.</p>
+    <p class="small muted">Download or restore a backup.</p>
     <div class="row">
       <button class="btn secondary" id="exportBtn">Download backup</button>
       <button class="btn secondary" id="copyExportBtn">Copy backup text</button>
@@ -1418,7 +1424,7 @@ body.focus-open{overflow:hidden}
 
   <details class="card" id="ownerSetup">
     <summary>Site owner setup (advanced)</summary>
-    <p class="small muted">Learners never need this section. It is the one-time, free Google setup for whoever owns this copy of the site. Once the Client ID is committed as the site default (step 9), Continue with Google just works for everyone and this section can stay closed forever. Forks do the same steps with their own Google account and web address.</p>
+    <p class="small muted">Owner only, one-time setup. Learners never need this.</p>
     <ol class="steps">
       <li>Go to the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, sign in with your Gmail, and create a new project called <b>swift-study-plan</b>.</li>
       <li>Enable the Google Drive API: open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">APIs &amp; Services → Library → Google Drive API</a> and click <b>Enable</b>.</li>
@@ -1430,11 +1436,10 @@ body.focus-open{overflow:hidden}
       <li>Click <b>Create</b> and copy the <b>Client ID</b> (it ends in <code>.apps.googleusercontent.com</code>). Paste it into the box below and save, then use Continue with Google above to test it.</li>
       <li>So visitors never have to paste anything: open <code>index.html</code>, find <code>DEFAULT_GOOGLE_CLIENT_ID</code> in the config section of the script, paste your Client ID between the quotes, and commit that change to GitHub. Forks must do the same with <b>their own</b> Client ID and their own authorised origin — a Client ID only works on the origins registered for it.</li>
     </ol>
-    <div class="banner"><b>The Client ID is a public identifier, not a secret.</b>
-    It is safe to commit to a public GitHub repository and safe for visitors to see — Google checks the website address, not secrecy. Never paste a <b>client secret</b> (it starts with <code>GOCSPX-</code>) into this site or into GitHub; this site does not need one and will refuse it.</div>
-    <p class="small muted">Where the data goes: each signed-in user's progress is one JSON file (<code>swift-study-plan-progress.json</code>) in the hidden application data folder of <b>their own</b> Google Drive. It does not show up in their normal Drive view, only this app can access it, it counts against their own Drive storage (it is tiny), and they can revoke the app's access at any time from their Google Account permissions. The site owner has no access to any user's file. There is no server behind this site, no database and no analytics. Video lessons use YouTube's official embedded player, loaded only after you press play; YouTube may then set cookies under its own policy. Your watch progress (position, percentage watched, play/pause/seek counts) is stored with your study progress on this device and, if you sign in, in your own Drive file.</p>
+    <div class="banner"><b>Client ID is public, not a secret.</b> Safe to commit. Never paste a <b>client secret</b> (<code>GOCSPX-</code>).</div>
+    <p class="small muted">Data: one progress file in each user's own Drive app folder. Owner cannot access it. No server, no analytics. YouTube player loads on play and may set cookies.</p>
     <h3>Google Client ID (test on this device)</h3>
-    <p class="small muted">Paste your OAuth Web Client ID here to test before committing it as the default. It is stored only on this device.</p>
+    <p class="small muted">Test a Client ID on this device only.</p>
     <label class="field" for="cfgClientId">Google OAuth Web Client ID</label>
     <input type="text" id="cfgClientId" placeholder="000000000000-abc123….apps.googleusercontent.com" autocomplete="off">
     <div class="msg" id="cfgMsg"></div>
@@ -1443,17 +1448,17 @@ body.focus-open{overflow:hidden}
       <button class="btn ghost" id="clearCfgBtn">Remove from this device</button>
     </div>
     <h3>Use a pasted Client ID on another device</h3>
-    <p class="small muted">Copy your setup code, open this site on the other device, and paste the code there. Once the Client ID is committed as the site default, no code is needed on any device.</p>
+    <p class="small muted">Copy the code, paste it on the other device.</p>
     <div class="row"><button class="btn secondary" id="copySetupBtn">Copy my setup code</button><span class="muted small" id="copySetupMsg"></span></div>
     <label class="field" for="setupCodeIn">Paste a setup code from another device</label>
     <input type="text" id="setupCodeIn" placeholder="#setup=…" autocomplete="off">
     <div class="row" style="margin-top:12px"><button class="btn secondary" id="applySetupBtn">Apply setup code</button></div>
     <h3>Open source</h3>
-    <p class="small muted">This is an open-source project, released under the <b>MIT Licence</b>: use it, copy it, change it, fork it. Source code: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>.</p>
+    <p class="small muted"><b>MIT Licence.</b> <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">Source on GitHub</a></p>
   </details>
 
 </section>
-<button class="help-fab" id="helpFab" type="button">💬 Help me</button>
+<button class="help-fab hidden" id="helpFab" type="button">💬 Help me</button>
 <div class="wizard-overlay hidden" id="wizardOverlay">
   <div class="wizard-card" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
     <div class="wizard-top">
@@ -1464,20 +1469,20 @@ body.focus-open{overflow:hidden}
 
     <div data-wizard-step="0">
       <h2 id="wizardTitle">Welcome! What should we call you?</h2>
-      <p class="small muted">Your plan will be named after you — like “Gopi's Study Plan” — and we'll greet you by name when you come back.</p>
+      <p class="small muted">We'll greet you by name.</p>
       <label class="field" for="wName">Your name</label>
       <input type="text" id="wName" placeholder="e.g. Gopi" maxlength="40" autocomplete="given-name">
     </div>
 
     <div data-wizard-step="1" class="hidden">
       <h2>How far do you want to go?</h2>
-      <p class="small muted">Most people start with <b>Basics</b> and continue if they enjoy it. You can change this later — progress is never lost.</p>
+      <p class="small muted">Change any time. Progress stays.</p>
       <div class="goal-choices" id="wGoalChoices" role="group" aria-label="Goal level"></div>
     </div>
 
     <div data-wizard-step="2" class="hidden">
       <h2>When do you want to finish?</h2>
-      <p class="small muted">Pick a target date and we'll work out the pace you need. No deadline? Skip this — you can set one any time in My plan.</p>
+      <p class="small muted">Optional. Set later in My plan.</p>
       <label class="field" for="wTarget">Target finish date</label>
       <input type="date" id="wTarget">
       <div class="date-chips" role="group" aria-label="Quick target dates">
@@ -1490,7 +1495,7 @@ body.focus-open{overflow:hidden}
 
     <div data-wizard-step="3" class="hidden">
       <h2>How long do you want to take?</h2>
-      <p class="small muted">First, the honest total for your goal is shown below. Scroll the wheel to choose how long you want to take — we'll show the weekly pace that gets you there. No forced deadline.</p>
+      <p class="small muted">Scroll to choose. No forced deadline.</p>
       <div class="dur-head">
         <span class="dur-line"><span class="dur-value" id="wDurValue">24 weeks</span><span class="dur-finish" id="wDurFinish"></span></span>
         <div class="seg-toggle" role="group" aria-label="Duration unit">
@@ -1508,7 +1513,7 @@ body.focus-open{overflow:hidden}
 
     <div data-wizard-step="4" class="hidden">
       <h2>When are you available?</h2>
-      <p class="small muted">Tap the dates you can study. With <b>repeat this weekly pattern</b> on, those weekdays repeat every week and you can tap specific dates off for holidays. We've suggested hours per available day to hit your timeline — or tap a preset pattern.</p>
+      <p class="small muted">Tap available dates. Repeat weekly, or tap dates off.</p>
       <div class="presets" id="wPresetRow" role="group" aria-label="Pace presets"></div>
       <div id="wizardCalendar"></div>
       <div class="daybtns legacy-hidden" id="wDayBtns" aria-hidden="true"></div>
@@ -1527,7 +1532,7 @@ body.focus-open{overflow:hidden}
     <div data-wizard-step="5" class="hidden">
       <h2 id="wSummaryTitle">You're all set</h2>
       <div class="wizard-summary" id="wSummary"></div>
-      <p class="small muted">You can change any of this later in <b>My plan</b> — your progress always stays put.</p>
+      <p class="small muted">Change later in <b>My plan</b>.</p>
     </div>
 
     <div class="wizard-actions">
@@ -1567,19 +1572,19 @@ body.focus-open{overflow:hidden}
       <button class="wizard-close" id="resetClose" type="button" aria-label="Cancel reset">✕</button>
     </div>
     <h2 id="resetTitle">Reset progress?</h2>
-    <p class="small muted">Choose what to reset. This cannot be undone. The cleared state is saved on this device and, if you are signed in, synced to your Google Drive so your other devices match when they next sync.</p>
+    <p class="small muted">Cannot be undone. Cleared state syncs to your Drive if signed in.</p>
     <label class="goal-choice reset-option">
       <input type="radio" name="resetKind" value="tasks"><b style="display:inline">Reset task progress only</b>
       <ul class="small">
-        <li><b>Clears:</b> completed tasks, video watch tracking and positions, mandatory check scores and attempts, bonus question attempts, module quizzes and bonus challenges, achievements, study days, and ⭐ points.</li>
-        <li><b>Keeps:</b> your name, profile, goal, pace and target date; 🪙 credits and owned/active styles; Help me chats; Recap reviewed marks; study notes; and your theme.</li>
+        <li><b>Clears:</b> tasks, video progress, question scores, quizzes, study days, ⭐ points.</li>
+        <li><b>Keeps:</b> profile, goal, pace, 🪙 credits, styles, chats, notes, theme.</li>
       </ul>
     </label>
     <label class="goal-choice reset-option">
       <input type="radio" name="resetKind" value="full"><b style="display:inline">Full reset — delete everything</b>
       <ul class="small">
-        <li><b>Clears:</b> everything in “Reset task progress only”, plus your name, profile, goal, pace and target date; 🪙 credits and styles; Help me chats; Recap reviewed marks; study notes; and your theme — like a brand-new learner.</li>
-        <li><b>Keeps:</b> only your Google sign-in connection and the site setup, so the cleared state can sync to your Drive.</li>
+        <li><b>Clears:</b> everything above, plus profile, goal, pace, 🪙 credits, styles, chats, notes, theme.</li>
+        <li><b>Keeps:</b> Google sign-in only, so the reset syncs.</li>
       </ul>
     </label>
     <div class="wizard-actions">
@@ -1589,11 +1594,9 @@ body.focus-open{overflow:hidden}
     </div>
   </div>
 </div>
-<footer class="footer">
-  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.4</span> — an open-source, personalised plan in 3 levels — Basics (~40h), Intermediate (+64h), Advanced (+96h), about 200 hours in total (estimate) — released under the MIT Licence.
-  Version 2.4: availability calendar — tap your available dates, repeat a weekly pattern, switch holiday dates off, and sessions land only on available dates with target-feasibility guidance. Version 2.3 added the simple home with Continue my course at the top, a current-task course view with Previous / What's coming next lists and task stats, Focus mode pauses on exit, and Skip intro / +30s video buttons. Version 2.2 added the premium redesign with iOS-style scroll-wheel pace pickers and a grouped menu. The 19 Swift Basics videos by Swiftful Thinking play inside the site with watched-progress tracking and quiz-gated completion; honest totals first, pace derived from your goal. Videos are streamed by YouTube's official player only after you press play (YouTube may set cookies); nothing is downloaded or rehosted, and ads are never blocked.
-  Sign in with Google and your progress, including video progress, is stored in your own Google Drive app data folder; no server, no analytics, and the site owner cannot see your progress.
-  <a href="privacy.html">Privacy policy</a> · Source: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>
+<footer class="footer hidden" id="siteFooter">
+  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.4</span> · MIT Licence ·
+  <a href="privacy.html">Privacy</a> · <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">GitHub</a>
 </footer>
 </main>
 <script>
@@ -2103,14 +2106,14 @@ var VIDEO_CONCEPTS={
    Advanced = Modules 13-24 (Xcode, UIKit, capstone, interview) */
 var LEVELS=[
  {key:"basics",name:"Basics",modules:[1,2,3,4],
-  blurb:"Swift language fundamentals: the 19 Swift Basics videos, then your first SwiftUI screens, lists and navigation. No Mac needed.",
-  ai:"AI-ready outcome: guided, occasional AI — ask it to explain errors simply and quiz you. Try yourself first; you type every line."},
+  blurb:"Swift fundamentals, then your first SwiftUI screens. No Mac needed.",
+  ai:"AI: guided — try first, type every line."},
  {key:"intermediate",name:"Intermediate",modules:[5,6,7,8,9,10,11,12],
-  blurb:"Real apps: data flow, networking and JSON, MVVM, accessibility, SwiftData, concurrency, testing and Git — plus the Mac decision.",
-  ai:"AI-ready outcome: AI as a regular pair-programmer — prompt for features and tests, then verify everything by running and explaining it."},
+  blurb:"Real apps: networking, MVVM, SwiftData, testing, Git.",
+  ai:"AI: pair-programmer — verify everything."},
  {key:"advanced",name:"Advanced",modules:[13,14,15,16,17,18,19,20,21,22,23,24],
-  blurb:"Professional level: Xcode, UIKit, performance and ARC, a full capstone app, interview theory, take-homes and UK applications.",
-  ai:"AI-ready outcome: AI-assisted pro — architecture, review, audits and mock interviews, with your judgement owning the final code."}
+  blurb:"Xcode, UIKit, capstone app, interviews.",
+  ai:"AI: pro assistant — your judgement owns the code."}
 ];
 function levelIndexForModule(m){
   for(var i=0;i<LEVELS.length;i++) if(LEVELS[i].modules.indexOf(m)!==-1) return i;
@@ -2771,7 +2774,7 @@ SWIFT_BASICS.forEach(function(v){
     task:{kind:"Watch", mins:mins, slots:Math.max(1,Math.ceil(mins/30)),
       device:"Windows / iPad / iPhone",
       title:"Swift Basics #"+v[0]+" — "+v[2].replace(/ \| Swift Basics #\d+$/,""),
-      body:"Watch the full video here in the site, then practise for about 10 minutes: "+v[4],
+      body:"Practice (~10 min): "+v[4],
       video:{n:v[0], id:v[1], title:v[2], secs:v[3], channel:"Swiftful Thinking",
              courseUrl:SWIFT_BASICS_COURSE_URL, concepts:(VIDEO_CONCEPTS[v[0]]||[]).slice()},
       check:{prompt:v[5], correct:v[6], wrongs:v[7], hint:v[8], explanation:v[9]}}});
@@ -3026,15 +3029,13 @@ function videoPanelHTML(item){
         +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
         +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
         +'<span>'+esc(playLabel)+'</span>'
-        +'<small>Video '+fmtClock(vid.secs)+' · opens YouTube/app'
-        +(ytSettings.ytPremium?" · ad-free with your Premium":" · free account may see ads")
-        +' · then confirm below</small></span></a>'
+        +'<small>'+fmtClock(vid.secs)+' · opens YouTube</small></span></a>'
       :'<button type="button" class="video-thumb" data-video-play="'+item.id+'" '
-        +'aria-label="Play '+esc(vid.title)+' inside this site">'
+        +'aria-label="Play '+esc(vid.title)+'">'
         +'<img src="https://i.ytimg.com/vi/'+vid.id+'/hqdefault.jpg" alt="" loading="lazy">'
         +'<span class="video-play"><span class="tri" aria-hidden="true">▶</span>'
         +'<span data-video-play-label>'+esc(playLabel)+'</span>'
-        +'<small>Video '+fmtClock(vid.secs)+' · then ~10 min practice + quick check</small></span>'
+        +'<small>'+fmtClock(vid.secs)+'</small></span>'
         +'</button>')
     +'</div>'
     +'<div class="watch-bar" role="progressbar" aria-label="Watched progress" '
@@ -3042,49 +3043,43 @@ function videoPanelHTML(item){
     +'<i data-video-bar style="width:'+pct+'%"></i></div>'
     +'<div class="video-meta" data-video-meta>'
     +(external
-      ?'Watch mode: <b>Open in YouTube</b> — no automatic tracking here. Watch the full video there, confirm honestly below, then pass '+mandatoryQuestionCount(item)+' mandatory questions. '
-      :'Watched '+pct+'%'+resume
-        +' · Complete at 90% watched + '+mandatoryQuestionCount(item)+' mandatory questions passed. ')
-    +(v.introSkipTo?'Intro skipped to '+fmtClock(v.introSkipTo)+' — watched % counts from there, so the skipped intro does not block the 90% gate. ':'')
-    +'Questions cover only this video\'s concepts: '
-    +esc((vid.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(", "))
-    +'. Clicking play never ticks the task off.</div>'
+      ?'Watch in YouTube, then confirm below.'
+      :'Watched '+pct+'%'+resume+' · Questions unlock at 90%.')
+    +(v.introSkipTo?' Intro skipped to '+fmtClock(v.introSkipTo)+'.':'')
+    +'</div>'
     +'<div class="video-actions">'
     +'<button type="button" class="btn" data-video-check="'+item.id+'" '
     +(watched&&!state.done[item.id]?"":"disabled")+'>'
-    +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Take the check ("+mandatoryQuestionCount(item)+" questions)")+'</button>'+'<button type="button" class="btn secondary" data-video-bonus="'+item.id+'"'+((passed||state.done[item.id])?"":" disabled title=\"Pass the mandatory check first\"")+'>🪙 Bonus questions · earn credits</button>'
+    +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Questions · "+mandatoryQuestionCount(item))+'</button>'
+    +'<button type="button" class="btn secondary" data-video-bonus="'+item.id+'"'
+    +((passed||state.done[item.id])?"":" disabled title=\"Pass the questions first\"")+'>🪙 Bonus</button>'
     +(!external
       ?'<button type="button" class="btn secondary" data-video-skip-intro="'+item.id+'">Skip intro ⏭</button>'
        +'<button type="button" class="btn secondary" data-video-skip30="'+item.id+'">+30s</button>'
       :"")
-    +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
-    +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
-    +'target="_blank" rel="noopener">Watch on YouTube</a>'
     +(!external&&ytSettings.focusMode!=="off"
       ?'<button type="button" class="btn secondary" data-video-focus="'+item.id+'">'
-        +(ytSettings.focusMode==="trial"?"Focus mode (trial)":"Focus mode")+'</button>'
+        +(ytSettings.focusMode==="trial"?"Focus (trial)":"Focus")+'</button>'
       :"")
-    +'<button type="button" class="btn ghost" data-video-fallback="'+item.id+'">Player not loading?</button>'
+    +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
+    +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
+    +'target="_blank" rel="noopener">YouTube</a>'
+    +'<button type="button" class="btn ghost" data-video-fallback="'+item.id+'">Not loading?</button>'
     +'</div>'
     +'<div class="video-fallback'+(external?"":" hidden")+'" data-video-fallback-box>'
-    +(external
-      ?'<b>Watched it in YouTube?</b> Confirm honestly — the topic check still has to be passed before this task counts complete.'
-      :'<b>Can\'t play it here?</b> Watch it on YouTube instead, then confirm honestly — '
-        +'the topic check still has to be passed.')
+    +'<b>Watched it on YouTube?</b> Confirm, then pass the questions.'
     +'<div class="video-actions">'
     +'<button type="button" class="btn secondary"'+(external?"":" disabled")+' data-video-manual="'+item.id+'">I watched the full video</button>'
     +'</div></div>'
+    +'<details class="how"><summary>How it works</summary>'
     +'<p class="video-note">Video by <b>'+esc(vid.channel)+'</b> · '
-    +'<a href="'+vid.courseUrl+'" target="_blank" rel="noopener">Original course page</a>. '
-    +(external
-      ?'This video opens in YouTube/the app; watch progress there is not tracked here, so completion uses your honest confirmation plus the mandatory questions. '
-      :'The player loads from YouTube (privacy-enhanced youtube-nocookie host) only when you press play; '
-        +'YouTube may then set cookies under its own policy. Your watch progress — position, % watched, '
-        +'play/pause/seek counts — is saved on this device and, if signed in, in your own Google Drive. ')
+    +'<a href="'+vid.courseUrl+'" target="_blank" rel="noopener">Course page</a>. '
+    +'YouTube player loads on play and may set cookies or show ads — ads are never blocked. '
     +(ytSettings.ytPremium
-      ?'YouTube Premium is on: stay signed in to that account in this browser and lessons will typically play without ads. '
-      :'Free YouTube account: YouTube may show ads. Ad-free comes only from your own YouTube Premium signed in to this browser — set it up in <b>Menu → YouTube &amp; ads</b>. ')
-    +'Ads, if YouTube shows them, are never blocked.</p>'
+      ?'Premium on: stay signed in here for typically ad-free playback. '
+      :'Ad-free needs your own YouTube Premium signed in here (Menu → YouTube &amp; ads). ')
+    +'Progress saves on this device and, if signed in, your Google Drive. '
+    +'Questions cover only this video.</p></details>'
     +'</div>';
 }
 function refreshVideoPanel(id){
@@ -3099,22 +3094,17 @@ function refreshVideoPanel(id){
   if(wrap) wrap.setAttribute("aria-valuenow",pct);
   var meta=panel.querySelector("[data-video-meta]");
   if(meta) meta.textContent=getSettings().ytWatchMode==="external"
-    ?"Watch mode: Open in YouTube — no automatic tracking here. Watch the full video there, "
-      +"confirm honestly below, then pass "+mandatoryQuestionCount(item)
-      +" mandatory questions. Clicking play never ticks the task off."
+    ?"Watch in YouTube, then confirm below."
     :"Watched "+pct+"%"
       +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"")
-      +" · Complete at 90% watched + "+mandatoryQuestionCount(item)
-        +" mandatory questions passed."
-        +(v.introSkipTo?" Intro skipped to "+fmtClock(v.introSkipTo)
-          +" — watched % counts from there.":"")
-        +" Clicking play never ticks the task off.";
+      +" · Questions unlock at 90%."
+      +(v.introSkipTo?" Intro skipped to "+fmtClock(v.introSkipTo)+".":"");
   var checkBtn=panel.querySelector("[data-video-check]");
   if(checkBtn){
     var passed=!!(state.checks[id]&&state.checks[id].passed);
     checkBtn.disabled=!(videoWatched(id)&&!state.done[id]);
     checkBtn.textContent=state.done[id]?"Completed ✓":passed?"Mark complete ✓"
-      :"Take the check ("+mandatoryQuestionCount(item)+" questions)";
+      :"Questions · "+mandatoryQuestionCount(item);
     var bonusBtn=panel.querySelector("[data-video-bonus]");
     if(bonusBtn) bonusBtn.disabled=!(passed||state.done[id]);
   }
@@ -3332,22 +3322,13 @@ function taskCardHTML(item,nextId,lockedId){
     +esc(t.body)
     +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
     +'<span class="chips">'
-    +(t.video?'<span class="chip module">Basics · Swift Basics #'+t.video.n+' · Swiftful Thinking</span>'
-             :'<span class="chip module">'+esc(levelByKey(item.level).name)+' · Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>')
-    +(t.video?'<span class="chip">Video '+fmtClock(t.video.secs)+' + 10 min practice · ≈'+t.mins+' min</span>'
-             :'<span class="chip">≈30 min</span>')
-    +(t.video?'<span class="chip questions">🎯 '+mandatoryQuestionCount(item)
-      +' mandatory questions after watching</span>'
-      +'<span class="chip concept">Concepts: '
+    +(t.video?'<span class="chip">▶ '+fmtClock(t.video.secs)+'</span>'
+      +'<span class="chip concept">'
       +esc((t.video.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(" · "))
-      +'</span>':"")
-    +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
-    +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
-    +(isNext?'<span class="chip next">▶ Next up — pass its check to tick it off</span>':"")
-    +(isLocked?'<span class="chip locked">🔒 Unlocks after the next task</span>':"")
-    +(t.kind.indexOf("AI")===0?'<span class="chip ai">🤖 '+esc(aiTagFor(item))+'</span>':"")
-    +(passed?'<span class="chip check">✓ Check passed · '+difficultyFor(item.module)+'</span>'
-             :(!done?'<span class="chip">Quick check · '+difficultyFor(item.module)+'</span>':""))
+      +'</span>'
+      :'<span class="chip">Module '+item.module+'</span><span class="chip">≈30 min</span>')
+    +(isLocked?'<span class="chip locked">🔒 Locked</span>':"")
+    +(passed?'<span class="chip check">✓ Check passed</span>':"")
     +'</span></span></button>'
     +(t.video?videoPanelHTML(item):"")
     +(t.kind.indexOf("AI")===0?aiPanelHTML(item):"");
@@ -3450,9 +3431,8 @@ function renderCourse(){
     for(var i=0;i<list.length;i++) if(list[i].id===courseTaskId) selected=list[i];
   }
   var item=selected||d.next;
-  $("courseTitle").textContent=levelByKey(d.settings.goalLevel).name+" course";
-  $("courseStats").innerHTML=esc(d.line)
-    +' <span class="muted">· '+d.done+" of "+list.length+" tasks done</span>";
+  $("courseTitle").textContent="My course";
+  $("courseStats").textContent=d.line;
   $("courseBar").style.width=d.pct+"%";
   $("courseCurrentBtn").classList.toggle("hidden",courseViewingCurrent||!d.next);
   var prevItems=list.slice(0,d.idx), nextItems=list.slice(d.idx+1);
@@ -3460,23 +3440,20 @@ function renderCourse(){
   $("courseNextBtn").textContent="What's coming next ("+nextItems.length+")";
   $("coursePrevList").innerHTML='<div class="course-list">'
     +(prevItems.length?prevItems.map(courseListItemHTML).join("")
-      :'<div class="course-empty">No previous tasks yet — this is your first task. Finished tasks will appear here to revisit any time.</div>')
+      :'<div class="course-empty">No previous tasks yet.</div>')
     +'</div>';
   $("courseNextList").innerHTML='<div class="course-list">'
     +(nextItems.length?nextItems.map(function(it,j){
         return courseListItemHTML(it,d.idx+1+j); }).join("")
-      :'<div class="course-empty">Nothing after this in your current goal — you are on the last task.</div>')
+      :'<div class="course-empty">Last task in your goal.</div>')
     +'</div>';
   applyCourseListVisibility();
   if(!item){
     var goalName=levelByKey(d.settings.goalLevel).name;
     var isLast=d.settings.goalLevel==="advanced";
     box.innerHTML='<div class="course-current"><p class="course-kicker">Goal complete 🎉</p>'
-      +'<h3 style="margin:8px 0">'+esc(goalName)+' finished — achievement saved.</h3>'
-      +'<p class="muted" style="line-height:1.6">'
-      +(isLast?"You finished the whole path. Revisit any task above under Previous tasks."
-              :"Continue to the next level whenever you like, or revisit previous tasks above.")
-      +'</p><div class="row">'
+      +'<h3 style="margin:8px 0">'+esc(goalName)+' finished.</h3>'
+      +'<div class="row">'
       +(isLast?'<button type="button" class="btn" data-course-home="1">Back to home</button>'
               :'<button type="button" class="btn" data-course-next-level="1">Continue to the next level</button>')
       +'</div></div>';
@@ -3490,10 +3467,7 @@ function renderCourse(){
     :'<div class="chips" style="margin:10px 0 2px"><span class="chip concept">Concepts: '
       +esc(WEEKS[item.module-1][5].map(function(c){return c[0];}).join(" · "))+'</span></div>';
   box.innerHTML='<div class="course-current">'
-    +'<p class="course-kicker">'+kind+" · Task "+(itemIdx+1)+" of "+list.length
-    +(sess?' <span class="muted" style="color:var(--muted);font-weight:600">· Your Week '
-      +sess.week+", Day "+sess.day+" · "+fmtDate(sess.date)+"</span>":"")
-    +'</p>'+concepts
+    +'<p class="course-kicker">'+(kind==="Current task"?"":kind+" · ")+"Task "+(itemIdx+1)+" of "+list.length+'</p>'+concepts
     +taskCardHTML(item,d.next?d.next.id:null,null)
     +'</div>';
 }
@@ -3559,7 +3533,7 @@ function aiPromptFor(item){
 }
 function aiPanelHTML(item){
   var a=aiPromptFor(item);
-  return '<div class="ai-panel"><h5>🤖 AI prompt of the task · '+esc(aiTagFor(item))+'</h5>'
+  return '<div class="ai-panel"><h5>🤖 AI prompt · '+esc(aiTagFor(item))+'</h5>'
     +'<div class="small" style="margin-bottom:8px"><b>'+esc(a.rule)+'</b></div>'
     +'<div class="ai-prompt" id="ai-prompt-'+item.id+'">'+esc(a.prompt)+'</div>'
     +'<div class="row" style="margin-top:10px"><button type="button" class="btn secondary" '
@@ -3607,31 +3581,13 @@ function renderLevelCards(){
       +'</article>';
   }).join("");
 }
-function renderCelebration(){
-  var settings=getSettings(), goal=settings.goalLevel;
-  var idx=LEVELS.indexOf(levelByKey(goal));
-  var box=$("celebration");
-  if(idx>=LEVELS.length-1||levelStatus(goal)!=="Complete"
-     ||settings.celebrationDismissed===goal){ box.innerHTML=""; return; }
-  var next=LEVELS[idx+1];
-  box.innerHTML='<div class="celebration"><h2>🎉 '+esc(levelByKey(goal).name)
-    +' complete — achievement saved!</h2>'
-    +'<p>You finished '+esc(levelByKey(goal).name)+' (~'+fmtHours(levelHours(goal))
-    +' of learning). Stop here with pride, or continue to <b>'+esc(next.name)
-    +'</b> (+~'+fmtHours(levelHours(next.key))+', cumulative ~'
-    +fmtHours(goalHours(next.key))+'). Either way, your progress stays saved.</p>'
-    +'<div class="row"><button type="button" class="btn" data-level-go="'+next.key+'">'
-    +'Continue to '+esc(next.name)+'</button>'
-    +'<button type="button" class="btn secondary" data-celebration-stop="'+goal+'">'
-    +'Stop here for now</button></div></div>';
-}
 function goalChoicesHTML(selected){
   return LEVELS.map(function(lv,i){
     var label=i===0?"Basics only":i===1?"Up to Intermediate":"Full path — Advanced";
     return '<button type="button" class="goal-choice'+(selected===lv.key?" active":"")
       +'" data-goal-choice="'+lv.key+'" aria-pressed="'+(selected===lv.key)+'">'
       +'<b>'+esc(label)+' · ~'+fmtHours(goalHours(lv.key))+' total</b>'
-      +esc(lv.blurb)+' '+esc(lv.ai)+' '+tasksUpToLevel(lv.key).length+' tasks.</button>';
+      +esc(lv.blurb)+' '+tasksUpToLevel(lv.key).length+' tasks.</button>';
   }).join("");
 }
 function refreshStats(){
@@ -3653,52 +3609,45 @@ function refreshStats(){
   var pct=goalList.length?Math.round(done/goalList.length*100):0;
   $("stPct").textContent=pct+"%"; $("overallBar").style.width=pct+"%";
   $("stTotalHours").textContent="~"+fmtHours(goalHours(settings.goalLevel));
-  $("stTotalLabel").textContent="total learning time to finish "+levelByKey(settings.goalLevel).name+" (estimate)";
+  $("stTotalLabel").textContent="total estimate";
   $("stTasks").textContent=done+" / "+goalList.length;
-  $("stTasksLabel").textContent="tasks done (goal: "+levelByKey(settings.goalLevel).name+")";
+  $("stTasksLabel").textContent="tasks done";
   $("stHours").textContent=fmtHours(minsDoneIn(goalList)/60);
   $("stPoints").textContent="⭐ "+totalPoints();
   updateWalletUI();
   $("stHoursLeft").textContent=fmtHours((tasksMins(goalList)-minsDoneIn(goalList))/60);
   var curKey=currentLevelKey(), curList=levelTasks(curKey);
   var overallDone=doneIn(ALL_TASKS);
-  $("levelProgressLine").textContent="Current level: "+levelByKey(curKey).name+" — "
-    +doneIn(curList)+" of "+curList.length+" tasks ("+Math.round(doneIn(curList)/curList.length*100)
-    +"%). Overall path: "+overallDone+" of "+ALL_TASKS.length+" tasks, about "
-    +fmtHours(TOTAL_HOURS)+" in total.";
+  $("levelProgressLine").textContent=levelByKey(curKey).name+" · "
+    +doneIn(curList)+" of "+curList.length+" tasks";
   var aiStats=aiTaskStats();
   $("stAI").textContent=aiStats.badge;
-  $("stAILabel").textContent="AI tasks completed: "+aiStats.done+" of "+aiStats.total
-    +" (Basics "+aiStats.byLevel.basics.done+"/"+aiStats.byLevel.basics.total
-    +" · Intermediate "+aiStats.byLevel.intermediate.done+"/"+aiStats.byLevel.intermediate.total
-    +" · Advanced "+aiStats.byLevel.advanced.done+"/"+aiStats.byLevel.advanced.total+")";
-  renderLevelCards(); renderCelebration();
+  $("stAILabel").textContent="AI tasks done · "+aiStats.done+" of "+aiStats.total;
+  renderLevelCards();
   var streak=studyStreak();
   $("stDays").textContent=(state.studyDays||[]).length;
-  $("stDaysLabel").textContent=streak>1?("study days logged · "+streak+"-day streak"):"study days logged";
+  $("stDaysLabel").textContent=streak>1?("study days · "+streak+"-day streak"):"study days";
   var next=nextTaskItem();
   if(next){
     var sess=schedule.taskSession[next.id];
     var leftInSession=sess.tasks.filter(function(t){return !state.done[t.id];}).length;
-    $("nextSessionLine").textContent="Next task: "+next.task.kind+" — "+next.task.title
-      +" · Your Week "+sess.week+", Day "+sess.day+" · "+fmtDate(sess.date)+".";
+    $("nextSessionLine").textContent=next.task.kind+" — "+next.task.title;
     $("continueBtn").textContent=done?"Continue my course":"Start my course";
   }else{
     var goalName=levelByKey(settings.goalLevel).name;
     $("nextSessionLine").textContent=settings.goalLevel==="advanced"
-      ?"Every session finished — the full curriculum is complete."
-      :"Goal complete: "+goalName+" is finished. Continue to the next level whenever you like — or stop here with the achievement saved.";
+      ?"Full path complete 🎉"
+      :goalName+" complete 🎉";
     $("continueBtn").textContent=settings.goalLevel==="advanced"?"Review my course":"Continue to the next level";
   }
   var cs=courseStatsData();
   var csEl=$("continueStats");
-  if(csEl) csEl.innerHTML=esc(cs.line)
-    +' <span class="muted">· '+esc(levelByKey(settings.goalLevel).name)+' goal</span>';
+  if(csEl) csEl.textContent=cs.line;
   var cbEl=$("continueBar"); if(cbEl) cbEl.style.width=cs.pct+"%";
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
 }
-function rerender(){ if(typeof currentView!=="undefined"&&currentView==="course") renderCourse(); else renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); renderShop(); }
+function rerender(){ if(typeof currentView!=="undefined"&&currentView==="course") renderCourse(); else if(typeof currentView!=="undefined"&&currentView==="sessions") renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); renderShop(); }
 
 /* ---------------- Availability controls (Version 2) ---------------- */
 var PRESETS=[
@@ -3714,92 +3663,29 @@ var PRESETS=[
    ============================================================ */
 var ROADMAP=[
   {title:"More ways to spend bonus credits", status:"Planned",
-   detail:"Credits earned from bonus questions already unlock website styles in the Style shop. Future features may add more cosmetic and personalisation options to spend them on — save credits for future features if you like. Credits will never buy a pass, complete a task or skip watching."},
+   detail:"More cosmetic options. Credits never buy a pass."},
   {title:"Optional in-browser AI model for Help me", status:"Considering",
-   detail:"Help me currently answers from the built-in concept knowledge base. An open-source model running in the browser (WebLLM / Transformers.js) could answer free-form questions, but only as an explicit opt-in with a clear download-size warning — it would be a very large download and heavy on phones, so it is not loaded by default."},
+   detail:"Opt-in only, with a download-size warning."},
   {title:"Embedded videos for other courses", status:"Considering",
-   detail:"Swift Basics now plays inside the site with watch tracking. If it works well, the same treatment can roll out to the SwiftUI course and other video lessons — one course at a time."},
+   detail:"Same tracked player for SwiftUI lessons."},
   {title:"Availability calendar", status:"Done in v2.4",
-   detail:"Tap your available dates in My plan or the setup wizard, repeat a weekly pattern, switch specific dates off for holidays, and sessions are placed only on available dates. Reminder times may come later."},
+   detail:"Sessions only on available dates."},
   {title:"Streaks and gentle reminders", status:"Planned",
-   detail:"A study streak, rest-day awareness, and a nudge when a planned study day is about to slip."},
+   detail:"Streaks and a nudge before a study day slips."},
   {title:"More learning tracks", status:"Considering",
-   detail:"The same availability-based planner for other paths, such as Android/Kotlin or web development."},
+   detail:"Same planner for Android or web."},
   {title:"Shareable progress", status:"Considering",
-   detail:"An opt-in public progress page or badge for GitHub and LinkedIn, without exposing notes."}
-];
-var MOTIVATION=[
-  "One small task today keeps {goal} on track — future you says thanks.",
-  "Thirty focused minutes beats a perfect plan. {goalCap} is built one task at a time.",
-  "You don't need a big day, just this next task. Small steps, done often, become a developer.",
-  "Every task you tick is proof you showed up. Keep the chain going — {goal} is getting closer.",
-  "Start with just this one; momentum usually takes care of the rest."
+   detail:"Opt-in progress badge, no notes exposed."}
 ];
 function updateHero(){
-  var s=getSettings(), schedule=buildSchedule(s);
-  var name=prettyName(s.displayName), done=doneCount(), hoursDone=minsDoneIn(ALL_TASKS)/60;
-  var goalList=tasksUpToLevel(s.goalLevel), goalDone=doneIn(goalList);
-  /* Personalised site name everywhere */
+  var s=getSettings();
+  var name=prettyName(s.displayName);
   $("brandName").textContent=flairIcon(activeStylePrefs())+siteTitle();
   document.title=siteTitle();
   var fb=$("footerBrand"); if(fb) fb.textContent=siteTitle();
-  /* Greeting */
   var hour=new Date().getHours();
   var part=hour<12?"Good morning":(hour<18?"Good afternoon":"Good evening");
-  var returning=done>0||(state.studyDays||[]).length>0||!!window.__visitedBefore;
-  if(returning) $("heroTitle").textContent=part+(name?", "+name:"")+" — welcome back.";
-  else $("heroTitle").textContent="Welcome"+(name?", "+name:"")+".";
-  /* Motivation about the actual next task */
-  var next=nextTaskItem();
-  var goal=s.targetDate?("your "+fmtDate(parseKey(s.targetDate))+" target")
-                        :("your "+fmtDate(schedule.finishDate)+" finish");
-  var dayOfYear=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
-  var line=MOTIVATION[dayOfYear%MOTIVATION.length]
-    .replace("{goal}",goal).replace("{goalCap}",goal.charAt(0).toUpperCase()+goal.slice(1));
-  if(next){
-    $("motivationLine").innerHTML="Next up: <b>"+esc(next.task.kind)+": "
-      +esc(next.task.video?next.task.title:WEEKS[next.module-1][4][next.session-1][0])
-      +"</b> ("+(next.task.video?"Basics video":"Module "+next.module)+"), about "
-      +(next.task.video?next.task.mins+" minutes":"30 minutes")+".";
-  }else{
-    $("motivationLine").innerHTML=s.goalLevel==="advanced"
-      ?"<b>You finished the whole path"+(name?", "+esc(name):"")+".</b> "
-        +ALL_TASKS.length+" tasks, about "+fmtHours(TOTAL_HOURS)+" — now go and get that junior iOS role."
-      :"<b>"+esc(levelByKey(s.goalLevel).name)+" complete"+(name?", "+esc(name):"")
-        +" — achievement saved.</b> Continue to the next level below whenever you like.";
-  }
-  /* Plan summary + target countdown */
-  var countdown="";
-  if(s.targetDate){
-    var dleft=daysBetween(todayKey(),s.targetDate);
-    countdown=dleft>0?(" <b>"+dleft+" day"+(dleft===1?"":"s")+" to your target date.</b>")
-      :(dleft===0?" <b>Today is your target date — you've got this.</b>"
-                 :" Your target date has passed — set a fresh one in My plan whenever you're ready.");
-  }
-  $("heroSub").innerHTML="Goal: <b>"+esc(levelByKey(s.goalLevel).name)+"</b> — total learning time "
-    +"<b>~"+fmtHours(goalHours(s.goalLevel))+"</b> (estimate), "+goalList.length+" tasks. At your pace of <b>"
-    +esc(availabilityLabel(s.availability))+" × "+fmtHours(s.hoursPerDay)+" per available day</b> that is "
-    +schedule.totalWeeks+" weeks, "+schedule.sessions.length+" sessions, finishing around "
-    +fmtDate(schedule.finishDate)+"."+countdown
-    +" Built for efficient learning and rapid advancement: employers want AI-ready developers, so AI use grows with you — guided in Basics, pair-programming in Intermediate, pro-level in Advanced."
-    +" Basics and Intermediate need no Mac: Windows for videos, Git and AI tools · iPad Swift Playgrounds · iPhone for testing.";
-  /* Milestones */
-  var pct=goalList.length?goalDone/goalList.length*100:0, milestone="";
-  if(done>=ALL_TASKS.length) milestone="Full path complete — about "+fmtHours(TOTAL_HOURS)+" of learning. Incredible work.";
-  else if(goalDone>=goalList.length) milestone=levelByKey(s.goalLevel).name+" complete — achievement saved. Continue below whenever you're ready.";
-  else if(pct>=75) milestone="Over three-quarters done — "+fmtHours(hoursDone)+" of learning completed. The finish line is in sight.";
-  else if(pct>=50) milestone="Halfway there — "+fmtHours(hoursDone)+" of learning completed. Keep going.";
-  else if(pct>=25) milestone="A quarter of the course done — "+fmtHours(hoursDone)+" of learning completed.";
-  else if(hoursDone>=10) milestone=fmtHours(hoursDone)+" of learning completed — double figures. This is becoming a habit.";
-  else if(done===1) milestone="First task done — every developer started exactly here.";
-  else if(done>1) milestone=fmtHours(hoursDone)+" of learning completed so far. It all counts.";
-  var mEl=$("milestoneLine");
-  mEl.textContent=milestone; mEl.classList.toggle("hidden",!milestone);
-  /* Gentle personalise prompt for existing users without a profile */
-  var hasProfile=!!(s.displayName||s.targetDate||s.durationWeeks);
-  var existingUser=done>0||!!s.settingsUpdatedAt;
-  $("personalisePrompt").classList.toggle("hidden",
-    !(existingUser&&!hasProfile&&!s.profileSetupDone&&!s.profilePromptDismissed));
+  $("heroTitle").textContent=part+(name?", "+name:"")+".";
 }
 
 /* ---------------- Availability calendar UI ---------------- */
@@ -3861,11 +3747,11 @@ function calendarHTML(ctx,avail,startDate,cursor){
       +(isExc?" (holiday exception)":"")+'">'+d+'</button>';
   }
   html+='</div>'
-    +'<div class="cal-repeat"><div class="grow"><b>Repeat this weekly pattern</b>'
+    +'<div class="cal-repeat"><div class="grow"><b>Repeat weekly</b>'
     +'<p class="small muted" style="margin:4px 0 0">'
     +(avail.repeatWeekly
-      ?"Your pattern ("+esc(availabilityLabel(avail))+") repeats every week. Tap a specific date to switch it off for a holiday, or tap a rest day to add a one-off session."
-      :"Only the exact dates you tap count. Turn repeat on to make a weekly pattern instead.")
+      ?esc(availabilityLabel(avail))+" weekly. Tap a date off/on."
+      :"Only tapped dates count.")
     +'</p></div>'
     +'<button type="button" class="switch'+(avail.repeatWeekly?" on":"")
     +'" data-cal-repeat="1" data-cal-ctx="'+ctx+'" role="switch" aria-checked="'
@@ -3876,7 +3762,7 @@ function calendarHTML(ctx,avail,startDate,cursor){
       +(avail.exceptions.length===1?"":"s"):"")
     +((avail.extraDates||[]).length&&avail.repeatWeekly?" · "+avail.extraDates.length
       +" one-off extra"+(avail.extraDates.length===1?"":"s"):"")
-    +' · highlighted dates are study days.</p></div>';
+    +'</p></div>';
   return html;
 }
 function renderPlanCalendar(){
@@ -3991,12 +3877,9 @@ document.addEventListener("click",function(ev){
 });
 function nextSessionsHTML(settings){
   var next=nextSessionDates(settings,7);
-  if(!next.length) return "<b>Next sessions:</b> all sessions complete 🎉";
-  return "<b>Your next "+next.length+" session"+(next.length===1?"":"s")+":</b> "
-    +next.map(function(sess){
-      return esc(fmtDate(sess.date))+" ("+fmtHours(sess.hours)+")";
-    }).join(" · ")
-    +". Sessions skip every date you marked unavailable.";
+  if(!next.length) return "<b>Next sessions:</b> complete 🎉";
+  return "<b>Next sessions:</b> "
+    +next.map(function(sess){ return esc(fmtDate(sess.date)); }).join(" · ");
 }
 function syncAvailabilityUI(){
   var s=getSettings(), schedule=buildSchedule(s);
@@ -4019,9 +3902,7 @@ function syncAvailabilityUI(){
   if(document.activeElement!==$("startDate")) $("startDate").value=s.startDate;
   /* v2.1 profile controls */
   if(document.activeElement!==$("nameInput")) $("nameInput").value=s.displayName;
-  $("namePreview").textContent=s.displayName
-    ? "Your site is now called “"+siteTitle()+"”, and we'll greet you as "+prettyName(s.displayName)+"."
-    : "Add your name and this becomes “Your name's Study Plan”.";
+  $("namePreview").textContent=s.displayName?siteTitle():"Optional.";
   if(document.activeElement!==$("targetDate")) $("targetDate").value=s.targetDate;
   var durWeeks=s.durationWeeks||schedule.totalWeeks;
   Array.prototype.forEach.call(document.querySelectorAll("[data-dur-unit]"),function(b){
@@ -4041,66 +3922,45 @@ function syncAvailabilityUI(){
   if(s.targetDate){
     var diff=daysBetween(finishKey,s.targetDate);
     targetLine=diff>=0
-      ? " At your current pace you'd finish <b>"+fmtDate(schedule.finishDate)+"</b> — "
-        +(diff===0?"right on your target date.":diff+" day"+(diff===1?"":"s")+" before your target. On track.")
-      : " At your current pace you'd finish <b>"+fmtDate(schedule.finishDate)+"</b> — "
-        +Math.abs(diff)+" day"+(diff===-1?"":"s")+" after your target. Add a study day, longer sessions, or a later target to close the gap.";
+      ? " Finish <b>"+fmtDate(schedule.finishDate)+"</b> — on track."
+      : " Finish <b>"+fmtDate(schedule.finishDate)+"</b> — after target. Add days/hours or move it.";
   }
   var need=neededHoursPerDay(s);
-  $("durReadout").innerHTML="Total learning time for "+esc(levelByKey(s.goalLevel).name)+": <b>~"
-    +fmtHours(goalHours(s.goalLevel))+"</b> (estimate). To cover it in <b>"+fmtDuration(durWeeks,s.durationUnit)
-    +"</b> you need about <b>"+fmtHours(Math.round(req*2)/2)+" a week</b> — that's roughly <b>"
-    +fmtHours(suggestedHours(Math.max(1,effDays),durWeeks))+" per available day</b> on your calendar ("
-    +esc(availabilityLabel(s.availability))+")."
-    +(need?" To finish by <b>"+fmtDate(parseKey(s.targetDate))+"</b> you have <b>"
-      +need.days+" available day"+(need.days===1?"":"s")+"</b>, so you need about <b>"
-      +fmtHours(need.hours)+" per available day</b>.":"")
+  $("durReadout").innerHTML="<b>~"+fmtHours(goalHours(s.goalLevel))+"</b> total · need <b>"
+    +fmtHours(Math.round(req*2)/2)+"/week</b> (~"
+    +fmtHours(suggestedHours(Math.max(1,effDays),durWeeks))+"/available day)."
+    +(need?" Target needs <b>"+fmtHours(need.hours)+"/day</b> over "+need.days+" days.":"")
     +targetLine;
   $("avHoursWeek").textContent=fmtHours(hpw);
   $("avWeeks").textContent=schedule.totalWeeks;
   $("avSessions").textContent=schedule.sessions.length;
   $("avFinish").textContent=schedule.finishDate?fmtDate(schedule.finishDate):"—";
   $("nextSessions").innerHTML=nextSessionsHTML(s);
-  $("availSummary").innerHTML="On your calendar (<b>"+esc(availabilityLabel(s.availability))
-    +"</b>) at <b>"+fmtHours(s.hoursPerDay)+" per available day</b> (about "
-    +fmtHours(hpw)+" a week) you cover the full curriculum — "
-    +"<b>"+tasksUpToLevel(s.goalLevel).length+" tasks, ~"+fmtHours(goalHours(s.goalLevel))
-    +"</b> to finish "+esc(levelByKey(s.goalLevel).name)+" — in <b>"+schedule.totalWeeks+" weeks</b> ("
-    +schedule.sessions.length+" study sessions), with the last session around <b>"+fmtDate(schedule.finishDate)
-    +"</b> if you start "+fmtDate(addDays(s.startDate,0))+" and keep the pace. "
-    +(schedule.projectedFrom!=null
-      ?"Your chosen dates run out before the course ends, so later sessions are projected on the same weekdays — add more dates or turn on repeat to make them real. ":"")
-    +"Changing your calendar never loses completed tasks, quizzes or notes.";
+  $("availSummary").innerHTML="<b>"+esc(availabilityLabel(s.availability))+" × "
+    +fmtHours(s.hoursPerDay)+"/day</b> · "+tasksUpToLevel(s.goalLevel).length+" tasks · ~"
+    +fmtHours(goalHours(s.goalLevel))+" · <b>"+schedule.totalWeeks+" weeks</b> · finish <b>"
+    +fmtDate(schedule.finishDate)+"</b>."
+    +(schedule.projectedFrom!=null?" Later sessions projected — add dates or repeat weekly.":"");
   var warn=$("availWarn");
   var reqHpw=s.durationWeeks?requiredHpw(s.durationWeeks):0;
   if(effDays===0){
     warn.className="banner";
-    warn.innerHTML="<b>No available days chosen.</b> Tap dates on the calendar above "
-      +"(or Weekdays / Weekends / Every day) and your plan will be placed on those dates.";
+    warn.innerHTML="<b>No available days.</b> Tap dates above.";
   }else if(s.targetDate&&schedule.finishDate&&daysBetween(dateKeyOf(schedule.finishDate),s.targetDate)<0){
     warn.className="banner";
-    warn.innerHTML="<b>Your target date isn't reachable at "+fmtHours(s.hoursPerDay)
-      +" per available day</b> — you'd finish "+fmtDate(schedule.finishDate)+", after your "
-      +fmtDate(parseKey(s.targetDate))+" target."
-      +(need?" You'd need about <b>"+fmtHours(need.hours)+" per available day</b> over your "
-        +need.days+" available days":"")
-      +", or add more available days on the calendar, or move the target date.";
+    warn.innerHTML="<b>Target not reachable</b> at "+fmtHours(s.hoursPerDay)+"/day — finish "
+      +fmtDate(schedule.finishDate)+"."
+      +(need?" Need <b>"+fmtHours(need.hours)+"/day</b>,":"")
+      +" add days, or move the target.";
   }else if(s.durationWeeks&&(reqHpw>35||reqHpw/Math.max(1,effDays)>8)){
     warn.className="banner";
-    warn.innerHTML="<b>That timeline needs about "+fmtHours(Math.round(reqHpw*2)/2)+" a week"
-      +(reqHpw/Math.max(1,effDays)>8?" — more than 8 hours on each available day":"")
-      +".</b> That's a lot to sustain. Consider more study days, or slide to a longer duration — "
-      +"you can still continue at this pace if you really want the sprint.";
+    warn.innerHTML="<b>Needs ~"+fmtHours(Math.round(reqHpw*2)/2)+"/week.</b> Add days or take longer.";
   }else if(hpw>25){
     warn.className="banner";
-    warn.innerHTML="<b>That's an intensive pace ("+fmtHours(hpw)+" a week).</b> It can work for a short "
-      +"sprint, but protect your sleep, take real breaks between tasks, and consider a rest day — "
-      +"consistency and recall beat raw speed when interview time comes.";
+    warn.innerHTML="<b>Intensive pace ("+fmtHours(hpw)+"/week).</b> Protect sleep and breaks.";
   }else if(schedule.totalWeeks>40){
     warn.className="banner";
-    warn.innerHTML="<b>That's a gentle pace — about "+schedule.totalWeeks+" weeks.</b> Perfectly fine: "
-      +"short, regular sessions build strong habits. Protect your study days, tick tasks as you go, and "
-      +"revisit earlier modules now and then so the early topics stay fresh.";
+    warn.innerHTML="<b>Gentle pace — "+schedule.totalWeeks+" weeks.</b> Short, regular sessions work.";
   }else{
     warn.className="banner hidden";
     warn.innerHTML="";
@@ -4213,11 +4073,6 @@ function updateSettings(patch){
   });
   $("redoWizardBtn").addEventListener("click",function(){ openWizard(); });
   $("backHomeBtn").addEventListener("click",function(){ showView("home"); });
-  $("goPlanBtn").addEventListener("click",function(){ showView("plan"); });
-  $("personaliseBtn").addEventListener("click",function(){ openWizard(); });
-  $("personaliseDismiss").addEventListener("click",function(){
-    updateSettings({profilePromptDismissed:true});
-  });
   /* Anchor a start date for existing users (default 4 x 2, unchanged plan).
      settingsUpdatedAt stays empty so real settings from another device win
      the sync merge over this untouched default. */
@@ -4297,11 +4152,8 @@ function wizardRender(){
       :Math.min(104,Math.max(1,Math.round(d.durationWeeks)));
   $("wDurValue").textContent=fmtDuration(d.durationWeeks,d.durationUnit);
   $("wDurFinish").textContent=expectedFinishLabel(d.startDate,d.durationWeeks);
-  $("wDurReadout").innerHTML="Total learning time for "+esc(levelByKey(d.goalLevel).name)
-    +": <b>~"+fmtHours(goalHours(d.goalLevel))+"</b> (estimate). Covering it in <b>"
-    +fmtDuration(d.durationWeeks,d.durationUnit)
-    +"</b> needs about <b>"+fmtHours(Math.round(requiredHpw(d.durationWeeks,d.goalLevel)*2)/2)+" a week</b>."
-    +(d.targetDate&&!d.targetSkipped?" That lands on your target date.":"");
+  $("wDurReadout").innerHTML="<b>~"+fmtHours(goalHours(d.goalLevel))+"</b> total · need <b>"
+    +fmtHours(Math.round(requiredHpw(d.durationWeeks,d.goalLevel)*2)/2)+"/week</b>.";
   /* Rhythm step */
   Array.prototype.forEach.call(document.querySelectorAll("[data-wdays]"),function(b){
     var active=Number(b.getAttribute("data-wdays"))===d.daysPerWeek;
@@ -4322,48 +4174,37 @@ function wizardRender(){
   var actualWeeks=wSchedule.totalWeeks;
   var needW=neededHoursPerDay(wizardSettings(d));
   $("wRhythmReadout").innerHTML="<b>"+esc(availabilityLabel(d.availability))+" × "
-    +fmtHours(d.hoursPerDay)+" per available day</b> = about "+fmtHours(hpw)
-    +" a week → <b>"+wSchedule.sessions.length+" sessions</b> over about <b>"+actualWeeks
-    +" weeks</b>, last session <b>"+fmtDate(wSchedule.finishDate)+"</b>."
-    +(needW?" To hit your target you have <b>"+needW.days+" available days</b>, needing about <b>"
-      +fmtHours(needW.hours)+" per available day</b>.":"")
+    +fmtHours(d.hoursPerDay)+"/day</b> · "+wSchedule.sessions.length+" sessions · "
+    +actualWeeks+" weeks · finish <b>"+fmtDate(wSchedule.finishDate)+"</b>."
+    +(needW?" Target needs <b>"+fmtHours(needW.hours)+"/day</b>.":"")
     +"<br>"+nextSessionsHTML(wizardSettings(d));
   var req=requiredHpw(d.durationWeeks,d.goalLevel), warn=$("wWarn");
   if(effDaysW===0){
     warn.className="banner";
-    warn.innerHTML="<b>No available days chosen.</b> Tap dates on the calendar above, or Weekdays / Weekends / Every day.";
+    warn.innerHTML="<b>No available days.</b> Tap dates above.";
   }else if(d.targetDate&&!d.targetSkipped&&wSchedule.finishDate
       &&daysBetween(dateKeyOf(wSchedule.finishDate),d.targetDate)<0){
     warn.className="banner";
-    warn.innerHTML="<b>That target isn't reachable at "+fmtHours(d.hoursPerDay)
-      +" per available day</b> — you'd finish "+fmtDate(wSchedule.finishDate)+". "
-      +(needW?"You'd need about <b>"+fmtHours(needW.hours)+" per available day</b>, or ":"")
-      +"add more available days, or pick a later target.";
+    warn.innerHTML="<b>Target not reachable</b> — finish "+fmtDate(wSchedule.finishDate)+". "
+      +(needW?"Need <b>"+fmtHours(needW.hours)+"/day</b>, ":"")
+      +"add days, or move the target.";
   }else if(req>35||req/Math.max(1,effDaysW)>8){
     warn.className="banner";
-    warn.innerHTML="<b>Heads up:</b> hitting "+fmtDuration(d.durationWeeks,d.durationUnit)
-      +" needs about "+fmtHours(Math.round(req*2)/2)+" a week"
-      +(req/Math.max(1,effDaysW)>8?" — over 8 hours on each available day":"")
-      +". More study days or a longer timeline would be kinder, but you can continue if you want the sprint.";
+    warn.innerHTML="<b>Needs ~"+fmtHours(Math.round(req*2)/2)+"/week.</b> Add days or take longer.";
   }else if(hpw>25){
     warn.className="banner";
-    warn.innerHTML="<b>That's an intensive pace ("+fmtHours(hpw)+" a week).</b> Protect your sleep and take real breaks — consistency beats raw speed.";
+    warn.innerHTML="<b>Intensive pace ("+fmtHours(hpw)+"/week).</b> Protect sleep and breaks.";
   }else{ warn.className="banner hidden"; warn.innerHTML=""; }
   /* Summary step */
   var name=prettyName(d.displayName);
   $("wSummaryTitle").textContent=name?("You're all set, "+name):"You're all set";
   $("wSummary").innerHTML=
     (name?"<b>"+esc(possessive(name))+" Study Plan</b><br>":"<b>Swift Study Plan</b><br>")
-    +"Goal: <b>"+esc(levelByKey(d.goalLevel).name)+"</b><br>"
-    +"Total learning time: <b>~"+fmtHours(goalHours(d.goalLevel))+" hours</b> (estimate)<br>"
-    +esc(levelByKey(d.goalLevel).ai)+"<br>"
-    +"Availability: <b>"+esc(availabilityLabel(d.availability))+" × "+fmtHours(d.hoursPerDay)
-    +" per available day</b> (about "+fmtHours(hpw)+" a week)<br>"
-    +"Timeline: <b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b> · Expected finish: <b>"
-    +fmtDate(buildSchedule(wizardSettings(d)).finishDate)+"</b>"
-    +(d.targetDate&&!d.targetSkipped?" (your target date)":"")
-    +"<br>"+tasksUpToLevel(d.goalLevel).length+" tasks to your goal · full path "
-    +ALL_TASKS.length+" tasks, ~"+fmtHours(TOTAL_HOURS)+" · quizzes and notes along the way";
+    +"Goal: <b>"+esc(levelByKey(d.goalLevel).name)+"</b> · ~"+fmtHours(goalHours(d.goalLevel))
+    +" · "+tasksUpToLevel(d.goalLevel).length+" tasks<br>"
+    +"<b>"+esc(availabilityLabel(d.availability))+" × "+fmtHours(d.hoursPerDay)+"/day</b><br>"
+    +"<b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b> · Expected finish: <b>"
+    +fmtDate(buildSchedule(wizardSettings(d)).finishDate)+"</b>";
 }
 function openWizard(){
   wizardInitDraft(); wizardStep=0;
@@ -4399,8 +4240,7 @@ function wizardNextStep(){
     var v=$("wTarget").value;
     if(v&&daysBetween(todayKey(),v)<7){
       var msg=$("wTargetMsg");
-      msg.textContent="That date is very soon for ~"+fmtHours(goalHours(d.goalLevel))
-        +" of learning — pick a date at least a week away, or skip and choose a duration next.";
+      msg.textContent="Pick a date at least a week away, or skip.";
       msg.className="msg show err"; return;
     }
     $("wTargetMsg").className="msg";
@@ -5000,19 +4840,15 @@ function shopMessage(text,kind){
 function buyStyle(cat,id){
   var item=styleItem(cat,id); if(!item) return;
   if(ownsStyle(cat,id)){ setActiveStyle(cat,id);
-    shopMessage(item.name+" is now in use — switching owned styles is always free.","ok"); return; }
+    shopMessage(item.name+" applied.","ok"); return; }
   var bal=creditBalance();
   if(bal<item.price){
-    shopMessage("Not enough credits yet: "+item.name+" costs 🪙 "+item.price
-      +" and you have 🪙 "+bal+" — you need "+(item.price-bal)+" more. "
-      +"Earn them with bonus questions: pass a video check, tap “Bonus questions”, "
-      +"1 correct bonus answer = 1 credit.","err");
+    shopMessage("Need 🪙 "+(item.price-bal)+" more. Earn with Bonus questions.","err");
     return;
   }
   addCreditTx(-item.price,"Unlocked "+item.name,cat+":"+id);
   setActiveStyle(cat,id);
-  shopMessage("Unlocked and applied: "+item.name+" for 🪙 "+item.price
-    +". It is yours forever — switch back any time for free. Balance: 🪙 "+creditBalance()+".","ok");
+  shopMessage("Unlocked: "+item.name+" · Balance 🪙 "+creditBalance(),"ok");
 }
 function previewStyle(cat,id){
   var item=styleItem(cat,id); if(!item) return;
@@ -5134,26 +4970,19 @@ function renderCheckQuestion(){
     $("checkStepLabel").textContent="Mandatory question "+(c.qi+1)+" of "+c.questions.length
       +" · "+(q.conceptName||"")+" · "+q.type;
     $("checkTitle").textContent=c.questions.length+" questions — Swift Basics #"+c.item.task.video.n;
-    $("checkTaskLine").textContent="Basics · Swift Basics #"+c.item.task.video.n+" · watched ✓ · "
-      +"Every question is about this video's concepts only: "
-      +(c.item.task.video.concepts||[]).map(function(cid){return CONCEPTS[cid][0];}).join(", ")
-      +". Score 50% or more (first-try answers) to complete. Wrong answers give a hint, then the reason — no penalty for trying.";
+    $("checkTaskLine").textContent="This video only · 50%+ to complete.";
     $("checkCancel").textContent="Not yet";
   }else if(c.mode==="bonus"){
     $("checkStepLabel").textContent="Bonus round · question "+(c.bonusIndex+1)
       +" · "+(q.conceptName||"")+" · "+q.type
       +" · 🪙 "+c.bonusCredits+" credits earned this round";
-    $("checkTitle").textContent="🪙 Bonus round — as many as you want";
-    $("checkTaskLine").textContent="Optional bonus questions on this video's concepts only. "
-      +"1 correct bonus answer = 1 ⭐ point and 1 🪙 credit to spend in the Style shop. "
-      +"Your balance: 🪙 "+creditBalance()
-      +". Stop any time — bonus never blocks your progress.";
+    $("checkTitle").textContent="🪙 Bonus round";
+    $("checkTaskLine").textContent="1 correct = 1 🪙 · Balance 🪙 "+creditBalance()+" · Stop any time.";
     $("checkCancel").textContent="Stop bonus round";
   }else{
     $("checkStepLabel").textContent="Quick check · question "+(c.qi+1)+" of "+c.questions.length+" · "+q.type;
     $("checkTitle").textContent=c.item.task.kind+" check";
-    $("checkTaskLine").textContent="Module "+c.item.module+" · "+WEEKS[c.item.module-1][0]
-      +" — pass this to tick off “"+c.item.task.title+"”. Wrong answers just give you a hint; no penalty.";
+    $("checkTaskLine").textContent="Module "+c.item.module+" · Pass to complete.";
     $("checkCancel").textContent="Not yet";
   }
   $("checkDiff").textContent=difficultyFor(c.item.module);
@@ -5268,7 +5097,7 @@ function showCheckResults(){
   var r=c.results, name=prettyName(getSettings().displayName);
   $("checkStepLabel").textContent="Your score · Swift Basics #"+item.task.video.n;
   $("checkTitle").textContent=r.passed?"Check passed 🎉":"Keep going — retake when ready";
-  $("checkTaskLine").textContent="Mandatory questions for “"+item.task.title+"” — this video's concepts only.";
+  $("checkTaskLine").textContent="This video only.";
   $("checkPrompt").classList.add("hidden"); $("checkCode").classList.add("hidden");
   $("checkOpts").classList.add("hidden"); $("checkOpts").innerHTML="";
   $("checkFeedback").className="check-feedback"; $("checkFeedback").innerHTML="";
@@ -5870,8 +5699,7 @@ document.addEventListener("click",function(ev){
       var panel=$("video-panel-"+id);
       if(panel){ panel.scrollIntoView({behavior:"smooth",block:"center"});
         var meta=panel.querySelector("[data-video-meta]");
-        if(meta) meta.textContent="Watch at least 90% of the video first (currently "
-          +Math.floor(watchedPct(id))+"%), then take the check. Clicking never ticks it off.";
+        if(meta) meta.textContent="Watched "+Math.floor(watchedPct(id))+"% · Questions unlock at 90%.";
         var pb=panel.querySelector("[data-video-play]");
         if(pb) pb.focus();
       }
@@ -5909,11 +5737,11 @@ $("continueBtn").addEventListener("click",function(){
 });
 var currentView="home", viewScroll={};
 function showView(which){
-  if(["home","course","plan","sync","future","recap","help","shop","developer"].indexOf(which)===-1) which="home";
+  if(["home","course","sessions","stats","plan","sync","future","recap","help","shop","developer"].indexOf(which)===-1) which="home";
   if(which!=="shop"&&typeof cancelStylePreview==="function") cancelStylePreview();
   viewScroll[currentView]=window.scrollY||0;
   currentView=which;
-  ["home","course","plan","sync","future","recap","help","shop","developer"].forEach(function(v){
+  ["home","course","sessions","stats","plan","sync","future","recap","help","shop","developer"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden",v!==which);
     var tab=$("tab-"+v); if(tab) tab.setAttribute("aria-selected",v===which);
   });
@@ -5923,11 +5751,13 @@ function showView(which){
        panel ids are never duplicated with the weeks list. */
     var cc=$("courseCurrent"); if(cc&&cc.innerHTML){ destroyActivePlayer(true); cc.innerHTML=""; }
   }
-  if(which==="home"&&!$("weeks").innerHTML){ renderWeeks(); refreshStats(); }
+  if(which==="sessions"){ renderWeeks(); refreshStats(); }
+  if(which==="home"||which==="stats"){ refreshStats(); updateHero(); }
   if(which==="recap") renderRecap();
   if(which==="shop") renderShop();
   if(which==="help") renderChat();
-  $("helpFab").classList.toggle("hidden",which==="help");
+  $("helpFab").classList.toggle("hidden",which==="help"||which==="home"||which==="course");
+  var foot=$("siteFooter"); if(foot) foot.classList.toggle("hidden",which==="home"||which==="course");
   $("menuPanel").classList.remove("open");
   $("menuBtn").setAttribute("aria-expanded","false");
   window.scrollTo({top:viewScroll[which]||0});
@@ -6953,22 +6783,16 @@ initGoogle();
     var fBtn=$("focusModeBtn"), fStatus=$("focusStatus");
     if(fBtn) fBtn.textContent=s.focusMode==="off"?"Enable focus mode (trial)":"Turn off";
     if(fStatus) fStatus.innerHTML=s.focusMode==="off"
-      ?"Focus mode is <b>off</b> — videos play inline. Re-enable the trial any time."
+      ?"Off — videos play inline."
       :s.focusMode==="on"
-        ?"Focus mode is <b>on</b> — clicking a video opens it large on a near-black background. Exit with ✕, Escape, clicking outside, or Back."
-        :"Focus mode <b>trial</b> — clicking a video opens it large on a near-black background with everything else hidden. After your first exit we'll ask if you want to keep it.";
+        ?"On — video opens large. Exit: ✕, Escape, outside, Back."
+        :"Trial — video opens large. Keep it if you like it.";
     var status=$("ytStatus");
     if(status){
-      status.innerHTML=s.ytPremium
-        ?"<b>YouTube Premium is on.</b> Stay signed in to that same account in this browser and embedded lessons will typically play without ads. "
-          +(s.ytWatchMode==="external"
-            ?"Watch mode: <b>Open in YouTube</b> — videos open in YouTube/the app (ad-free with Premium), then you confirm here and take the questions."
-            :"Watch mode: <b>Embedded player</b> — watch here with automatic progress tracking.")
-        :"<b>Free YouTube account.</b> YouTube may show ads before or during lessons — this site never blocks them. "
-          +"If you have YouTube Premium, sign in to that account in this browser, then turn the toggle on. "
-          +(s.ytWatchMode==="external"
-            ?"Watch mode: <b>Open in YouTube</b> — videos open in YouTube/the app, then you confirm here and take the questions."
-            :"Watch mode: <b>Embedded player</b> — watch here with automatic progress tracking.");
+      status.innerHTML=(s.ytPremium
+        ?"<b>Premium on.</b> Stay signed in here — typically ad-free."
+        :"<b>Free account.</b> YouTube may show ads; never blocked here.")
+        +" Mode: <b>"+(s.ytWatchMode==="external"?"Open in YouTube":"Embedded player")+"</b>.";
     }
   }
   var ytToggle=$("ytPremiumToggle");
@@ -7110,7 +6934,7 @@ initGoogle();
     var s=getSettings(); s.focusMode=mode; s.settingsUpdatedAt=nowISO();
     state.settings=s; touch(); syncYtUI();
     Array.prototype.forEach.call(document.querySelectorAll("[data-video-focus]"),function(b){
-      b.textContent=mode==="trial"?"Focus mode (trial)":"Focus mode";
+      b.textContent=mode==="trial"?"Focus (trial)":"Focus";
       b.classList.toggle("hidden",mode==="off");
     });
   }
