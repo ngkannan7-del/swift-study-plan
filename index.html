@@ -171,50 +171,165 @@ select,input[type=date]{width:100%;padding:12px 14px;border:1px solid var(--line
 .connected-line{font-size:1.1rem;font-weight:800;color:var(--good)}
 details.card summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:6px 0;list-style-position:outside}
 details.card summary:hover{color:var(--accent)}
+/* ---- v2.1: menu, wizard, duration slider, welcome hero ---- */
+.menu-panel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto;order:2}
+.signin-btn{order:3}.menu-btn{order:4}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 16px;font-weight:800;color:var(--ink)}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;font-size:.92rem}
+.nav-link:hover{border-color:var(--accent);color:var(--accent)}
+.greeting{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.motivation{font-size:1.08rem;line-height:1.6;max-width:44rem;margin:0 0 8px}
+.motivation b{color:var(--accent)}
+.plan-line{color:var(--muted);line-height:1.55;max-width:44rem;margin:0 0 18px}
+.milestone{display:inline-block;background:var(--good-soft);color:var(--good);font-weight:800;
+  border-radius:999px;padding:6px 14px;margin:0 0 14px;font-size:.9rem}
+.prompt-card{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:16px 0;line-height:1.5}
+.prompt-card .grow{flex:1;min-width:220px}
+.seg-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.seg-toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:10px 20px;min-height:44px}
+.seg-toggle button.active{background:var(--accent);color:var(--accent-ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
+.dur-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.dur-value{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.dur-readout{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.6;margin:8px 0 4px}
+.wizard-overlay{position:fixed;inset:0;z-index:60;background:rgba(10,14,22,.62);display:flex;
+  align-items:flex-start;justify-content:center;overflow-y:auto;
+  padding:24px 14px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.wizard-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+  width:100%;max-width:560px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.wizard-card h2{margin:6px 0 8px;font-size:1.45rem;line-height:1.25}
+.wizard-top{display:flex;align-items:center;gap:10px}
+.wizard-step-label{font-weight:800;color:var(--accent);font-size:.85rem}
+.wizard-close{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:999px;width:44px;height:44px;font-size:1.1rem;font-weight:800}
+.wizard-dots{display:flex;gap:6px;margin:14px 0 4px}
+.wizard-dots i{height:6px;flex:1;border-radius:999px;background:var(--chip)}
+.wizard-dots i.on{background:var(--accent)}
+.wizard-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.wizard-actions .spacer{flex:1}
+.wizard-summary{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.7}
+/* ---- task checks + bonus ---- */
+.task.next-up{border:2px solid var(--accent);border-radius:12px;padding-left:10px;padding-right:10px;background:var(--accent-soft)}
+.task.locked-next{opacity:.72}
+.chip.next{background:var(--accent);color:var(--accent-ink)}
+.chip.locked{background:var(--warn-soft);color:var(--warn)}
+.chip.check{background:var(--good-soft);color:var(--good)}
+.bonus-card{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:16px;margin:14px 0;line-height:1.55}
+.bonus-card h4{margin:0 0 6px}
+.bonus-card.done{border-style:solid;border-color:var(--good);background:var(--good-soft)}
+.check-code{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.55;
+  white-space:pre-wrap;word-break:break-word;margin:12px 0}
+.diff-chip{display:inline-block;background:var(--chip);color:var(--ink);font-weight:800;border-radius:999px;
+  padding:3px 11px;font-size:.76rem;vertical-align:middle}
+.check-feedback{border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.6;display:none}
+.check-feedback.show{display:block}
+.check-feedback.hint{background:var(--warn-soft)}
+.check-feedback.good{background:var(--good-soft)}
+.opt:disabled{cursor:default;opacity:.85}
+@media(max-width:900px){
+  .menu-btn{display:inline-block}
+  .signin-btn{order:2}.menu-btn{order:3}
+  .menu-panel{display:none;width:100%;flex-direction:column;align-items:stretch;margin-left:0;order:5;
+    padding:10px 0 4px;border-top:1px solid var(--line)}
+  .menu-panel.open{display:flex}
+  .menu-panel .tabs{flex-direction:column;align-items:stretch}
+  .menu-panel .tab,.menu-panel .nav-link{justify-content:flex-start;text-align:left}
+  .menu-panel .status{margin-left:0;text-align:center}
+  .menu-panel .theme-toggle{align-self:flex-start}
+  .brand{flex:1;min-width:0}
+}
 @media(max-width:720px){.grid2{grid-template-columns:1fr}.status{margin-left:0}.avail-grid{grid-template-columns:1fr}
-  .tab{padding:8px 12px}.theme-toggle button{padding:8px 9px}}
+  .tab{padding:8px 12px}.theme-toggle button{padding:8px 9px}
+  .wizard-card{padding:20px 16px}.wizard-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-  <div class="brand">Swift <span>Study Plan</span> <span class="v2badge">v2</span></div>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button class="tab" id="tab-plan" role="tab" aria-selected="true">Study plan</button>
-    <button class="tab" id="tab-sync" role="tab" aria-selected="false">Cloud sync</button>
-    <button class="tab" id="tab-avail" type="button">My availability</button>
-  </nav>
-  <div class="theme-toggle" role="group" aria-label="Theme">
-    <button type="button" data-theme-choice-btn="light" aria-pressed="false">Light</button>
-    <button type="button" data-theme-choice-btn="system" aria-pressed="false">System</button>
-    <button type="button" data-theme-choice-btn="dark" aria-pressed="false">Dark</button>
-  </div>
+  <div class="brand"><span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.1</span></div>
   <button class="tab signin-btn" id="headerSignInBtn" type="button">Sign in</button>
-  <div class="status" id="syncStatus">Checking sync…</div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
+  <div class="menu-panel" id="menuPanel">
+    <nav class="tabs" role="tablist" aria-label="Menu">
+      <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home">Home</button>
+      <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan">My plan</button>
+      <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync">Sign in &amp; sync</button>
+      <button class="tab" id="tab-future" role="tab" aria-selected="false" data-view="future">Future updates</button>
+      <a class="nav-link" href="privacy.html">Privacy</a>
+      <a class="nav-link" href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-choice-btn="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice-btn="system" aria-pressed="false">System</button>
+      <button type="button" data-theme-choice-btn="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="status" id="syncStatus">Checking sync…</div>
+  </div>
 </div></header>
 
 <main class="wrap">
-<section id="view-plan">
+<section id="view-home">
   <div class="hero">
-    <h1 id="heroTitle">Beginner to UK junior iOS developer, at your pace.</h1>
-    <p id="heroSub">The same 24-module curriculum — 384 bite-size tasks, 192 hours — reshaped around the time you actually have. The standard pace (4 days × 2 hours) takes 24 weeks; study 7 days × 5 hours and it takes about 6. Set your availability below.</p>
+    <h1 class="greeting" id="heroTitle">Welcome</h1>
+    <p class="motivation" id="motivationLine"></p>
+    <p class="plan-line" id="heroSub"></p>
+    <div class="milestone hidden" id="milestoneLine"></div>
     <div class="bar" aria-label="Overall progress"><i id="overallBar" style="width:0%"></i></div>
     <div class="stats">
+      <div class="stat"><b id="stHours">0h</b><span>hours of learning completed</span></div>
       <div class="stat"><b id="stPct">0%</b><span>overall complete</span></div>
       <div class="stat"><b id="stTasks">0 / 384</b><span>tasks done</span></div>
-      <div class="stat"><b id="stSessions">0 / 96</b><span>sessions finished</span></div>
-      <div class="stat"><b id="stDays">0</b><span>study days logged</span></div>
+      <div class="stat"><b id="stHoursLeft">192h</b><span>hours remaining</span></div>
+      <div class="stat"><b id="stDays">0</b><span id="stDaysLabel">study days logged</span></div>
       <div class="stat"><b id="stQuiz">—</b><span>average quiz best score</span></div>
+      <div class="stat"><b id="stPoints">⭐ 0</b><span>bonus points earned</span></div>
     </div>
+    <p class="small muted" id="nextSessionLine"></p>
     <div class="row">
       <button class="btn" id="continueBtn">Continue where I left off</button>
-      <button class="btn secondary" id="goSyncBtn">Set up Google sync</button>
+      <button class="btn secondary" id="goPlanBtn" type="button">My plan &amp; pace</button>
     </div>
-    <div class="banner" id="syncBanner"></div>
+    <div class="prompt-card hidden" id="personalisePrompt">
+      <div class="grow"><b>Make this plan yours.</b><br>
+      <span class="small">Add your name, a target finish date and the pace that suits your life — it takes under a minute and never loses your progress.</span></div>
+      <button class="btn" id="personaliseBtn" type="button">Personalise</button>
+      <button class="btn ghost" id="personaliseDismiss" type="button">Not now</button>
+    </div>
   </div>
+  <div id="weeks"></div>
+</section>
+
+<section id="view-plan" class="hidden">
   <section class="card" id="availability" aria-labelledby="availTitle">
-    <h2 id="availTitle">My availability <span class="v2badge">Version 2</span></h2>
-    <p class="small muted">Customise my plan: tell it how many days a week you can study and for how long, and the whole schedule is rebuilt around you. The curriculum never changes — 24 modules, 384 bite-size tasks, 192 hours, each task about 30 minutes — only how it is sliced into study days and weeks. Changing your pace never loses completed tasks, quiz scores or notes, and your settings sync with your progress through Google Drive.</p>
+    <h2 id="availTitle">My plan</h2>
+    <p class="small muted">Your name, your target and your pace. The curriculum never changes — 24 modules, 384 bite-size tasks, 192 hours, each task about 30 minutes — only how it is sliced into study days and weeks. Changing anything here never loses completed tasks, quiz scores or notes, and your settings sync with your progress through Google Drive.</p>
+
+    <label class="field" for="nameInput">What should we call you?</label>
+    <input type="text" id="nameInput" placeholder="e.g. Gopi" maxlength="40" autocomplete="given-name">
+    <p class="small muted" id="namePreview"></p>
+
+    <label class="field" for="targetDate">Target date to finish the course</label>
+    <div class="row">
+      <input type="date" id="targetDate" style="flex:1;min-width:180px;width:auto">
+      <button class="btn secondary" id="clearTargetBtn" type="button">I don't have a target date</button>
+    </div>
+
+    <div class="dur-head">
+      <label class="field" for="durSlider" style="margin:0">How long do you want to take?</label>
+      <div class="seg-toggle" role="group" aria-label="Duration unit">
+        <button type="button" data-dur-unit="weeks" aria-pressed="true">Weeks</button>
+        <button type="button" data-dur-unit="months" aria-pressed="false">Months</button>
+      </div>
+    </div>
+    <div class="dur-value" id="durValue">24 weeks</div>
+    <input type="range" id="durSlider" min="4" max="104" step="1" value="24" aria-label="How long you want to take">
+    <div class="dur-readout" id="durReadout" aria-live="polite"></div>
+
+    <h3>Study rhythm</h3>
     <div class="presets" id="presetRow" role="group" aria-label="Pace presets"></div>
     <div class="avail-grid">
       <div>
@@ -238,13 +353,20 @@ details.card summary:hover{color:var(--accent)}
     </div>
     <p class="small" id="availSummary" aria-live="polite"></p>
     <div class="banner hidden" id="availWarn"></div>
-    <p class="small muted">Study days run from your start date, with rest days at the end of each week — so starting on a Monday at 4 days a week means Monday to Thursday. “Your Week” headings below are your personal plan weeks; “Module” labels show where each task sits in the 24-module curriculum, and each module quiz appears when you finish that module's content.</p>
+    <p class="small muted">Study days run from your start date, with rest days at the end of each week — so starting on a Monday at 4 days a week means Monday to Thursday. “Your Week” headings on the home page are your personal plan weeks; “Module” labels show where each task sits in the 24-module curriculum, and each module quiz appears when you finish that module's content.</p>
+    <div class="row">
+      <button class="btn secondary" id="redoWizardBtn" type="button">Redo the setup wizard</button>
+      <button class="btn" id="backHomeBtn" type="button">Back to learning</button>
+    </div>
   </section>
-  <div id="weeks"></div>
+</section>
+
+<section id="view-future" class="hidden">
   <section class="card" id="roadmap" aria-labelledby="roadmapTitle">
-    <h2 id="roadmapTitle">Version 2 · what's new &amp; future updates</h2>
+    <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <h3>Changelog</h3>
     <ul class="roadmap">
+      <li><b>v2.1 — learning-first home page, menu, personal setup wizard and welcome back.</b> The home page is now just for learning; My plan, Sign in &amp; sync and Future updates live in the menu. New learners are asked their name, a target finish date (skippable) and how long they want to take, with a weeks/months slider — and the site becomes “{Your name}'s Study Plan”. Returning learners get a welcome-back message, a nudge about their next task, and their hours of learning completed up front. Ticking a task now opens a short topic check (difficulty rising from Easy to Expert across the modules), and each module has an optional bonus challenge worth ⭐ points.</li>
       <li><b>v2 — personalised availability plan, simple Google sign-in, and Light/Dark/System themes.</b> Choose 1–7 study days a week and 0.5–8 hours a day (or a preset), set a start date, and the schedule, session sizes, week count and finish estimate rebuild around you. Progress, quizzes, notes and settings carry over and sync via Google Drive.</li>
       <li><b>v1 — Google Drive sync.</b> Sign in with Gmail; progress lives in your own Drive app data folder. Open source under the MIT Licence.</li>
     </ul>
@@ -335,9 +457,93 @@ details.card summary:hover{color:var(--accent)}
   </details>
 
 </section>
+<div class="wizard-overlay hidden" id="wizardOverlay">
+  <div class="wizard-card" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+    <div class="wizard-top">
+      <span class="wizard-step-label" id="wizardStepLabel">Step 1 of 5</span>
+      <button class="wizard-close" id="wizardClose" type="button" aria-label="Skip setup">✕</button>
+    </div>
+    <div class="wizard-dots" id="wizardDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div data-wizard-step="0">
+      <h2 id="wizardTitle">Welcome! What should we call you?</h2>
+      <p class="small muted">Your plan will be named after you — like “Gopi's Study Plan” — and we'll greet you by name when you come back.</p>
+      <label class="field" for="wName">Your name</label>
+      <input type="text" id="wName" placeholder="e.g. Gopi" maxlength="40" autocomplete="given-name">
+    </div>
+
+    <div data-wizard-step="1" class="hidden">
+      <h2>When do you want to finish the course?</h2>
+      <p class="small muted">Pick a target date and we'll work out the pace you need. No deadline? Skip this — you can set one any time in My plan.</p>
+      <label class="field" for="wTarget">Target finish date</label>
+      <input type="date" id="wTarget">
+      <div class="msg" id="wTargetMsg"></div>
+    </div>
+
+    <div data-wizard-step="2" class="hidden">
+      <h2>How long do you want to take?</h2>
+      <p class="small muted">Slide to choose. The full course is 192 hours of bite-size tasks — we'll show the weekly pace that gets you there.</p>
+      <div class="dur-head">
+        <span class="dur-value" id="wDurValue">24 weeks</span>
+        <div class="seg-toggle" role="group" aria-label="Duration unit">
+          <button type="button" data-wdur-unit="weeks" aria-pressed="true">Weeks</button>
+          <button type="button" data-wdur-unit="months" aria-pressed="false">Months</button>
+        </div>
+      </div>
+      <input type="range" id="wDurSlider" min="4" max="104" step="1" value="24" aria-label="How long you want to take">
+      <div class="dur-readout" id="wDurReadout" aria-live="polite"></div>
+    </div>
+
+    <div data-wizard-step="3" class="hidden">
+      <h2>Your study rhythm</h2>
+      <p class="small muted">We've suggested hours per day to hit your timeline. Adjust the days and we'll re-suggest — or tap a preset.</p>
+      <div class="presets" id="wPresetRow" role="group" aria-label="Pace presets"></div>
+      <label class="field" id="wDaysLabel">Study days per week</label>
+      <div class="daybtns" id="wDayBtns" role="group" aria-labelledby="wDaysLabel"></div>
+      <label class="field" for="wHoursSel">Hours per study day</label>
+      <select id="wHoursSel"></select>
+      <div class="dur-readout" id="wRhythmReadout" aria-live="polite"></div>
+      <div class="banner hidden" id="wWarn"></div>
+    </div>
+
+    <div data-wizard-step="4" class="hidden">
+      <h2 id="wSummaryTitle">You're all set</h2>
+      <div class="wizard-summary" id="wSummary"></div>
+      <p class="small muted">You can change any of this later in <b>My plan</b> — your progress always stays put.</p>
+    </div>
+
+    <div class="wizard-actions">
+      <button class="btn secondary hidden" id="wizardBack" type="button">Back</button>
+      <button class="btn ghost" id="wizardSkip" type="button">Skip</button>
+      <span class="spacer"></span>
+      <button class="btn btn-google hidden" id="wizardGoogle" type="button"><span class="gmark" aria-hidden="true">G</span> Continue with Google</button>
+      <button class="btn" id="wizardNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+<div class="wizard-overlay hidden" id="checkOverlay">
+  <div class="wizard-card" role="dialog" aria-modal="true" aria-labelledby="checkTitle">
+    <div class="wizard-top">
+      <span class="wizard-step-label" id="checkStepLabel">Quick check</span>
+      <span class="diff-chip" id="checkDiff">Easy</span>
+      <button class="wizard-close" id="checkClose" type="button" aria-label="Close check">✕</button>
+    </div>
+    <h2 id="checkTitle">Quick check</h2>
+    <p class="small muted" id="checkTaskLine"></p>
+    <p id="checkPrompt" style="font-weight:700;line-height:1.55"></p>
+    <div class="check-code hidden" id="checkCode"></div>
+    <div class="opts" id="checkOpts"></div>
+    <div class="check-feedback" id="checkFeedback" aria-live="polite"></div>
+    <div class="wizard-actions">
+      <button class="btn ghost" id="checkCancel" type="button">Not yet</button>
+      <span class="spacer"></span>
+      <button class="btn hidden" id="checkContinue" type="button">Continue</button>
+    </div>
+  </div>
+</div>
 <footer class="footer">
-  <b>Swift Study Plan v2</b> — an open-source, personalised plan from beginner to UK junior iOS developer (24 weeks at the standard 4 days × 2 hours pace; faster or slower if your availability says so), released under the MIT Licence.
-  v2 changelog: personalised availability plan — study days, hours per day, start date, presets and a finish-date estimate, with progress preserved across pace changes.
+  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.1</span> — an open-source, personalised plan from beginner to UK junior iOS developer (24 weeks at the standard 4 days × 2 hours pace; faster or slower if your availability says so), released under the MIT Licence.
+  v2.1: learning-first home page with menu, personal setup wizard (name, target date, weeks/months slider), welcome-back motivation and hours completed. v2: personalised availability plan with progress preserved across pace changes.
   Sign in with Google and your progress is stored in your own Google Drive app data folder; no server, no tracking, and the site owner cannot see your progress.
   <a href="privacy.html">Privacy policy</a> · Source: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>
 </footer>
@@ -586,13 +792,14 @@ function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMo
 
 /* ---------------- State ---------------- */
 var LS_STATE="swift-study-state-v1";
-function blankState(){ return {v:1, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}}; }
+function blankState(){ return {v:1, updatedAt:"", done:{}, doneAt:{}, deletedTasks:{}, quiz:{}, notes:{}, notesAt:{}, studyDays:[], settings:{}, checks:{}, bonus:{}, points:0}; }
 function normalizeState(s){
   var out=Object.assign(blankState(), (s&&typeof s==="object")?s:{});
-  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings"].forEach(function(k){
+  ["done","doneAt","deletedTasks","quiz","notes","notesAt","settings","checks","bonus"].forEach(function(k){
     if(!out[k]||typeof out[k]!=="object"||Array.isArray(out[k])) out[k]={};
   });
   if(!Array.isArray(out.studyDays)) out.studyDays=[];
+  if(!(typeof out.points==="number"&&out.points>=0)) out.points=0;
   return out;
 }
 var state = blankState();
@@ -686,6 +893,93 @@ function quizOptions(w,q){
   if((w+q)%2) rotated.reverse();
   return rotated.map(function(idx){ return {idx:idx, text:concepts[idx][1]}; });
 }
+/* Curated predict-the-output + spot-the-bug per module (topic-matched).
+   [code, correctOutput, [wrongOutputs], bugCode, correctBug, [wrongBugs], explanation] */
+var CHECK_BANK=[
+['let city = "London"\nvar visits = 2\nvisits += 1\nprint("\\(city) \\(visits)")',"London 3",["London 2","city visits","It does not compile"],
+ 'let name = "Gopi"\nname = "Sam"',"name is a constant (let), so it cannot be reassigned",["Strings cannot be changed","Missing semicolon","print is missing"],
+ "let creates a constant; var can change, and \\( ) inserts values into a string."],
+['func greet(_ name: String?) -> String {\n  guard let name else { return "Hello, guest" }\n  return "Hello, \\(name)"\n}\nprint(greet(nil))',"Hello, guest",["Hello, nil","It crashes","Hello, "],
+ 'let age: Int? = nil\nprint(age!)',"Force-unwrapping nil crashes the app",["Optionals cannot be printed","Int? is not a type","Missing return"],
+ "guard let exits early when an optional is nil, so the rest of the function can use the unwrapped value safely."],
+['@State private var count = 0\nButton("Tap \\(count)") { count += 1 }',"Each tap increases count and SwiftUI redraws the button title",["The title never changes","The app crashes on tap","count resets every redraw"],
+ 'struct Counter: View {\n  var count = 0\n  var body: some View {\n    Button("Tap") { count += 1 }\n  }\n}',"A View is a struct, so count needs @State before the button can change it",["Button needs a label","Views cannot contain buttons","count must be a String"],
+ "@State owns simple local state; changing it tells SwiftUI to redraw the view with the new value."],
+['let habits = ["Read", "Code", "Run"]\nList(habits, id: \\.self) { Text($0) }',"A list with three rows: Read, Code, Run",["One row containing all three","An empty list","It does not compile"],
+ 'ForEach(jobs) { job in Text(job.title) }\n// Job has no id and is not Identifiable',"SwiftUI needs each row to have a stable identity (Identifiable or an id)",["Text cannot show a title","ForEach only works with numbers","jobs must be a dictionary"],
+ "Lists track rows by identity, so each item needs a stable id for insertions, deletions and animations to work correctly."],
+['@Observable class JobStore {\n  var jobs: [Job] = []\n  var count: Int { jobs.count }\n}',"count is computed from jobs, so it is always up to date",["count must be stored separately","Computed properties cannot return Int","@Observable only works on structs"],
+ 'var listCopy = store.jobs\nlistCopy.append(newJob)\n// the screen reads store.jobs',"The screen never sees the new job — there are two sources of truth",["Arrays cannot be appended to","newJob needs an id","The view needs a restart"],
+ "Keep one source of truth in the model; views read from it and computed properties derive values from it."],
+['struct Weather: Codable { let temp: Double }\nlet w = try JSONDecoder().decode(Weather.self, from: data)\nprint(w.temp)',"It decodes the JSON number into w.temp, or throws if the data does not match",["It always prints 0","Codable only encodes, never decodes","temp becomes a String"],
+ 'let data = try! await URLSession.shared.data(from: url)\n// no error handling, no loading state',"try! crashes on any network failure instead of showing an error state",["URLSession cannot use await","data must be a String","The URL needs a trailing slash"],
+ "Codable converts JSON to Swift types; network code must handle loading, success and failure states without crashing."],
+['protocol JobService { func fetch() async throws -> [Job] }\nstruct MockJobService: JobService { /* sample data */ }',"Views can use the mock in previews and tests, and the real service in the app",["Protocols cannot have async methods","Mocks only work in production","The view must create its own service"],
+ 'struct JobListView: View {\n  let service = LiveJobService() // created inside the view\n}',"Creating the dependency inside the view makes it hard to swap or mock for tests",["Views cannot have properties","LiveJobService needs @State","The view will not compile"],
+ "Dependency injection passes services in from outside, so previews and tests can substitute a mock."],
+['Text("Salary").font(.body)\n// user sets a larger system text size',"The text grows with Dynamic Type because .body is a semantic style",["The text stays fixed","The app ignores accessibility settings","The layout always breaks"],
+ 'Text("Error").foregroundStyle(.red)\n// colour is the only signal something is wrong',"Colour alone excludes users who cannot distinguish it — add text or an icon too",["Red is not a valid colour","Text cannot be styled","Errors must use alerts"],
+ "Accessibility means Dynamic Type, VoiceOver labels, good contrast, and never using colour as the only signal."],
+['@Model final class Habit { var name: String }\n@Query var habits: [Habit]',"@Query fetches saved habits and the view updates when they change",["@Query only works once at launch","Habits are stored in UserDefaults","@Model classes cannot have properties"],
+ 'struct Habit { var name: String }\n// saved with SwiftData, no @Model',"SwiftData can only store @Model classes, not plain structs",["Structs cannot have a name","SwiftData needs a server","Habits must be enums"],
+ "SwiftData persists @Model classes on device; @Query fetches them into a view and keeps it updated."],
+['async let a = fetchCity("London")\nasync let b = fetchCity("Leeds")\nlet both = try await [a, b]',"Both fetches run in parallel and you await both results",["They run one after the other","Only the first fetch runs","async let blocks the main thread"],
+ 'var cache: [String: Data] = [:]\n// two Tasks write to cache at the same time',"Shared mutable state written from concurrent tasks is a data race",["Dictionaries cannot store Data","Tasks cannot share variables at all","The cache needs more memory"],
+ "Actors and structured concurrency protect shared state; async let runs independent work in parallel."],
+['XCTAssertEqual(monthlyPay(yearly: 24000), 2000)',"The test passes if monthlyPay returns exactly 2000",["The test always passes","XCTAssertEqual compares types, not values","Tests cannot call functions"],
+ 'func testWeather() async throws {\n  let w = try await liveAPI.fetch() // real network in a unit test\n}',"Unit tests should use a mock — live network makes them slow and flaky",["async tests are not allowed","fetch must return a String","Tests need a UI"],
+ "Good unit tests are fast, isolated and deterministic: mock the network, test the logic and its edge cases."],
+['git switch -c feature/job-list\ngit add .\ngit commit -m "Add job list"',"A new branch is created and the work is committed on it",["The commit goes straight to main","The branch is deleted","Nothing is saved until push"],
+ 'git add .\ngit commit -m "Add API key"\n// the commit contains a secret key',"Secrets must never be committed — they stay in history even if deleted later",["Commit messages cannot mention keys","git add ignores Swift files","Keys belong in the README"],
+ "Branches isolate work, commits snapshot it with a message, and secrets never go into Git history."],
+['Run in the iPhone simulator, then run on a real iPhone from Xcode',"The simulator needs no signing; the real device needs signing and a team",["Both need App Store approval first","Real devices cannot run debug builds","The simulator runs the App Store build"],
+ '// Archive fails: "Signing for App requires a development team"',"No team/signing is set up for the target, so Xcode cannot sign the app",["The app icon is missing","Swift version is too new","The simulator is the wrong size"],
+ "Code signing proves the app comes from you; simulators skip it, real devices and TestFlight require it."],
+['override func viewDidLoad() {\n  super.viewDidLoad()\n  tableView.dataSource = self\n}',"viewDidLoad runs once after the view loads — a good place for one-time setup",["It runs every time the screen appears","It runs before the view exists","It only runs in the simulator"],
+ 'let cell = UITableViewCell(style: .default, reuseIdentifier: nil)\n// a brand-new cell for every row, no reuse',"Without cell reuse, scrolling a long list wastes memory and stutters",["Cells must be created in viewDidLoad","UITableViewCell needs a storyboard","Rows cannot be reused"],
+ "UIKit view controllers have a lifecycle; table and collection views reuse cells for smooth scrolling."],
+['struct MapView: UIViewRepresentable {\n  func makeUIView(context: Context) -> MKMapView { MKMapView() }\n  func updateUIView(_ view: MKMapView, context: Context) { }\n}',"makeUIView creates the UIKit view once; updateUIView applies later SwiftUI changes",["Both run on every redraw","updateUIView creates a new map each time","SwiftUI cannot host UIKit views"],
+ 'func makeUIView(context: Context) -> UILabel {\n  let label = UILabel(); label.text = title; return label\n}\n// title changes later, updateUIView is empty',"The label never updates — changes belong in updateUIView, not only makeUIView",["UILabel cannot show a title","makeUIView must return a View","title must be @State"],
+ "UIViewRepresentable bridges UIKit into SwiftUI: create in makeUIView, update in updateUIView, coordinate events via a Coordinator."],
+['class Child { weak var parent: Parent? }',"The weak reference does not keep the parent alive, avoiding a retain cycle",["weak makes the property a constant","The parent is deleted immediately","weak only works on structs"],
+ 'class A { var b: B? }\nclass B { var a: A? }\n// a.b and b.a point at each other strongly',"A retain cycle: neither object can ever be freed",["ARC frees both immediately","Classes cannot reference each other","This is a data race"],
+ "ARC frees objects when their strong reference count reaches zero; weak references break retain cycles, especially for delegates and parents."],
+['MVP scope: list shifts, add a shift, see weekly pay.\nEverything else goes on the later list.',"A small, shippable core that proves the idea before extra features",["The full final app","Only the design, no code","Features chosen by the API"],
+ '// Week 1: build settings, themes, sharing and widgets\n// Core shift list not started yet',"Building extras before the core flow risks running out of time with nothing usable",["Themes must come first","Widgets are required for launch","Settings are the core feature"],
+ "Scope the MVP around the core user story, wireframe every state, then build the heart of the app first."],
+['guard !title.trimmingCharacters(in: .whitespaces).isEmpty else {\n  showError("Title is required"); return\n}\nsave()',"Empty or whitespace-only titles are rejected before saving",["The shift saves with no title","guard always returns","trimmingCharacters deletes the title"],
+ 'save(shift) // form fields unchecked: empty title, negative pay',"Unvalidated input reaches storage and breaks calculations later",["Forms validate themselves","Negative pay is fine","save() checks everything"],
+ "Validate at the boundary, keep one source of truth, and unit-test the calculations as you build them."],
+['// Offline: show cached forecast + "You are offline" banner + Retry button',"The app stays useful offline and explains itself — graceful degradation",["The app shows a blank screen","Cached data is deleted","Retry is hidden"],
+ '// On first launch, before showing anything:\nrequestNotificationPermission()',"Asking for permission with no context gets refused — ask when the user enables reminders",["Notifications need a server","Permission can only be asked once a year","The app crashes"],
+ "Handle offline with cache and clear messaging, and ask for notification permission in context, politely."],
+['Archive → upload to TestFlight → invite yourself as a tester',"You get a real beta build to test exactly as users will receive it",["The app is published to the App Store immediately","TestFlight only works for other people","Archiving deletes the project"],
+ '// Shipping the debug build with no app icon and placeholder screenshots',"A release needs an archive build, icon, screenshots and a README that sells the work",["Debug builds are smaller","Icons are optional on the App Store","Screenshots must be drawings"],
+ "Ship like a professional: tests, polish, icon, demo, README, then a TestFlight build you actually test."],
+['protocol Repository { func load() async throws -> [Job] }\n// ViewModel depends on Repository, not a concrete class',"The ViewModel is testable with a mock and decoupled from storage details",["Protocols slow the app down","ViewModels cannot use protocols","load() must be synchronous"],
+ 'class BaseViewController: UIViewController { /* 800 lines */ }\n// every screen inherits everything, needed or not',"Deep inheritance couples screens together — composition with protocols is cleaner",["UIViewController cannot be subclassed","800 lines will not compile","Inheritance is banned in Swift"],
+ "Interview answers land when you explain trade-offs: protocols and composition over deep inheritance, value vs reference types, ARC and concurrency."],
+['Take-home brief: list + detail + API, 3 hours.\nFirst hour: core flow only, no styling.',"A working core within the timebox, polish after — what reviewers want to see",["A beautiful empty app","Nothing submitted","Only the README"],
+ '// Hour 1: custom animations. Hour 2: themes.\n// API and detail screen not started.',"Gold-plating before the core requirements risks an unfinished submission",["Animations are graded first","APIs are optional in the brief","Themes prove architecture"],
+ "Timebox take-homes: core requirements first, tests and README included, then polish with remaining time."],
+['CV headline: "iOS Developer — Swift, SwiftUI, SwiftData" + GitHub link + capstone with screenshots',"A recruiter and an ATS can both see the role, skills and proof of work in seconds",["The CV is too short","GitHub links hurt applications","Headlines must list every job ever held"],
+ '// One generic CV sent to 50 companies, no links, no projects section',"Nothing is tailored and there is no proof of work for a human or an ATS to find",["50 applications is too many","Generic CVs rank higher","Projects belong in the cover letter only"],
+ "UK applications: one-page tailored CV, pinned GitHub projects with READMEs, company career pages first, track everything."],
+['STAR answer: Situation → Task → Action → Result, with a number in the Result',"A structured story that shows impact, not just activity",["A list of technologies","A two-minute ramble","Only the problem, no outcome"],
+ '// Mock interview: answers every question, asks the interviewer nothing at the end',"No questions signals low interest — prepare thoughtful questions about the team and role",["Asking questions is rude","Interviewers prefer silence","Questions lower your score"],
+ "STAR structures behavioural answers; live coding is about talking through trade-offs, and your questions for them matter too."]
+];
+var BONUS_TEMPLATES=[
+ ["Break it on purpose","In your {topic} code, deliberately break one thing, predict the error, run it, then fix it. Breaking things safely is a senior skill."],
+ ["Explain it to a 10-year-old","In your module notes, explain {topic} in three sentences a 10-year-old would understand. If you can simplify it, you know it."],
+ ["Rename like a poet","Rename three variables in your {topic} work to the clearest names you can invent. Read the code aloud — does it sound like a story?"],
+ ["Find-the-bug race","Set a 5-minute timer. Re-read your {topic} code hunting for one bug or edge case. Found one? Fix it. Found none? Add a test that proves it."],
+ ["Teach-back dare","Record a 60-second voice note teaching the hardest idea from {topic}. Listen back and note one thing you'd explain better."],
+ ["Edge-case hunter","Write down three weird inputs for your {topic} work — empty, huge, or nonsense — and check your code survives each one."],
+ ["Interview flashcard","Write one interview question about {topic} and your best 3-sentence answer in your notes. Future you will revise from this."],
+ ["Tiny refactor","Pick the messiest 10 lines from {topic} and make them cleaner without changing behaviour. Commit it with a proud message."]
+];
+
 /* ---------------- Version 2: personalised availability ----------------
    The curriculum is fixed: 24 modules, 384 bite-size tasks, 192 hours.
    Each task counts as ~30 minutes. The learner's availability decides how
@@ -696,7 +990,9 @@ function quizOptions(w,q){
    any pace change. Settings live in state.settings, so they are saved
    locally, included in backup export/import, and synced via Google Drive. */
 function defaultSettings(){
-  return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:""};
+  return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:"",
+          displayName:"", targetDate:"", durationWeeks:null, durationUnit:"weeks",
+          profileSetupDone:false, profilePromptDismissed:false};
 }
 function getSettings(){
   var raw=(state.settings&&typeof state.settings==="object")?state.settings:{};
@@ -707,8 +1003,66 @@ function getSettings(){
   hours=Math.round(hours*2)/2;
   var start=/^\d{4}-\d{2}-\d{2}$/.test(raw.startDate||"")?raw.startDate:todayKey();
   var theme=["light","dark","system"].indexOf(raw.theme)!==-1?raw.theme:"system";
+  var dur=parseFloat(raw.durationWeeks);
   return {daysPerWeek:days, hoursPerDay:hours, startDate:start, theme:theme,
-          settingsUpdatedAt:raw.settingsUpdatedAt||""};
+          settingsUpdatedAt:raw.settingsUpdatedAt||"",
+          displayName:String(raw.displayName||"").trim().slice(0,40),
+          targetDate:/^\d{4}-\d{2}-\d{2}$/.test(raw.targetDate||"")?raw.targetDate:"",
+          durationWeeks:(dur>=1&&dur<=260)?dur:null,
+          durationUnit:raw.durationUnit==="months"?"months":"weeks",
+          profileSetupDone:!!raw.profileSetupDone,
+          profilePromptDismissed:!!raw.profilePromptDismissed};
+}
+/* ---- v2.1 profile helpers: name, target date, duration ---- */
+var TOTAL_HOURS=192, WEEKS_PER_MONTH=4.345;
+function prettyName(name){
+  name=String(name||"").trim().slice(0,40);
+  return name?name.charAt(0).toUpperCase()+name.slice(1):"";
+}
+function possessive(name){
+  name=prettyName(name);
+  if(!name) return "";
+  return name+(/s$/i.test(name)?"'":"'s");
+}
+function siteTitle(){
+  var n=getSettings().displayName;
+  return n?possessive(n)+" Study Plan":"Swift Study Plan";
+}
+function dateKeyOf(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function parseKey(key){ var p=key.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function daysBetween(aKey,bKey){ return Math.round((parseKey(bKey)-parseKey(aKey))/86400000); }
+function weeksForTarget(startKey,targetKey){
+  return Math.max(1,Math.round(daysBetween(startKey,targetKey)/7*10)/10);
+}
+function targetForWeeks(startKey,weeks){ return dateKeyOf(addDays(startKey,Math.round(weeks*7))); }
+function requiredHpw(durationWeeks){ return TOTAL_HOURS/Math.max(1,durationWeeks); }
+function suggestedHours(days,durationWeeks){
+  var h=Math.round((requiredHpw(durationWeeks)/Math.max(1,days))*2)/2;
+  return Math.min(8,Math.max(0.5,h));
+}
+function fmtDuration(weeks,unit){
+  if(unit==="months"){
+    var m=Math.round(weeks/WEEKS_PER_MONTH*2)/2;
+    return (m%1===0?String(m):m.toFixed(1))+" month"+(m===1?"":"s");
+  }
+  var w=Math.round(weeks);
+  return w+" week"+(w===1?"":"s");
+}
+function doneCount(){
+  var n=0; ALL_TASKS.forEach(function(t){ if(state.done[t.id]) n++; }); return n;
+}
+function nextTaskItem(){
+  for(var i=0;i<ALL_TASKS.length;i++) if(!state.done[ALL_TASKS[i].id]) return ALL_TASKS[i];
+  return null;
+}
+function studyStreak(){
+  var days={}; (state.studyDays||[]).forEach(function(d){ days[d]=true; });
+  var cursor=new Date(); var streak=0;
+  if(!days[dateKeyOf(cursor)]) cursor.setDate(cursor.getDate()-1);
+  while(days[dateKeyOf(cursor)]){ streak++; cursor.setDate(cursor.getDate()-1); }
+  return streak;
 }
 function fmtHours(h){ return (h%1===0?String(h):h.toFixed(1))+"h"; }
 function addDays(key,n){
@@ -779,6 +1133,11 @@ function quizHTML(w){
 }
 function renderWeeks(){
   var settings=getSettings(), schedule=buildSchedule(settings), html="";
+  var nextItem=nextTaskItem(), nextId=nextItem?nextItem.id:null, lockedId=null;
+  if(nextItem){
+    for(var li=TASK_INDEX[nextId]+1;li<ALL_TASKS.length;li++)
+      if(!state.done[ALL_TASKS[li].id]){ lockedId=ALL_TASKS[li].id; break; }
+  }
   schedule.weeks.forEach(function(pw){
     var modules=[];
     pw.sessions.forEach(function(sess){
@@ -804,7 +1163,10 @@ function renderWeeks(){
       });
       sess.tasks.forEach(function(item){
         var t=item.task, done=!!state.done[item.id];
-        html+='<button class="task'+(done?" done":"")+'" data-task="'+item.id+'" aria-pressed="'+done+'">'
+        var isNext=item.id===nextId, isLocked=item.id===lockedId;
+        var passed=!!(state.checks[item.id]&&state.checks[item.id].passed);
+        html+='<button class="task'+(done?" done":"")+(isNext?" next-up":"")+(isLocked?" locked-next":"")
+          +'" data-task="'+item.id+'" aria-pressed="'+done+'">'
           +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" — "+esc(t.title)+'</b>'
           +esc(t.body)
           +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
@@ -812,11 +1174,15 @@ function renderWeeks(){
           +'<span class="chip">≈30 min</span>'
           +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
           +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
+          +(isNext?'<span class="chip next">▶ Next up — pass its check to tick it off</span>':"")
+          +(isLocked?'<span class="chip locked">🔒 Unlocks after the next task</span>':"")
+          +(passed?'<span class="chip check">✓ Check passed · '+difficultyFor(item.module)+'</span>'
+                   :(!done?'<span class="chip">Quick check · '+difficultyFor(item.module)+'</span>':""))
           +'</span></span></button>';
       });
       var completedModules=[];
       sess.tasks.forEach(function(t){ if(t.session===4&&t.ti===3) completedModules.push(t.module); });
-      completedModules.forEach(function(m){ html+=quizHTML(m); });
+      completedModules.forEach(function(m){ html+=quizHTML(m)+bonusHTML(m); });
       html+='</div>';
     });
     html+='</div></div>';
@@ -842,8 +1208,24 @@ function refreshStats(){
   var pct=ALL_TASKS.length?Math.round(done/ALL_TASKS.length*100):0;
   $("stPct").textContent=pct+"%"; $("overallBar").style.width=pct+"%";
   $("stTasks").textContent=done+" / "+ALL_TASKS.length;
-  $("stSessions").textContent=sessionsDone+" / "+schedule.sessions.length;
+  $("stHours").textContent=fmtHours(done*0.5);
+  $("stPoints").textContent="⭐ "+totalPoints();
+  $("stHoursLeft").textContent=fmtHours((ALL_TASKS.length-done)*0.5);
+  var streak=studyStreak();
   $("stDays").textContent=(state.studyDays||[]).length;
+  $("stDaysLabel").textContent=streak>1?("study days logged · "+streak+"-day streak"):"study days logged";
+  var next=nextTaskItem();
+  if(next){
+    var sess=schedule.sessions[Math.floor(TASK_INDEX[next.id]/schedule.perSession)];
+    var leftInSession=sess.tasks.filter(function(t){return !state.done[t.id];}).length;
+    $("nextSessionLine").textContent="Next session: Your Week "+sess.week+", Day "+sess.day+" · "
+      +fmtDate(sess.date)+" · "+leftInSession+" task"+(leftInSession===1?"":"s")+" to go in this session ("
+      +sessionsDone+" of "+schedule.sessions.length+" sessions finished).";
+    $("continueBtn").textContent=done?"Continue where I left off":"Start my first session";
+  }else{
+    $("nextSessionLine").textContent="Every session finished — the full curriculum is complete.";
+    $("continueBtn").textContent="Review my plan";
+  }
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
 }
@@ -871,15 +1253,72 @@ var ROADMAP=[
   {title:"Shareable progress", status:"Considering",
    detail:"An opt-in public progress page or badge for GitHub and LinkedIn, without exposing notes."}
 ];
+var MOTIVATION=[
+  "One small task today keeps {goal} on track — future you says thanks.",
+  "Thirty focused minutes beats a perfect plan. {goalCap} is built one task at a time.",
+  "You don't need a big day, just this next task. Small steps, done often, become a developer.",
+  "Every task you tick is proof you showed up. Keep the chain going — {goal} is getting closer.",
+  "Start with just this one; momentum usually takes care of the rest."
+];
 function updateHero(){
   var s=getSettings(), schedule=buildSchedule(s);
-  $("heroTitle").textContent="Beginner to UK junior iOS developer, at your pace.";
-  $("heroSub").innerHTML="Your plan: <b>"+s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" a week × "
-    +fmtHours(s.hoursPerDay)+"</b> — "+schedule.totalWeeks+" weeks, "+schedule.sessions.length
-    +" sessions, 384 bite-size tasks (192 hours), finishing around "+fmtDate(schedule.finishDate)
-    +". Built for a Windows laptop for videos, Git and AI tools · iPad Swift Playgrounds for building · "
-    +"iPhone for testing. Modules 1–12 need no Mac. Change your pace any time in My availability below — "
-    +"your progress stays put.";
+  var name=prettyName(s.displayName), done=doneCount(), hoursDone=done*0.5;
+  /* Personalised site name everywhere */
+  $("brandName").textContent=siteTitle();
+  document.title=siteTitle();
+  var fb=$("footerBrand"); if(fb) fb.textContent=siteTitle();
+  /* Greeting */
+  var hour=new Date().getHours();
+  var part=hour<12?"Good morning":(hour<18?"Good afternoon":"Good evening");
+  var returning=done>0||(state.studyDays||[]).length>0||!!window.__visitedBefore;
+  if(returning) $("heroTitle").textContent=part+(name?", "+name:"")+" — welcome back.";
+  else $("heroTitle").textContent="Welcome"+(name?", "+name:"")+".";
+  /* Motivation about the actual next task */
+  var next=nextTaskItem();
+  var goal=s.targetDate?("your "+fmtDate(parseKey(s.targetDate))+" target")
+                        :("your "+fmtDate(schedule.finishDate)+" finish");
+  var dayOfYear=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
+  var line=MOTIVATION[dayOfYear%MOTIVATION.length]
+    .replace("{goal}",goal).replace("{goalCap}",goal.charAt(0).toUpperCase()+goal.slice(1));
+  if(next){
+    $("motivationLine").innerHTML="Next up: <b>"+esc(next.task.kind)+": "
+      +esc(WEEKS[next.module-1][4][next.session-1][0])
+      +"</b> (Module "+next.module+"), about 30 minutes. "+esc(line)
+      +(totalPoints()>0?" You've earned <b>⭐ "+totalPoints()+" points</b> so far"
+        +(bonusCount()>0?" ("+bonusCount()+" bonus challenge"+(bonusCount()===1?"":"s")+" done)":"")+".":"");
+  }else{
+    $("motivationLine").innerHTML="<b>You finished the whole curriculum"+(name?", "+esc(name):"")
+      +".</b> 384 tasks, 192 hours — now go and get that junior iOS role.";
+  }
+  /* Plan summary + target countdown */
+  var countdown="";
+  if(s.targetDate){
+    var dleft=daysBetween(todayKey(),s.targetDate);
+    countdown=dleft>0?(" <b>"+dleft+" day"+(dleft===1?"":"s")+" to your target date.</b>")
+      :(dleft===0?" <b>Today is your target date — you've got this.</b>"
+                 :" Your target date has passed — set a fresh one in My plan whenever you're ready.");
+  }
+  $("heroSub").innerHTML="Beginner to UK junior iOS developer, at your pace: <b>"
+    +s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" a week × "+fmtHours(s.hoursPerDay)+"</b> — "
+    +schedule.totalWeeks+" weeks, "+schedule.sessions.length+" sessions, finishing around "
+    +fmtDate(schedule.finishDate)+"."+countdown
+    +" Modules 1–12 need no Mac: Windows for videos, Git and AI tools · iPad Swift Playgrounds · iPhone for testing.";
+  /* Milestones */
+  var pct=ALL_TASKS.length?done/ALL_TASKS.length*100:0, milestone="";
+  if(done>=ALL_TASKS.length) milestone="Course complete — 192 hours of learning. Incredible work.";
+  else if(pct>=75) milestone="Over three-quarters done — "+fmtHours(hoursDone)+" of learning completed. The finish line is in sight.";
+  else if(pct>=50) milestone="Halfway there — "+fmtHours(hoursDone)+" of learning completed. Keep going.";
+  else if(pct>=25) milestone="A quarter of the course done — "+fmtHours(hoursDone)+" of learning completed.";
+  else if(hoursDone>=10) milestone=fmtHours(hoursDone)+" of learning completed — double figures. This is becoming a habit.";
+  else if(done===1) milestone="First task done — every developer started exactly here.";
+  else if(done>1) milestone=fmtHours(hoursDone)+" of learning completed so far. It all counts.";
+  var mEl=$("milestoneLine");
+  mEl.textContent=milestone; mEl.classList.toggle("hidden",!milestone);
+  /* Gentle personalise prompt for existing users without a profile */
+  var hasProfile=!!(s.displayName||s.targetDate||s.durationWeeks);
+  var existingUser=done>0||!!s.settingsUpdatedAt;
+  $("personalisePrompt").classList.toggle("hidden",
+    !(existingUser&&!hasProfile&&!s.profileSetupDone&&!s.profilePromptDismissed));
 }
 function syncAvailabilityUI(){
   var s=getSettings(), schedule=buildSchedule(s), hpw=s.daysPerWeek*s.hoursPerDay;
@@ -894,6 +1333,39 @@ function syncAvailabilityUI(){
   });
   if(document.activeElement!==$("hoursSel")) $("hoursSel").value=String(s.hoursPerDay);
   if(document.activeElement!==$("startDate")) $("startDate").value=s.startDate;
+  /* v2.1 profile controls */
+  if(document.activeElement!==$("nameInput")) $("nameInput").value=s.displayName;
+  $("namePreview").textContent=s.displayName
+    ? "Your site is now called “"+siteTitle()+"”, and we'll greet you as "+prettyName(s.displayName)+"."
+    : "Add your name and this becomes “Your name's Study Plan”.";
+  if(document.activeElement!==$("targetDate")) $("targetDate").value=s.targetDate;
+  var durWeeks=s.durationWeeks||schedule.totalWeeks;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-dur-unit]"),function(b){
+    var active=b.getAttribute("data-dur-unit")===s.durationUnit;
+    b.classList.toggle("active",active); b.setAttribute("aria-pressed",active);
+  });
+  var slider=$("durSlider");
+  if(s.durationUnit==="months"){ slider.min="1"; slider.max="24"; slider.step="0.5"; }
+  else { slider.min="4"; slider.max="104"; slider.step="1"; }
+  if(document.activeElement!==slider)
+    slider.value=s.durationUnit==="months"?(Math.round(durWeeks/WEEKS_PER_MONTH*2)/2):Math.round(durWeeks);
+  $("durValue").textContent=fmtDuration(durWeeks,s.durationUnit);
+  var req=requiredHpw(durWeeks);
+  var finishKey=dateKeyOf(schedule.finishDate);
+  var targetLine="";
+  if(s.targetDate){
+    var diff=daysBetween(finishKey,s.targetDate);
+    targetLine=diff>=0
+      ? " At your current pace you'd finish <b>"+fmtDate(schedule.finishDate)+"</b> — "
+        +(diff===0?"right on your target date.":diff+" day"+(diff===1?"":"s")+" before your target. On track.")
+      : " At your current pace you'd finish <b>"+fmtDate(schedule.finishDate)+"</b> — "
+        +Math.abs(diff)+" day"+(diff===-1?"":"s")+" after your target. Add a study day, longer sessions, or a later target to close the gap.";
+  }
+  $("durReadout").innerHTML="To cover <b>192 hours</b> in <b>"+fmtDuration(durWeeks,s.durationUnit)
+    +"</b> you need about <b>"+fmtHours(Math.round(req*2)/2)+" a week</b> — that's roughly <b>"
+    +fmtHours(suggestedHours(s.daysPerWeek,durWeeks))+" a day</b> over "+s.daysPerWeek
+    +" study day"+(s.daysPerWeek===1?"":"s")+". Computed finish: <b>"
+    +fmtDate(parseKey(targetForWeeks(s.startDate,durWeeks)))+"</b>."+targetLine;
   $("avHoursWeek").textContent=fmtHours(hpw);
   $("avWeeks").textContent=schedule.totalWeeks;
   $("avSessions").textContent=schedule.sessions.length;
@@ -905,7 +1377,14 @@ function syncAvailabilityUI(){
     +"</b> if you start "+fmtDate(addDays(s.startDate,0))+" and keep the pace. "
     +"Changing pace never loses completed tasks, quizzes or notes.";
   var warn=$("availWarn");
-  if(hpw>25){
+  var reqHpw=s.durationWeeks?requiredHpw(s.durationWeeks):0;
+  if(s.durationWeeks&&(reqHpw>35||reqHpw/s.daysPerWeek>8)){
+    warn.className="banner";
+    warn.innerHTML="<b>That timeline needs about "+fmtHours(Math.round(reqHpw*2)/2)+" a week"
+      +(reqHpw/s.daysPerWeek>8?" — more than 8 hours on each of your "+s.daysPerWeek+" study days":"")
+      +".</b> That's a lot to sustain. Consider more study days, or slide to a longer duration — "
+      +"you can still continue at this pace if you really want the sprint.";
+  }else if(hpw>25){
     warn.className="banner";
     warn.innerHTML="<b>That's an intensive pace ("+fmtHours(hpw)+" a week).</b> It can work for a short "
       +"sprint, but protect your sleep, take real breaks between tasks, and consider a rest day — "
@@ -948,18 +1427,77 @@ function updateSettings(patch){
   }).join("");
   document.addEventListener("click",function(ev){
     var db=ev.target.closest("[data-days]");
-    if(db){ updateSettings({daysPerWeek:Number(db.getAttribute("data-days"))}); return; }
+    if(db){
+      var days=Number(db.getAttribute("data-days")), cur=getSettings();
+      var patch={daysPerWeek:days};
+      if(cur.durationWeeks) patch.hoursPerDay=suggestedHours(days,cur.durationWeeks);
+      updateSettings(patch); return;
+    }
     var pb=ev.target.closest("[data-preset]");
     if(pb){
-      var p=pb.getAttribute("data-preset").split(",").map(Number);
-      updateSettings({daysPerWeek:p[0], hoursPerDay:p[1]});
+      var p=pb.getAttribute("data-preset").split(",").map(Number), cur2=getSettings();
+      var dur=Math.ceil(TOTAL_HOURS/(p[0]*p[1]));
+      updateSettings({daysPerWeek:p[0], hoursPerDay:p[1], durationWeeks:dur,
+        targetDate:cur2.targetDate?targetForWeeks(cur2.startDate,dur):""});
     }
   });
   $("hoursSel").addEventListener("change",function(){
     updateSettings({hoursPerDay:parseFloat(this.value)});
   });
   $("startDate").addEventListener("change",function(){
-    if(this.value) updateSettings({startDate:this.value});
+    if(!this.value) return;
+    var cur=getSettings(), patch={startDate:this.value};
+    if(cur.targetDate){
+      patch.durationWeeks=weeksForTarget(this.value,cur.targetDate);
+      patch.hoursPerDay=suggestedHours(cur.daysPerWeek,patch.durationWeeks);
+    }
+    updateSettings(patch);
+  });
+  /* v2.1 My plan profile controls */
+  $("nameInput").addEventListener("change",function(){
+    updateSettings({displayName:this.value.trim().slice(0,40)});
+  });
+  $("targetDate").addEventListener("change",function(){
+    if(!this.value) return;
+    var cur=getSettings();
+    var dur=weeksForTarget(cur.startDate,this.value);
+    updateSettings({targetDate:this.value, durationWeeks:dur,
+      hoursPerDay:suggestedHours(cur.daysPerWeek,dur)});
+  });
+  $("clearTargetBtn").addEventListener("click",function(){
+    updateSettings({targetDate:""});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-dur-unit]"),function(b){
+    b.addEventListener("click",function(){
+      updateSettings({durationUnit:b.getAttribute("data-dur-unit")});
+    });
+  });
+  function sliderWeeks(){
+    var cur=getSettings(), v=parseFloat($("durSlider").value);
+    return cur.durationUnit==="months"?v*WEEKS_PER_MONTH:v;
+  }
+  $("durSlider").addEventListener("input",function(){
+    var cur=getSettings(), weeks=sliderWeeks();
+    $("durValue").textContent=fmtDuration(weeks,cur.durationUnit);
+    if(cur.targetDate) $("targetDate").value=targetForWeeks(cur.startDate,weeks);
+    $("durReadout").innerHTML="To cover <b>192 hours</b> in <b>"+fmtDuration(weeks,cur.durationUnit)
+      +"</b> you need about <b>"+fmtHours(Math.round(requiredHpw(weeks)*2)/2)+" a week</b> — roughly <b>"
+      +fmtHours(suggestedHours(cur.daysPerWeek,weeks))+" a day</b> over "+cur.daysPerWeek
+      +" study day"+(cur.daysPerWeek===1?"":"s")+". Computed finish: <b>"
+      +fmtDate(parseKey(targetForWeeks(cur.startDate,weeks)))+"</b>.";
+  });
+  $("durSlider").addEventListener("change",function(){
+    var cur=getSettings(), weeks=Math.round(sliderWeeks()*10)/10;
+    updateSettings({durationWeeks:weeks,
+      hoursPerDay:suggestedHours(cur.daysPerWeek,weeks),
+      targetDate:cur.targetDate?targetForWeeks(cur.startDate,weeks):""});
+  });
+  $("redoWizardBtn").addEventListener("click",function(){ openWizard(); });
+  $("backHomeBtn").addEventListener("click",function(){ showView("home"); });
+  $("goPlanBtn").addEventListener("click",function(){ showView("plan"); });
+  $("personaliseBtn").addEventListener("click",function(){ openWizard(); });
+  $("personaliseDismiss").addEventListener("click",function(){
+    updateSettings({profilePromptDismissed:true});
   });
   /* Anchor a start date for existing users (default 4 x 2, unchanged plan).
      settingsUpdatedAt stays empty so real settings from another device win
@@ -969,6 +1507,223 @@ function updateSettings(patch){
     saveLocal();
   }
 })();
+
+/* ---------------- v2.1 setup wizard ----------------
+   First visit (no profile, no progress): name -> target date (skippable)
+   -> duration slider (weeks/months) -> study rhythm -> summary.
+   Existing users are never forced into it; they get a gentle prompt.
+   Draft state lives here and is only saved on finish/skip-setup. */
+var wizardStep=0, wizardDraft=null;
+function wizardInitDraft(){
+  var s=getSettings(), schedule=buildSchedule(s);
+  wizardDraft={
+    displayName:s.displayName, targetDate:s.targetDate, targetSkipped:false,
+    durationWeeks:s.durationWeeks||schedule.totalWeeks, durationUnit:s.durationUnit,
+    daysPerWeek:s.daysPerWeek, hoursPerDay:s.hoursPerDay, startDate:s.startDate
+  };
+  $("wName").value=wizardDraft.displayName;
+  $("wTarget").value=wizardDraft.targetDate;
+  $("wTarget").min=todayKey();
+  var dayHtml="";
+  for(var d=1;d<=7;d++)
+    dayHtml+='<button type="button" class="daybtn" data-wdays="'+d+'" aria-pressed="false">'+d+'</button>';
+  $("wDayBtns").innerHTML=dayHtml;
+  var opt="";
+  for(var h=0.5;h<=8.01;h+=0.5)
+    opt+='<option value="'+h+'">'+fmtHours(h)+' per study day</option>';
+  $("wHoursSel").innerHTML=opt;
+  $("wPresetRow").innerHTML=PRESETS.map(function(p){
+    return '<button type="button" class="preset" data-wpreset="'+p.days+","+p.hours+'"><b>'
+      +esc(p.name)+'</b><span>'+p.days+" days × "+fmtHours(p.hours)+"</span></button>";
+  }).join("");
+}
+function wizardRender(){
+  var d=wizardDraft;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-wizard-step]"),function(el){
+    el.classList.toggle("hidden",Number(el.getAttribute("data-wizard-step"))!==wizardStep);
+  });
+  Array.prototype.forEach.call($("wizardDots").children,function(el,i){
+    el.classList.toggle("on",i<=wizardStep);
+  });
+  $("wizardStepLabel").textContent="Step "+(wizardStep+1)+" of 5";
+  $("wizardBack").classList.toggle("hidden",wizardStep===0);
+  $("wizardSkip").classList.toggle("hidden",wizardStep===4);
+  $("wizardSkip").textContent=wizardStep===1?"I don't have a target date":"Skip";
+  $("wizardNext").textContent=wizardStep===4?"Start learning":"Next";
+  var googleBtn=$("wizardGoogle");
+  googleBtn.classList.toggle("hidden",
+    !(wizardStep===4&&!(typeof signedIn!=="undefined"&&signedIn)&&effectiveClientId()));
+  /* Duration step */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-wdur-unit]"),function(b){
+    var active=b.getAttribute("data-wdur-unit")===d.durationUnit;
+    b.classList.toggle("active",active); b.setAttribute("aria-pressed",active);
+  });
+  var slider=$("wDurSlider");
+  if(d.durationUnit==="months"){ slider.min="1"; slider.max="24"; slider.step="0.5"; }
+  else { slider.min="4"; slider.max="104"; slider.step="1"; }
+  if(document.activeElement!==slider)
+    slider.value=d.durationUnit==="months"
+      ?Math.min(24,Math.max(1,Math.round(d.durationWeeks/WEEKS_PER_MONTH*2)/2))
+      :Math.min(104,Math.max(4,Math.round(d.durationWeeks)));
+  $("wDurValue").textContent=fmtDuration(d.durationWeeks,d.durationUnit);
+  var finishKey=targetForWeeks(d.startDate,d.durationWeeks);
+  $("wDurReadout").innerHTML="192 hours in <b>"+fmtDuration(d.durationWeeks,d.durationUnit)
+    +"</b> needs about <b>"+fmtHours(Math.round(requiredHpw(d.durationWeeks)*2)/2)+" a week</b>. "
+    +(d.targetDate&&!d.targetSkipped
+      ?"That lands on your target: <b>"+fmtDate(parseKey(d.targetDate))+"</b>."
+      :"You'd finish around <b>"+fmtDate(parseKey(finishKey))+"</b>.");
+  /* Rhythm step */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-wdays]"),function(b){
+    var active=Number(b.getAttribute("data-wdays"))===d.daysPerWeek;
+    b.classList.toggle("active",active); b.setAttribute("aria-pressed",active);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-wpreset]"),function(b){
+    var p=b.getAttribute("data-wpreset").split(",").map(Number);
+    b.classList.toggle("active",p[0]===d.daysPerWeek&&p[1]===d.hoursPerDay);
+  });
+  if(document.activeElement!==$("wHoursSel")) $("wHoursSel").value=String(d.hoursPerDay);
+  var hpw=d.daysPerWeek*d.hoursPerDay;
+  var actualWeeks=Math.ceil(TOTAL_HOURS/hpw);
+  $("wRhythmReadout").innerHTML="<b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "
+    +fmtHours(d.hoursPerDay)+"</b> = "+fmtHours(hpw)+" a week → about <b>"+actualWeeks
+    +" weeks</b>, finishing around <b>"
+    +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>.";
+  var req=requiredHpw(d.durationWeeks), warn=$("wWarn");
+  if(req>35||req/d.daysPerWeek>8){
+    warn.className="banner";
+    warn.innerHTML="<b>Heads up:</b> hitting "+fmtDuration(d.durationWeeks,d.durationUnit)
+      +" needs about "+fmtHours(Math.round(req*2)/2)+" a week"
+      +(req/d.daysPerWeek>8?" — over 8 hours on each study day":"")
+      +". More study days or a longer timeline would be kinder, but you can continue if you want the sprint.";
+  }else if(hpw>25){
+    warn.className="banner";
+    warn.innerHTML="<b>That's an intensive pace ("+fmtHours(hpw)+" a week).</b> Protect your sleep and take real breaks — consistency beats raw speed.";
+  }else{ warn.className="banner hidden"; warn.innerHTML=""; }
+  /* Summary step */
+  var name=prettyName(d.displayName);
+  $("wSummaryTitle").textContent=name?("You're all set, "+name):"You're all set";
+  $("wSummary").innerHTML=
+    (name?"<b>"+esc(possessive(name))+" Study Plan</b><br>":"<b>Swift Study Plan</b><br>")
+    +"Pace: <b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "+fmtHours(d.hoursPerDay)
+    +"</b> ("+fmtHours(hpw)+" a week)<br>"
+    +"Timeline: <b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b>, finishing around <b>"
+    +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>"
+    +(d.targetDate&&!d.targetSkipped?"<br>Target date: <b>"+fmtDate(parseKey(d.targetDate))+"</b>":"")
+    +"<br>384 bite-size tasks · 192 hours · quizzes and notes along the way";
+}
+function openWizard(){
+  wizardInitDraft(); wizardStep=0;
+  $("wizardOverlay").classList.remove("hidden");
+  wizardRender();
+  var first=$("wName"); if(first) first.focus();
+}
+function closeWizard(){ $("wizardOverlay").classList.add("hidden"); }
+function wizardFinish(thenGoogle){
+  var d=wizardDraft;
+  updateSettings({
+    displayName:d.displayName.trim().slice(0,40),
+    targetDate:d.targetSkipped?"":d.targetDate,
+    durationWeeks:Math.round(d.durationWeeks*10)/10,
+    durationUnit:d.durationUnit,
+    daysPerWeek:d.daysPerWeek, hoursPerDay:d.hoursPerDay,
+    profileSetupDone:true, profilePromptDismissed:false
+  });
+  closeWizard(); showView("home"); window.scrollTo({top:0});
+  if(thenGoogle&&typeof signInWithGoogle==="function") signInWithGoogle();
+}
+function wizardSkipSetup(){
+  /* Closing the wizard counts as "seen" so it never nags on every visit;
+     the gentle Personalise prompt remains for existing users. */
+  updateSettings({profileSetupDone:true});
+  closeWizard();
+}
+function wizardNextStep(){
+  var d=wizardDraft;
+  if(wizardStep===0){ d.displayName=$("wName").value.trim().slice(0,40); }
+  if(wizardStep===1){
+    var v=$("wTarget").value;
+    if(v&&daysBetween(todayKey(),v)<7){
+      var msg=$("wTargetMsg");
+      msg.textContent="That date is very soon for a 192-hour course — pick a date at least a week away, or skip and choose a duration next.";
+      msg.className="msg show err"; return;
+    }
+    $("wTargetMsg").className="msg";
+    if(v){ d.targetDate=v; d.targetSkipped=false;
+      d.durationWeeks=Math.min(104,Math.max(4,weeksForTarget(d.startDate,v))); }
+    else { d.targetDate=""; d.targetSkipped=true; }
+  }
+  if(wizardStep===2){
+    d.hoursPerDay=suggestedHours(d.daysPerWeek,d.durationWeeks);
+  }
+  if(wizardStep===4){ wizardFinish(false); return; }
+  wizardStep++; wizardRender();
+}
+(function initWizard(){
+  $("wizardNext").addEventListener("click",wizardNextStep);
+  $("wizardBack").addEventListener("click",function(){
+    if(wizardStep>0){ wizardStep--; wizardRender(); }
+  });
+  $("wizardSkip").addEventListener("click",function(){
+    var d=wizardDraft;
+    if(wizardStep===0){ d.displayName=""; $("wName").value=""; wizardStep=1; wizardRender(); }
+    else if(wizardStep===1){ d.targetDate=""; d.targetSkipped=true; $("wTarget").value="";
+      $("wTargetMsg").className="msg"; wizardStep=2; wizardRender(); }
+    else if(wizardStep<4){ wizardStep++; wizardRender(); }
+  });
+  $("wizardClose").addEventListener("click",wizardSkipSetup);
+  $("wizardGoogle").addEventListener("click",function(){ wizardFinish(true); });
+  $("wName").addEventListener("input",function(){ wizardDraft.displayName=this.value; });
+  $("wTarget").addEventListener("change",function(){
+    if(this.value){ wizardDraft.targetDate=this.value; wizardDraft.targetSkipped=false; }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-wdur-unit]"),function(b){
+    b.addEventListener("click",function(){
+      wizardDraft.durationUnit=b.getAttribute("data-wdur-unit"); wizardRender();
+    });
+  });
+  $("wDurSlider").addEventListener("input",function(){
+    var d=wizardDraft, v=parseFloat(this.value);
+    d.durationWeeks=d.durationUnit==="months"?v*WEEKS_PER_MONTH:v;
+    if(d.targetDate&&!d.targetSkipped) d.targetDate=targetForWeeks(d.startDate,d.durationWeeks);
+    wizardRender();
+  });
+  document.addEventListener("click",function(ev){
+    if(!wizardDraft) return;
+    var db=ev.target.closest("[data-wdays]");
+    if(db){ wizardDraft.daysPerWeek=Number(db.getAttribute("data-wdays"));
+      wizardDraft.hoursPerDay=suggestedHours(wizardDraft.daysPerWeek,wizardDraft.durationWeeks);
+      wizardRender(); return; }
+    var pb=ev.target.closest("[data-wpreset]");
+    if(pb){ var p=pb.getAttribute("data-wpreset").split(",").map(Number);
+      wizardDraft.daysPerWeek=p[0]; wizardDraft.hoursPerDay=p[1];
+      wizardDraft.durationWeeks=Math.ceil(TOTAL_HOURS/(p[0]*p[1]));
+      if(wizardDraft.targetDate&&!wizardDraft.targetSkipped)
+        wizardDraft.targetDate=targetForWeeks(wizardDraft.startDate,wizardDraft.durationWeeks);
+      wizardRender(); }
+  });
+  $("wHoursSel").addEventListener("change",function(){
+    wizardDraft.hoursPerDay=parseFloat(this.value); wizardRender();
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!$("wizardOverlay").classList.contains("hidden")) wizardSkipSetup();
+  });
+})();
+function maybeShowWizard(){
+  var s=getSettings();
+  var hasProfile=!!(s.displayName||s.targetDate||s.durationWeeks);
+  if(hasProfile||s.profileSetupDone) return;
+  var existingUser=doneCount()>0||!!s.settingsUpdatedAt;
+  if(existingUser) return; /* gentle Personalise prompt instead */
+  openWizard();
+}
+var pendingWizardAfterSignIn=false;
+function maybeWizardAfterSignIn(){
+  if(!pendingWizardAfterSignIn) return;
+  pendingWizardAfterSignIn=false;
+  var s=getSettings();
+  var hasProfile=!!(s.displayName||s.targetDate||s.durationWeeks);
+  if(!hasProfile&&!s.profileSetupDone&&!s.profilePromptDismissed) openWizard();
+}
 
 /* ---------------- Theme: Light / Dark / System ----------------
    The head script applies the saved choice before first paint. The choice
@@ -1012,19 +1767,223 @@ function setTheme(choice){
   }
 })();
 
+/* ---------------- Task checks + bonus challenges ----------------
+   Ticking a task opens a short topic check; the task only counts complete
+   after passing (or after 2 wrong attempts + explanation + "Got it").
+   Already-completed tasks are grandfathered; a passed check never has to
+   be re-passed. Difficulty rises with the curriculum. Bonus challenges are
+   optional, one per module, worth points, and never block progress. */
+function difficultyFor(module){
+  if(module<=6) return "Easy";
+  if(module<=12) return "Medium";
+  if(module<=18) return "Hard";
+  return "Expert";
+}
+function shuffledOptions(correct,wrongs,seed){
+  var opts=[correct].concat(wrongs).map(function(text,i){ return {text:text,correct:i===0}; });
+  var rot=((seed%opts.length)+opts.length)%opts.length;
+  opts=opts.slice(rot).concat(opts.slice(0,rot));
+  if(seed%2) opts.reverse();
+  return opts;
+}
+function conceptQuestion(item,conceptIdx,kind){
+  var m=item.module, week=WEEKS[m-1], concepts=week[5];
+  var concept=concepts[((conceptIdx%4)+4)%4];
+  var others=concepts.filter(function(c){return c!==concept;});
+  var sessTitle=week[4][item.session-1][0];
+  var diff=difficultyFor(m), seed=m*31+item.session*7+item.ti*3+conceptIdx;
+  var hint="Hint: think back to “"+sessTitle+"” in Module "+m+" ("+week[0]+"). The idea you're looking for is connected to “"+concept[0]+"”.";
+  var explanation=concept[0]+" — "+concept[1];
+  if(kind==="tf"){
+    var truthful=(item.session+item.ti)%2===0;
+    var shown=truthful?concept[1]:others[seed%3][1];
+    return {type:"True or false",code:"",
+      prompt:(diff==="Expert"?"Interview statement — true or false? ":"True or false? ")
+        +"“"+concept[0]+"” means: "+shown,
+      options:shuffledOptions(truthful?"True":"False",[truthful?"False":"True"],seed),
+      hint:hint,explanation:(truthful?"True. ":"False. ")+explanation};
+  }
+  if(kind==="fill"){
+    return {type:"Fill in the blank",code:"",
+      prompt:"Fill in the blank — which concept fits this description? “_____ : "+concept[1]+"”",
+      options:shuffledOptions(concept[0],others.map(function(c){return c[0];}),seed),
+      hint:hint,explanation:explanation};
+  }
+  if(kind==="apply"){
+    return {type:diff==="Hard"||diff==="Expert"?"Choose the best approach":"Apply it",code:"",
+      prompt:(diff==="Easy"?"Which concept do you need here? "
+        :diff==="Medium"?"You're working on “"+sessTitle+"”. Which concept is most directly involved? "
+        :"Scenario: during “"+sessTitle+"”, a teammate asks how to handle this — "+concept[1].charAt(0).toLowerCase()+concept[1].slice(1)+" Which concept should you reach for?"),
+      options:shuffledOptions(concept[0],others.map(function(c){return c[0];}),seed+1),
+      hint:hint,explanation:explanation};
+  }
+  return {type:"Multiple choice",code:"",
+    prompt:(diff==="Easy"?"What best describes “"+concept[0]+"”?"
+      :diff==="Medium"?"In the context of “"+sessTitle+"”, what best describes “"+concept[0]+"”?"
+      :"An interviewer asks about “"+concept[0]+"” while discussing "+week[0].toLowerCase()+". Which answer is strongest?"),
+    options:shuffledOptions(concept[1],others.map(function(c){return c[1];}),seed),
+    hint:hint,explanation:explanation};
+}
+function bankQuestion(item,kind){
+  var bank=CHECK_BANK[item.module-1], seed=item.module*17+item.session;
+  if(kind==="predict"){
+    return {type:"Predict the output",code:bank[0],
+      prompt:"What happens when this runs?",
+      options:shuffledOptions(bank[1],bank[2],seed),
+      hint:"Hint: trace it line by line, saying each value out loud before you choose.",
+      explanation:bank[1]+". "+bank[6]};
+  }
+  return {type:"Spot the bug",code:bank[3],
+    prompt:"What's wrong here?",
+    options:shuffledOptions(bank[4],bank[5],seed+2),
+    hint:"Hint: look for the one thing that would stop this working as intended in Module "+item.module+" ("+WEEKS[item.module-1][0]+").",
+    explanation:bank[4]+". "+bank[6]};
+}
+function checkQuestionsFor(item){
+  var s=item.session;
+  if(item.ti===0) return [conceptQuestion(item,s-1,"mc")];                    /* Watch: 1 */
+  if(item.ti===3) return [conceptQuestion(item,s+2,"tf")];                    /* Recall: 1 */
+  if(item.ti===1){                                                            /* Code: 2 */
+    return s===1?[bankQuestion(item,"predict"),conceptQuestion(item,s,"apply")]
+                :[conceptQuestion(item,s-1,"fill"),conceptQuestion(item,s,"apply")];
+  }
+  /* AI / vibe-code: 2 */
+  return s===2?[bankQuestion(item,"bug"),conceptQuestion(item,s+1,"tf")]
+              :[conceptQuestion(item,s+1,"fill"),conceptQuestion(item,s+2,"mc")];
+}
+function bonusFor(module){
+  var t=BONUS_TEMPLATES[(module-1)%BONUS_TEMPLATES.length];
+  return {title:t[0],body:t[1].replace("{topic}",WEEKS[module-1][0].toLowerCase()),points:10};
+}
+function bonusCount(){ return Object.keys(state.bonus||{}).length; }
+function passedCheckCount(){
+  return Object.keys(state.checks||{}).filter(function(id){return state.checks[id]&&state.checks[id].passed;}).length;
+}
+function totalPoints(){ return bonusCount()*10+passedCheckCount()*2; }
+function syncPoints(){ state.points=totalPoints(); }
+function bonusHTML(module){
+  var b=bonusFor(module), done=!!(state.bonus&&state.bonus[module]);
+  return '<div class="bonus-card'+(done?" done":"")+'"><h4>⭐ Bonus challenge — '+esc(b.title)
+    +' <span class="chip">optional · 5–10 min · +'+b.points+' points</span></h4>'
+    +'<div class="small">'+esc(b.body)+'</div>'
+    +'<div class="row" style="margin-top:12px"><button class="btn '+(done?"secondary":"")
+    +'" data-bonus="'+module+'" aria-pressed="'+done+'">'
+    +(done?"✓ Bonus done — tap to undo":"Complete bonus +"+b.points+" ⭐")+'</button></div></div>';
+}
+function completeTask(id){
+  state.done[id]=true; state.doneAt[id]=nowISO(); delete state.deletedTasks[id];
+  var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+  syncPoints(); touch(); rerender(); reopenAround(id);
+}
+var currentCheck=null;
+function openCheck(item){
+  currentCheck={item:item,questions:checkQuestionsFor(item),qi:0,wrong:0,assisted:false};
+  $("checkOverlay").classList.remove("hidden");
+  renderCheckQuestion();
+}
+function closeCheck(){ currentCheck=null; $("checkOverlay").classList.add("hidden"); }
+function renderCheckQuestion(){
+  var c=currentCheck, q=c.questions[c.qi];
+  c.wrong=0;
+  $("checkStepLabel").textContent="Quick check · question "+(c.qi+1)+" of "+c.questions.length+" · "+q.type;
+  $("checkDiff").textContent=difficultyFor(c.item.module);
+  $("checkTitle").textContent=c.item.task.kind+" check";
+  $("checkTaskLine").textContent="Module "+c.item.module+" · "+WEEKS[c.item.module-1][0]
+    +" — pass this to tick off “"+c.item.task.title+"”. Wrong answers just give you a hint; no penalty.";
+  $("checkPrompt").textContent=q.prompt;
+  var code=$("checkCode");
+  code.textContent=q.code||""; code.classList.toggle("hidden",!q.code);
+  $("checkFeedback").className="check-feedback"; $("checkFeedback").innerHTML="";
+  $("checkContinue").classList.add("hidden");
+  $("checkOpts").innerHTML=q.options.map(function(opt,i){
+    return '<button class="opt" data-check-opt="'+i+'">'+esc(opt.text)+'</button>';
+  }).join("");
+}
+function recordCheckAttempt(id,passed,assisted){
+  if(!state.checks[id]) state.checks[id]={passed:false,attempts:0};
+  state.checks[id].attempts=(state.checks[id].attempts||0)+1;
+  if(passed){ state.checks[id].passed=true; state.checks[id].passedAt=nowISO();
+    if(assisted) state.checks[id].assisted=true; }
+  syncPoints(); touch();
+}
+function checkAnswered(optIdx,btn){
+  var c=currentCheck; if(!c) return;
+  var q=c.questions[c.qi], opt=q.options[optIdx];
+  var fb=$("checkFeedback"), cont=$("checkContinue");
+  if(opt.correct){
+    btn.classList.add("correct");
+    Array.prototype.forEach.call($("checkOpts").children,function(b){ b.disabled=true; });
+    recordCheckAttempt(c.item.id,false,false);
+    fb.className="check-feedback show good";
+    fb.innerHTML="<b>Correct — nicely done.</b> "+esc(q.explanation);
+    cont.textContent=c.qi+1<c.questions.length?"Next question":"Mark task complete ✓";
+    cont.classList.remove("hidden"); cont.focus();
+    return;
+  }
+  c.wrong++;
+  btn.classList.add("wrong"); btn.disabled=true;
+  recordCheckAttempt(c.item.id,false,false);
+  if(c.wrong>=2){
+    c.assisted=true;
+    Array.prototype.forEach.call($("checkOpts").children,function(b,i){
+      b.disabled=true; if(q.options[i].correct) b.classList.add("correct");
+    });
+    fb.className="check-feedback show hint";
+    fb.innerHTML="<b>No stress — here's the idea:</b> "+esc(q.explanation)
+      +" Read it, make sure it clicks, then continue. You'll meet this again in the module quiz.";
+    cont.textContent=c.qi+1<c.questions.length?"Got it — next question":"Got it — mark complete ✓";
+    cont.classList.remove("hidden"); cont.focus();
+  }else{
+    fb.className="check-feedback show hint";
+    fb.innerHTML="<b>Not quite — try again.</b> "+esc(q.hint);
+  }
+}
+(function initCheck(){
+  $("checkOpts").addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-check-opt]");
+    if(b&&!b.disabled) checkAnswered(Number(b.getAttribute("data-check-opt")),b);
+  });
+  $("checkContinue").addEventListener("click",function(){
+    var c=currentCheck; if(!c) return;
+    if(c.qi+1<c.questions.length){ c.qi++; renderCheckQuestion(); return; }
+    var id=c.item.id, assisted=c.assisted;
+    if(!state.checks[id]) state.checks[id]={passed:false,attempts:0};
+    state.checks[id].passed=true; state.checks[id].passedAt=nowISO();
+    if(assisted) state.checks[id].assisted=true;
+    closeCheck();
+    completeTask(id);
+  });
+  $("checkClose").addEventListener("click",closeCheck);
+  $("checkCancel").addEventListener("click",closeCheck);
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!$("checkOverlay").classList.contains("hidden")) closeCheck();
+  });
+})();
+
 /* ---------------- Interactions ---------------- */
 document.addEventListener("click",function(ev){
   var link=ev.target.closest("[data-stop]"); if(link){ ev.stopPropagation(); return; }
   var head=ev.target.closest("[data-week-toggle]");
   if(head){ var wk=$("week-"+head.getAttribute("data-week-toggle"));
     wk.classList.toggle("open"); head.setAttribute("aria-expanded", wk.classList.contains("open")); return; }
+  var bonusBtn=ev.target.closest("[data-bonus]");
+  if(bonusBtn){ var bm=bonusBtn.getAttribute("data-bonus");
+    if(state.bonus[bm]) delete state.bonus[bm]; else state.bonus[bm]=nowISO();
+    var tkb=todayKey(); if(state.studyDays.indexOf(tkb)===-1) state.studyDays.push(tkb);
+    syncPoints(); touch(); rerender();
+    var wkEl=$("week-"+planWeekForTaskId(bm+"-4-3")); if(wkEl) wkEl.classList.add("open");
+    return; }
   var task=ev.target.closest("[data-task]");
   if(task){ var id=task.getAttribute("data-task");
-    if(state.done[id]){ delete state.done[id]; delete state.doneAt[id]; state.deletedTasks[id]=nowISO(); }
-    else { state.done[id]=true; state.doneAt[id]=nowISO(); delete state.deletedTasks[id];
-      var tk=todayKey(); if(state.studyDays.indexOf(tk)===-1) state.studyDays.push(tk);
+    if(state.done[id]){
+      delete state.done[id]; delete state.doneAt[id]; state.deletedTasks[id]=nowISO();
+      syncPoints(); touch(); rerender(); reopenAround(id);
+    }else if(state.checks[id]&&state.checks[id].passed){
+      completeTask(id); /* already passed once — no re-check needed */
+    }else{
+      openCheck(ALL_TASKS[TASK_INDEX[id]]);
     }
-    touch(); rerender(); reopenAround(id); return; }
+    return; }
   var quizBtn=ev.target.closest("[data-quiz]");
   if(quizBtn){ var parts=quizBtn.getAttribute("data-quiz").split(":").map(Number);
     var w=parts[0],q=parts[1],choice=parts[2];
@@ -1054,19 +2013,25 @@ $("continueBtn").addEventListener("click",function(){
   }
   window.scrollTo({top:0,behavior:"smooth"});
 });
+var currentView="home", viewScroll={};
 function showView(which){
-  $("view-plan").classList.toggle("hidden",which!=="plan");
-  $("view-sync").classList.toggle("hidden",which!=="sync");
-  $("tab-plan").setAttribute("aria-selected",which==="plan");
-  $("tab-sync").setAttribute("aria-selected",which==="sync");
-  window.scrollTo({top:0});
+  if(["home","plan","sync","future"].indexOf(which)===-1) which="home";
+  viewScroll[currentView]=window.scrollY||0;
+  currentView=which;
+  ["home","plan","sync","future"].forEach(function(v){
+    $("view-"+v).classList.toggle("hidden",v!==which);
+    $("tab-"+v).setAttribute("aria-selected",v===which);
+  });
+  $("menuPanel").classList.remove("open");
+  $("menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo({top:viewScroll[which]||0});
 }
-$("tab-plan").addEventListener("click",function(){showView("plan");});
-$("tab-sync").addEventListener("click",function(){showView("sync");});
-$("goSyncBtn").addEventListener("click",function(){showView("sync");});
-$("tab-avail").addEventListener("click",function(){
-  showView("plan");
-  $("availability").scrollIntoView({behavior:"smooth",block:"start"});
+Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(b){
+  b.addEventListener("click",function(){ showView(b.getAttribute("data-view")); });
+});
+$("menuBtn").addEventListener("click",function(){
+  var open=$("menuPanel").classList.toggle("open");
+  this.setAttribute("aria-expanded",open);
 });
 </script>
 <script>
@@ -1098,12 +2063,6 @@ var tokenClient=null, tokenClientForId="";
 
 function setStatus(text,kind){
   var el=$("syncStatus"); el.textContent=text; el.className="status"+(kind?" "+kind:"");
-  var banner=$("syncBanner");
-  if(kind==="ok"){ banner.className="banner ok"; banner.innerHTML="<b>Your progress is saved.</b> Sign in with the same Gmail on your phone, tablet or another computer and everything will be there."; }
-  else if(sessionExpired){ banner.className="banner"; banner.innerHTML="<b>Please sign in again.</b> Your progress is safe on this device — tap Sign in to keep saving to your Google Drive."; }
-  else if(signedIn){ banner.className="banner"; banner.innerHTML="<b>Signed in, but saving needs attention.</b> Your progress is still saved on this device — open Cloud sync and tap Try saving again."; }
-  else if(effectiveClientId()){ banner.className="banner"; banner.innerHTML="<b>Save your progress everywhere:</b> tap Sign in and continue with Google. Until then, progress is saved on this device only."; }
-  else { banner.className="banner"; banner.innerHTML="<b>Sign-in is being set up by the site owner.</b> You can still use the full plan — progress is saved on this device and will carry over when sign-in is ready."; }
   $("retryBtn").classList.toggle("hidden", !(signedIn && lastSyncError));
 }
 function timeNow(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -1155,6 +2114,7 @@ function onTokenResponse(resp){
   accessToken=resp.access_token;
   tokenExpiresAt=Date.now()+Math.max(60,(resp.expires_in||3600)-60)*1000;
   signedIn=true; sessionExpired=false; lastSyncError="";
+  pendingWizardAfterSignIn=true;
   showMsg("authMsg","","");
   updateAuthUI();
   syncWithCloud(true);
@@ -1321,12 +2281,29 @@ function mergeStates(local,cloud){
   var days={};
   (local.studyDays||[]).concat(cloud.studyDays||[]).forEach(function(d){ days[d]=true; });
   out.studyDays=Object.keys(days).sort();
+  var checkIds={};
+  Object.keys(local.checks||{}).concat(Object.keys(cloud.checks||{})).forEach(function(id){ checkIds[id]=true; });
+  Object.keys(checkIds).forEach(function(id){
+    var a=(local.checks||{})[id]||{}, b=(cloud.checks||{})[id]||{};
+    out.checks[id]={passed:!!(a.passed||b.passed),
+      attempts:Math.max(a.attempts||0,b.attempts||0),
+      passedAt:[a.passedAt||"",b.passedAt||""].sort().pop()||undefined,
+      assisted:!!(a.assisted||b.assisted)||undefined};
+  });
+  Object.keys(local.bonus||{}).concat(Object.keys(cloud.bonus||{})).forEach(function(m){
+    var a=(local.bonus||{})[m], b=(cloud.bonus||{})[m];
+    out.bonus[m]=a&&b?[a,b].sort()[0]:(a||b);
+  });
+  var derived=Object.keys(out.bonus).length*10
+    +Object.keys(out.checks).filter(function(id){return out.checks[id].passed;}).length*2;
+  out.points=Math.max(local.points||0,cloud.points||0,derived);
   return out;
 }
 function adoptState(incoming){
   var openWeeks=Array.prototype.map.call(document.querySelectorAll(".week.open"),function(el){return el.id;});
   state=normalizeState(incoming);
   saveLocal(); rerender();
+  if(getSettings().profileSetupDone||getSettings().displayName) closeWizard();
   applyTheme(getSettings().theme||"system",true);
   openWeeks.forEach(function(id){ var el=$(id); if(el) el.classList.add("open"); });
 }
@@ -1359,6 +2336,7 @@ async function syncWithCloud(manual){
     showMsg("syncMsg","","");
     updateAuthUI();
     setStatus("Saved "+timeNow(),"ok");
+    maybeWizardAfterSignIn();
   }catch(err){
     if(err&&err.status===401){ expireSession(); }
     else{
@@ -1452,7 +2430,13 @@ $("importFile").addEventListener("change",function(ev){
 });
 
 /* ---------------- Init ---------------- */
+try{
+  var lastVisit=localStorage.getItem("swift-last-visit");
+  window.__visitedBefore=!!(lastVisit&&lastVisit!==todayKey());
+  localStorage.setItem("swift-last-visit",todayKey());
+}catch(e){}
 rerender();
+maybeShowWizard();
 if(cameFromSetupLink && config){
   showView("sync");
   showMsg("cfgMsg","Setup code received — this device has the Google Client ID. Now tap Continue with Google.","ok");

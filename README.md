@@ -4,6 +4,12 @@ A free, open-source Swift + AI/vibe-coding study plan for becoming job-ready as 
 
 **Live site:** https://ngkannan7-del.github.io/swift-study-plan/
 
+## Version 2.1
+
+- **Home page dedicated to learning** — welcome-back greeting by name, motivation about your next task, hours of learning completed and ⭐ points; My plan, Sign in & sync, Future updates, Privacy and GitHub live under a menu.
+- **Setup wizard** — your name (the site becomes e.g. "Gopi's Study Plan"), target finish date with skip, duration slider with Weeks/Months toggle, and study rhythm with auto-suggested hours.
+- **Quiz-gated tasks** — completing a task requires passing a short topic check, Easy → Expert as modules progress, with hints and explanations; optional bonus fun challenges earn points.
+
 ## Version 2
 
 - **Personalised availability** — set your study days per week (1–7) and hours per day (0.5–8). The same 192-hour curriculum (384 bite-size tasks, quizzes, notes, milestones) reshapes into your own schedule: 4 days × 2h finishes in 24 weeks, 7 days × 5h in about 6 weeks, 3 days × 1h in 64 weeks. Changing pace never loses progress.
