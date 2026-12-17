@@ -1445,13 +1445,48 @@ label.field{font-size:var(--t-headline);font-weight:700;margin:22px 0 8px}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 
+/* ---------- v2.9: menu categories + home Play/Continue into Focus ---------- */
+.menu-panel .menu-signin.tab{width:auto;align-self:flex-start;border-radius:999px;
+  padding:11px 22px;min-height:44px;margin:6px 4px 2px;font-weight:700;
+  justify-content:center;text-align:center}
+.menu-account{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:transparent;border:0;border-radius:16px;padding:10px 6px;cursor:pointer;
+  color:var(--ink);font:inherit}
+.menu-account:hover{background:var(--surface2)}
+.menu-avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:17px}
+.menu-account-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.menu-account-text b{font-size:16px;letter-spacing:-.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.menu-account-text small{color:var(--muted);font-size:13px;font-weight:600}
+.menu-appearance{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;border-top:1px solid var(--hairline)}
+.menu-appearance .menu-label{font-size:16px;font-weight:600}
+.menu-panel .menu-theme{display:flex}
+button.continue-play{border:0;cursor:pointer;font:inherit;z-index:2;
+  transition:transform .18s cubic-bezier(.2,.9,.3,1)}
+button.continue-play:hover{transform:scale(1.07)}
+button.continue-play:active{transform:scale(.96)}
+.continue-thumb.has-video{cursor:pointer}
+.continue-card{transition:transform .25s cubic-bezier(.2,.9,.3,1),opacity .25s ease}
+.continue-card.launching{transform:scale(.985);opacity:.94}
+.focus-overlay.from-home .focus-stage{animation:focusLaunch .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes focusLaunch{from{opacity:0;transform:translateY(16px) scale(.94)}
+  to{opacity:1;transform:none}}
+.focus-error{background:#1c1c1e;color:#f5f5f7;border:1px solid #3a3a3c;border-radius:16px;
+  padding:34px 24px;text-align:center;aspect-ratio:16/9;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px}
+.focus-error p{margin:0;color:#a1a1a6;line-height:1.55;max-width:44ch}
+.focus-bottom a.btn{text-decoration:none;display:inline-flex;align-items:center}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
   <button class="brand" id="brandHome" type="button" aria-label="Swift Study Plan — home">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span>
-    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.8</span>
+    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.9</span>
   </button>
   <div class="top-actions">
     <button class="wallet-pill" id="walletPill" type="button" title="Bonus credits — open the Style shop">🪙 0</button>
@@ -1469,25 +1504,35 @@ label.field{font-size:var(--t-headline);font-weight:700;margin:22px 0 8px}
     <div class="menu-head"><b>Menu</b>
       <button type="button" class="menu-close" id="menuCloseBtn" aria-label="Close menu">✕</button>
     </div>
-    <button class="tab signin-btn menu-signin" id="headerSignInBtn" type="button">Sign in</button>
+    <button class="tab signin-btn menu-signin" id="headerSignInBtn" type="button">Sign in with Google</button>
+    <button class="menu-account hidden" id="menuAccountBtn" type="button" aria-label="Account and sync">
+      <span class="menu-avatar" id="menuAvatar" aria-hidden="true">✓</span>
+      <span class="menu-account-text"><b id="menuAccountName">Connected</b><small>Connected · progress syncing to Drive</small></span>
+      <span class="menu-chev" aria-hidden="true">›</span>
+    </button>
     <nav class="tabs" role="tablist" aria-label="Menu">
-      <button type="button" class="menu-group-btn" data-menu-group="learn" aria-expanded="false" aria-controls="menuGroup-learn"><span class="menu-group-name">Learn</span><span class="menu-group-count">4</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="menu-group-btn" data-menu-group="learn" aria-expanded="false" aria-controls="menuGroup-learn"><span class="menu-group-name">Learn</span><span class="menu-group-count">5</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
       <div class="menu-group-body" id="menuGroup-learn" hidden>
+      <button class="tab" id="menuContinueBtn" type="button"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">Continue course</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="menu-label">Home</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-sessions" role="tab" aria-selected="false" data-view="sessions"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="menu-label">All sessions</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-recap" role="tab" aria-selected="false" data-view="recap"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg></span><span class="menu-label">Recap</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-help" role="tab" aria-selected="false" data-view="help"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="menu-label">Help me</span><span class="menu-chev" aria-hidden="true">›</span></button>
       </div>
-      <button type="button" class="menu-group-btn" data-menu-group="mystuff" aria-expanded="false" aria-controls="menuGroup-mystuff"><span class="menu-group-name">My stuff</span><span class="menu-group-count">5</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
-      <div class="menu-group-body" id="menuGroup-mystuff" hidden>
-      <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="menu-label">My plan</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button type="button" class="menu-group-btn" data-menu-group="progress" aria-expanded="false" aria-controls="menuGroup-progress"><span class="menu-group-name">Progress</span><span class="menu-group-count">2</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <div class="menu-group-body" id="menuGroup-progress" hidden>
       <button class="tab" id="tab-stats" role="tab" aria-selected="false" data-view="stats"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="menu-label">Stats</span><span class="menu-chev" aria-hidden="true">›</span></button>
-      <button class="tab" id="menuYtBtn" type="button"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">YouTube &amp; ads</span><span class="menu-chev" aria-hidden="true">›</span></button>
-      <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-1-1-2 .4-.8 1.4-1 2.5-1H17a4 4 0 0 0 4-4"/></svg></span><span class="menu-label">Style shop</span><span class="menu-chev" aria-hidden="true">›</span></button>
-      <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 3.8 3.8 0 0 0 6 19z"/><path d="M12 12v7M9.5 14.5 12 12l2.5 2.5"/></svg></span><span class="menu-label">Sign in &amp; sync</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="menu-label">My plan &amp; calendar</span><span class="menu-chev" aria-hidden="true">›</span></button>
       </div>
-      <button type="button" class="menu-group-btn" data-menu-group="more" aria-expanded="false" aria-controls="menuGroup-more"><span class="menu-group-name">More</span><span class="menu-group-count">4</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
-      <div class="menu-group-body" id="menuGroup-more" hidden>
+      <button type="button" class="menu-group-btn" data-menu-group="personalise" aria-expanded="false" aria-controls="menuGroup-personalise"><span class="menu-group-name">Personalise</span><span class="menu-group-count">2</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <div class="menu-group-body" id="menuGroup-personalise" hidden>
+      <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-1-1-2 .4-.8 1.4-1 2.5-1H17a4 4 0 0 0 4-4"/></svg></span><span class="menu-label">Style shop</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <div class="menu-appearance"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 1 0-18z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">Appearance</span><div class="theme-toggle menu-theme" role="group" aria-label="Theme"><button type="button" data-theme-choice-btn="light" aria-pressed="false">☀ Light</button><button type="button" data-theme-choice-btn="system" aria-pressed="false">◐ System</button><button type="button" data-theme-choice-btn="dark" aria-pressed="false">☾ Dark</button></div></div>
+      </div>
+      <button type="button" class="menu-group-btn" data-menu-group="account" aria-expanded="false" aria-controls="menuGroup-account"><span class="menu-group-name">Account &amp; settings</span><span class="menu-group-count">6</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <div class="menu-group-body" id="menuGroup-account" hidden>
+      <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 3.8 3.8 0 0 0 6 19z"/><path d="M12 12v7M9.5 14.5 12 12l2.5 2.5"/></svg></span><span class="menu-label">Sign in &amp; sync</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      <button class="tab" id="menuYtBtn" type="button"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">YouTube &amp; ads</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-future" role="tab" aria-selected="false" data-view="future"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><span class="menu-label">Future updates</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <a class="nav-link" href="privacy.html"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="menu-label">Privacy</span><span class="menu-chev" aria-hidden="true">›</span></a>
       <a class="nav-link" href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span><span class="menu-label">GitHub</span><span class="menu-chev" aria-hidden="true">›</span></a>
@@ -1495,12 +1540,6 @@ label.field{font-size:var(--t-headline);font-weight:700;margin:22px 0 8px}
       </div>
     </nav>
     <div class="menu-foot">
-      <span class="menu-foot-label">Appearance</span>
-      <div class="theme-toggle menu-theme" role="group" aria-label="Theme">
-        <button type="button" data-theme-choice-btn="light" aria-pressed="false">☀ Light</button>
-        <button type="button" data-theme-choice-btn="system" aria-pressed="false">◐ System</button>
-        <button type="button" data-theme-choice-btn="dark" aria-pressed="false">☾ Dark</button>
-      </div>
       <div class="status" id="syncStatus">Checking sync…</div>
     </div>
   </div>
@@ -1515,7 +1554,7 @@ label.field{font-size:var(--t-headline);font-weight:700;margin:22px 0 8px}
       <div class="continue-thumb" id="continueThumbWrap">
         <img id="continueThumb" alt="" loading="lazy">
         <span class="continue-thumb-shade" aria-hidden="true"></span>
-        <span class="continue-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <button type="button" class="continue-play" id="homePlayBtn" aria-label="Play your current video in focus mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
         <span class="continue-level" id="continueLevel">Basics</span>
         <span class="home-ring" aria-hidden="true">
           <svg viewBox="0 0 44 44"><circle class="home-ring-track" cx="22" cy="22" r="18"></circle><circle class="home-ring-fg" id="homeRingFg" cx="22" cy="22" r="18"></circle></svg>
@@ -1839,6 +1878,7 @@ label.field{font-size:var(--t-headline);font-weight:700;margin:22px 0 8px}
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <details class="how"><summary>Changelog</summary>
     <ul class="roadmap">
+      <li><b>Version 2.9 — menu categories + home Play into Focus.</b> The menu is regrouped into <b>Learn</b> (Continue course, Home, All sessions, Recap, Help me), <b>Progress</b> (Stats, My plan &amp; calendar), <b>Personalise</b> (Style shop, Appearance) and <b>Account &amp; settings</b> (Sign in &amp; sync, YouTube &amp; ads, Future updates, Privacy, GitHub, Developer options), one group open at a time. Sign-in is now a small pill, shown only when signed out; signed in, your name row sits at the top. On the home page, tapping the <b>▶ play button</b> on the thumbnail or <b>Continue my course</b> now transitions straight into <b>Focus mode</b> and starts or resumes your current video at your saved position — exiting pauses and returns you to the course. The player also loads more reliably: it starts inside your tap, and if tracking or the embed fails you get a clear message plus an Open in YouTube fallback instead of a blank box.</li>
       <li><b>Version 2.8 — premium UI/UX overhaul.</b> A proper Apple Developer / LinkedIn Learning visual system: layered solid surfaces, refined type scale, orange kept for the main action and progress only, neutral secondary controls, a course-hero Continue card with thumbnail and progress ring, icon stat tiles, iOS-style grouped menu, restyled calendar, wheel pickers and wizard, and a cleaner course view with a full-width Questions button and icon action pills. Everything works exactly as before — same progress, sync and rules.</li>
       <li><b>Version 2.7 — Next button, no skipping, pause &amp; resume.</b> The course view now has a <b>← Previous</b> and a big <b>Next task →</b> bar pinned at the bottom, always visible on your phone — no hunting. If the current task is not finished, it reads <b>Preview next →</b>: you can look ahead, but completing a future task stays locked until the current one is done, and finishing the questions brings up a <b>Next task →</b> prompt straight away. <b>No skipping after the introduction:</b> the +30s button is gone, <b>Skip intro</b> works once only at the very start, and seeking forward past the furthest point you have genuinely watched snaps back with “Watch to unlock ahead” (seeking back to rewatch is always fine; playback speed is capped at 1.5×). <b>Pause &amp; resume:</b> leaving the page, switching app or exiting Focus mode pauses the video and saves your exact position, watched parts and question progress on this device and in Google Drive — come back and tap <b>Resume at 4:32</b> to carry on paused exactly where you left off. The course header no longer sticks over the video while you scroll.</li>
       <li><b>Version 2.4 — availability calendar.</b> Instead of just “days per week”, tap the actual dates you're available in the setup wizard or <b>My plan</b>: quick actions for Weekdays, Weekends, Every day and Clear, a <b>repeat this weekly pattern</b> switch, and tap any specific future date off for holidays or on as a one-off. Presets set a calendar pattern in one tap. Sessions are placed only on available dates, your expected finish and next 7 session dates update live, and if your target date needs more hours per available day than you've chosen, the plan says so and suggests adding days or hours. Your calendar syncs through Google Drive with your settings.</li>
@@ -3569,7 +3609,7 @@ function videoPanelHTML(item){
     +(!external&&canSkipIntro(item.id)
       ?'<button type="button" class="btn secondary" data-video-skip-intro="'+item.id+'">Skip intro ⏭</button>'
       :"")
-    +(!external&&ytSettings.focusMode!=="off"
+    +(!external
       ?'<button type="button" class="btn secondary" data-video-focus="'+item.id+'">'
         +(ytSettings.focusMode==="trial"?"◎ Focus (trial)":"◎ Focus")+'</button>'
       :"")
@@ -3651,7 +3691,7 @@ function refreshVideoPanel(id){
 }
 var ytApiPromise=null, activePlayer=null, activeVideoTaskId=null,
     playerPollTimer=null, playerLastPos=null, playerLastSave=0, playerWasPlaying=false,
-    playerLastTickAt=0;
+    playerLastTickAt=0, playerReadyId=null;
 function loadYouTubeApi(){
   if(window.YT&&window.YT.Player) return Promise.resolve();
   if(ytApiPromise) return ytApiPromise;
@@ -3684,7 +3724,7 @@ function destroyActivePlayer(save){
     }catch(e){}
   }
   activePlayer=null; activeVideoTaskId=null; playerLastPos=null;
-  playerWasPlaying=false; playerLastTickAt=0;
+  playerWasPlaying=false; playerLastTickAt=0; playerReadyId=null;
 }
 function showVideoFallback(id){
   var panel=$("video-panel-"+id); if(!panel) return;
@@ -3750,19 +3790,36 @@ function startVideoPlayer(id){
   var item=ALL_TASKS[TASK_INDEX[id]]; if(!item||!item.task.video) return;
   var frame=$("video-frame-"+id); if(!frame) return;
   destroyActivePlayer(true);
-  frame.innerHTML='<div id="yt-player-'+id+'" style="position:absolute;inset:0"></div>';
-  activeVideoTaskId=id;
   var v=videoState(id);
   var startAt=(v.pos>5&&watchedPct(id)<90)?Math.floor(v.pos):0;
+  /* Insert the official embed synchronously inside the tap, with
+     autoplay + resume position in the URL. Creating the player only
+     after the API script loads loses the user gesture on phones, so
+     audible autoplay was blocked and Focus looked broken. The API
+     then wraps this same iframe for watch tracking; if the API or
+     tracking fails, the video itself still plays and the fallback
+     confirm is offered with a clear message. */
+  var origin=(location.protocol==="http:"||location.protocol==="https:")
+    ?"&origin="+encodeURIComponent(location.origin):"";
+  frame.innerHTML='<iframe id="yt-player-'+id+'" title="'+esc(item.task.video.title)+'" '
+    +'src="https://www.youtube-nocookie.com/embed/'+item.task.video.id
+    +'?autoplay=1&start='+startAt+'&rel=0&modestbranding=1&playsinline=1'
+    +'&enablejsapi=1&iv_load_policy=3&fs=1'+origin+'" '
+    +'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" '
+    +'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  activeVideoTaskId=id; playerReadyId=null;
+  var readyTimer=setTimeout(function(){
+    if(activeVideoTaskId===id&&playerReadyId!==id){
+      setVideoNotice(id,"Still loading… if the video doesn't start, tap ▶ in the player, or use Open in YouTube and confirm below.");
+      showVideoFallback(id);
+    }
+  },9000);
   loadYouTubeApi().then(function(){
-    if(activeVideoTaskId!==id) return;
-    var vars={rel:0,modestbranding:1,playsinline:1,enablejsapi:1,iv_load_policy:3,fs:1,start:startAt};
+    if(activeVideoTaskId!==id||!$("yt-player-"+id)) return;
     activePlayer=new YT.Player("yt-player-"+id,{
-      host:"https://www.youtube-nocookie.com",
-      videoId:item.task.video.id,
-      playerVars:vars,
       events:{
         onReady:function(ev){
+          playerReadyId=id; clearTimeout(readyTimer);
           try{
             var dur=ev.target.getDuration();
             if(dur>0){ v.duration=dur; persistVideo(id,false); }
@@ -3799,10 +3856,19 @@ function startVideoPlayer(id){
             persistVideo(id,true);
           }
         },
-        onError:function(){ showVideoFallback(id); }
+        onError:function(){
+          clearTimeout(readyTimer);
+          setVideoNotice(id,"This video couldn't load here — open it in YouTube, watch it there, then exit Focus and confirm below the video.");
+          showVideoFallback(id);
+        }
       }
     });
-  }).catch(function(){ showVideoFallback(id); });
+  }).catch(function(){
+    if(activeVideoTaskId!==id) return;
+    clearTimeout(readyTimer);
+    setVideoNotice(id,"Watch tracking couldn't load, but the video should still play — tap ▶ if it is paused. If questions don't unlock, exit Focus and confirm below the video.");
+    showVideoFallback(id);
+  });
 }
 /* Skip intro only — once, at the very start. There is no +30s and no
    skipping after the introduction. Intro target: the video's known
@@ -4264,6 +4330,12 @@ function refreshStats(){
     if(ck) ck.textContent=(done?"Continue · ":"Up next · ")+levelByKey(next.level).name
       +(next.task.video?" · Video "+fmtClock(next.task.video.secs):" · Module "+next.module);
     var cl=$("continueLevel"); if(cl) cl.textContent=levelByKey(next.level).name;
+    var hpb=$("homePlayBtn"), tw0=$("continueThumbWrap");
+    if(hpb){ var hasVid=!!next.task.video;
+      hpb.classList.toggle("hidden",!hasVid);
+      if(tw0) tw0.classList.toggle("has-video",hasVid);
+      if(hasVid) hpb.setAttribute("aria-label",
+        (videoState(next.id).pos>5?"Resume ":"Play ")+next.task.video.title+" in focus mode"); }
     var th=$("continueThumb"), tw=$("continueThumbWrap");
     if(th&&tw){
       if(next.task.video){ th.onerror=function(){tw.classList.add("no-thumb");}; th.onload=function(){tw.classList.remove("no-thumb");}; th.src="https://i.ytimg.com/vi/"+next.task.video.id+"/hqdefault.jpg"; tw.classList.remove("no-thumb"); }
@@ -4275,7 +4347,8 @@ function refreshStats(){
       ?"Full path complete 🎉"
       :goalName+" complete 🎉";
     var ck2=$("continueKicker"); if(ck2) ck2.textContent="Goal complete";
-    var tw2=$("continueThumbWrap"); if(tw2) tw2.classList.add("no-thumb");
+    var tw2=$("continueThumbWrap"); if(tw2){ tw2.classList.add("no-thumb"); tw2.classList.remove("has-video"); }
+    var hpb2=$("homePlayBtn"); if(hpb2) hpb2.classList.add("hidden");
     $("continueBtn").textContent=settings.goalLevel==="advanced"?"Review my course":"Continue to the next level";
   }
   var cs=courseStatsData();
@@ -6487,6 +6560,9 @@ document.addEventListener("change",function(ev){
 });
 $("continueBtn").addEventListener("click",function(){
   var settings=getSettings();
+  /* Home Continue transitions into Focus mode and plays/resumes the
+     current video; non-video tasks fall through to the course view. */
+  if(window.__continueInFocus&&window.__continueInFocus()) return;
   if(nextTaskItem()){ openCourse(null); return; }
   var idx=LEVELS.indexOf(levelByKey(settings.goalLevel));
   if(idx<LEVELS.length-1){
@@ -6575,7 +6651,17 @@ function updateAuthUI(){
   var hasClientId=!!effectiveClientId();
   $("signinSetupNote").classList.toggle("hidden",hasClientId||signedIn);
   $("googleSignInBtn").disabled=!hasClientId;
-  $("headerSignInBtn").textContent=signedIn?"Connected ✓":"Sign in";
+  var pill=$("headerSignInBtn");
+  if(pill){ pill.classList.toggle("hidden",signedIn);
+    pill.textContent="Sign in with Google"; }
+  var acct=$("menuAccountBtn");
+  if(acct){ acct.classList.toggle("hidden",!signedIn);
+    if(signedIn){
+      var nm=((getSettings().displayName)||"").trim();
+      var nameEl=$("menuAccountName"), avEl=$("menuAvatar");
+      if(nameEl) nameEl.textContent=nm||"Connected";
+      if(avEl) avEl.textContent=nm?nm.charAt(0).toUpperCase():"✓";
+    } }
 }
 function gisReady(){ return !!(window.google && google.accounts && google.accounts.oauth2); }
 function initGoogle(){
@@ -6644,6 +6730,8 @@ $("headerSignInBtn").addEventListener("click",function(){
   if(signedIn||!effectiveClientId()){ showView("sync"); return; }
   signInWithGoogle();
 });
+var menuAccountBtn=$("menuAccountBtn");
+if(menuAccountBtn) menuAccountBtn.addEventListener("click",function(){ showView("sync"); });
 function clearSession(expired){
   accessToken=null; tokenExpiresAt=0; signedIn=false; driveFileId=null;
   sessionExpired=!!expired;
@@ -7554,7 +7642,7 @@ initGoogle();
     var fBtn=$("focusModeBtn"), fStatus=$("focusStatus");
     if(fBtn) fBtn.textContent=s.focusMode==="off"?"Enable focus mode (trial)":"Turn off";
     if(fStatus) fStatus.innerHTML=s.focusMode==="off"
-      ?"Off — videos play inline."
+      ?"Off — course videos play inline. Home ▶ / Continue still opens Focus."
       :s.focusMode==="on"
         ?"On — video opens large. Exit: ✕, Escape, outside, Back."
         :"Trial — video opens large. Keep it if you like it.";
@@ -7646,6 +7734,11 @@ initGoogle();
     if(returnFocus) menuBtn.focus({preventScroll:true});
   }
   window.__closeMenu=function(){ closeMenu(false,false); };
+  /* Heading into Focus: close the drawer WITHOUT history.back().
+     A queued back-traversal lands after Focus pushes its own entry
+     and would immediately exit Focus (menu Continue looked broken). */
+  function closeMenuForFocus(){ if(menuOpen) closeMenu(true,false); }
+  window.__closeMenuForFocus=closeMenuForFocus;
   window.__toggleMenu=function(){
     if(menuOpen) closeMenu(false,true); else openMenu();
   };
@@ -7666,7 +7759,7 @@ initGoogle();
   });
   /* Links/sign-in leaving the drawer close it (tabs close via showView) */
   menuPanel.addEventListener("click",function(ev){
-    if(ev.target.closest("a.nav-link")||ev.target.closest("#headerSignInBtn"))
+    if(ev.target.closest("a.nav-link")||ev.target.closest("#headerSignInBtn")||ev.target.closest("#menuAccountBtn"))
       closeMenu(false,false);
   });
   document.addEventListener("click",function(ev){
@@ -7677,8 +7770,8 @@ initGoogle();
   document.addEventListener("keydown",function(ev){
     if(ev.key==="Escape"&&menuOpen) closeMenu(false,true);
   });
-  window.addEventListener("popstate",function(){
-    if(menuOpen) closeMenu(true,false);
+  window.addEventListener("popstate",function(ev){
+    if(menuOpen&&!(ev.state&&ev.state.menuOpen)) closeMenu(true,false);
   });
   var brand=$("brandHome");
   if(brand) brand.addEventListener("click",function(){ showView("home"); });
@@ -7786,8 +7879,7 @@ initGoogle();
     var s=getSettings(); s.focusMode=mode; s.settingsUpdatedAt=nowISO();
     state.settings=s; touch(); syncYtUI();
     Array.prototype.forEach.call(document.querySelectorAll("[data-video-focus]"),function(b){
-      b.textContent=mode==="trial"?"Focus (trial)":"Focus";
-      b.classList.toggle("hidden",mode==="off");
+      b.textContent=mode==="trial"?"◎ Focus (trial)":"◎ Focus";
     });
   }
   function buildFocusOverlay(){
@@ -7808,6 +7900,7 @@ initGoogle();
       +' · Esc, click outside, or Back to exit</span><span class="spacer"></span>'
       +'<button type="button" class="btn secondary" id="focusSkipIntro">Skip intro ⏭</button>'
       +'<button type="button" class="btn secondary hidden" id="focusResume">Resume</button>'
+      +'<a class="btn secondary" id="focusYtLink" href="https://www.youtube.com" target="_blank" rel="noopener">Open in YouTube</a>'
       +'<button type="button" class="btn" id="focusQuestions" disabled>Questions unlock at 90% watched</button></div>';
     document.body.appendChild(focusOverlay);
     $("focusClose").addEventListener("click",function(){ exitFocus(false); });
@@ -7870,29 +7963,85 @@ initGoogle();
         :"Questions unlock at 90% watched · "+pct+"%";
     }
   }
-  function enterFocus(id,autoplay){
+  function resumeFocusPlayback(id){
+    if(activeVideoTaskId===id){
+      /* Player already exists for this video (paused on exit, or the
+         embed is still loading with autoplay in its URL): play it
+         where it left off instead of rebuilding it. */
+      if(activePlayer&&playerReadyId===id){
+        try{ activePlayer.playVideo(); }catch(e){}
+      }
+      return;
+    }
+    startVideoPlayer(id);
+  }
+  function enterFocus(id,autoplay,fromHome){
     var item=ALL_TASKS[TASK_INDEX[id]];
-    var frame=$("video-frame-"+id);
-    if(!item||!frame) return;
+    if(!item||!item.task.video) return false;
     buildFocusOverlay();
+    if(focusId===id&&!focusOverlay.classList.contains("hidden")){
+      if(autoplay) resumeFocusPlayback(id);
+      return true;
+    }
+    var frame=$("video-frame-"+id);
+    if(!frame){
+      /* No inline frame yet (e.g. straight from Home): render the
+         course view that owns this task, behind the overlay, so
+         exiting Focus lands on the course with questions ready. */
+      try{ openCourse(id); }catch(e){}
+      frame=$("video-frame-"+id);
+    }
+    var reusing=!!(focusId&&!focusOverlay.classList.contains("hidden"));
+    if(reusing){
+      /* Switching videos inside Focus: pause and put the old frame
+         back home, reuse the overlay and its history entry. */
+      if(typeof pauseActiveVideo==="function") pauseActiveVideo(focusId);
+      var oldFrame=$("video-frame-"+focusId);
+      if(oldFrame&&focusPlaceholder&&focusPlaceholder.parentNode){
+        focusPlaceholder.parentNode.insertBefore(oldFrame,focusPlaceholder);
+        focusPlaceholder.parentNode.removeChild(focusPlaceholder);
+      }
+      focusPlaceholder=null;
+    }
     focusId=id;
-    focusPlaceholder=document.createComment("focus-frame-home");
-    frame.parentNode.insertBefore(focusPlaceholder,frame);
-    $("focusStage").appendChild(frame);
+    var stage=$("focusStage");
+    stage.innerHTML="";
+    if(frame&&frame.parentNode){
+      focusPlaceholder=document.createComment("focus-frame-home");
+      frame.parentNode.insertBefore(focusPlaceholder,frame);
+      stage.appendChild(frame);
+    }else{
+      /* Overlay always opens, even if the inline player is missing:
+         clear message plus a working YouTube fallback, never a
+         silent no-op. */
+      focusPlaceholder=null;
+      stage.innerHTML='<div class="focus-error"><b>The player could not open here.</b>'
+        +'<p>Open this lesson in YouTube instead, watch it there, then exit Focus and confirm below the video.</p>'
+        +'<a class="btn" href="https://www.youtube.com/watch?v='+item.task.video.id
+        +'" target="_blank" rel="noopener">Open in YouTube</a></div>';
+    }
     $("focusTitle").textContent=item.task.video.title;
+    var ytLink=$("focusYtLink");
+    if(ytLink) ytLink.href="https://www.youtube.com/watch?v="+item.task.video.id
+      +"&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB";
     var hint=$("focusHint");
     if(hint) hint.textContent="Focus mode"
       +(getSettings().focusMode==="trial"?" (trial)":"")
       +" · Esc, click outside, or Back to exit";
+    closeMenuForFocus();
+    focusOverlay.classList.toggle("from-home",!!fromHome);
     focusOverlay.classList.remove("hidden");
     document.body.classList.add("focus-open");
-    try{ history.pushState({focusMode:true},""); focusPushed=true; }
-    catch(e){ focusPushed=false; }
+    if(!reusing){
+      try{ history.pushState({focusMode:true},""); focusPushed=true; }
+      catch(e){ focusPushed=false; }
+    }
     updateFocusMeta();
     clearInterval(focusTimer);
     focusTimer=setInterval(updateFocusMeta,1000);
-    var close=$("focusClose"); if(close) close.focus();
-    if(autoplay&&activeVideoTaskId!==id) startVideoPlayer(id);
+    var close=$("focusClose"); if(close) close.focus({preventScroll:true});
+    if(autoplay) resumeFocusPlayback(id);
+    return true;
   }
   function exitFocus(fromPop){
     if(!focusId||!focusOverlay||focusOverlay.classList.contains("hidden")) return;
@@ -7907,6 +8056,7 @@ initGoogle();
     }
     focusPlaceholder=null;
     focusOverlay.classList.add("hidden");
+    focusOverlay.classList.remove("from-home");
     document.body.classList.remove("focus-open");
     clearInterval(focusTimer); focusTimer=null;
     var wasTrial=getSettings().focusMode==="trial";
@@ -7942,8 +8092,8 @@ initGoogle();
     box.classList.remove("hidden");
     var keep=$("focusKeep"); if(keep) keep.focus();
   }
-  window.addEventListener("popstate",function(){
-    if(focusId) exitFocus(true);
+  window.addEventListener("popstate",function(ev){
+    if(focusId&&!(ev.state&&ev.state.focusMode)) exitFocus(true);
   });
   document.addEventListener("keydown",function(ev){
     if(ev.key==="Escape"&&focusId) exitFocus(false);
@@ -7953,8 +8103,7 @@ initGoogle();
     var focusBtn=ev.target.closest("[data-video-focus]");
     if(focusBtn){
       ev.preventDefault(); ev.stopPropagation();
-      enterFocus(focusBtn.getAttribute("data-video-focus"),
-        activeVideoTaskId!==focusBtn.getAttribute("data-video-focus"));
+      enterFocus(focusBtn.getAttribute("data-video-focus"),true);
       return;
     }
     var playBtn=ev.target.closest("[data-video-play]");
@@ -7968,6 +8117,41 @@ initGoogle();
   if(focusModeBtn) focusModeBtn.addEventListener("click",function(){
     var mode=getSettings().focusMode;
     setFocusModeSetting(mode==="off"?"trial":"off",true);
+  });
+
+  /* ---------- Home ▶ / Continue / menu Continue -> Focus ----------
+     One tap transitions into Focus mode and starts or resumes the
+     current video at the saved position, inside the tap gesture so
+     autoplay is allowed. Non-video tasks return false and the
+     caller opens the course view as before. This works even if
+     Focus was turned off for course-page clicks: pressing Play or
+     Continue on Home is an explicit request for it. */
+  function continueInFocus(){
+    var next=nextTaskItem();
+    if(!next||!next.task.video) return false;
+    closeMenuForFocus(); /* before showView can queue a history.back() */
+    var card=document.querySelector(".continue-card");
+    if(card){
+      card.classList.add("launching");
+      setTimeout(function(){ card.classList.remove("launching"); },450);
+    }
+    openCourse(null); /* renders the current task behind the overlay */
+    return enterFocus(next.id,true,true);
+  }
+  window.__continueInFocus=continueInFocus;
+  var homePlayBtn=$("homePlayBtn");
+  if(homePlayBtn) homePlayBtn.addEventListener("click",function(){
+    if(!continueInFocus()) openCourse(null);
+  });
+  var thumbWrap=$("continueThumbWrap");
+  if(thumbWrap) thumbWrap.addEventListener("click",function(ev){
+    if(ev.target.closest("#homePlayBtn")) return; /* button handles it */
+    var next=nextTaskItem();
+    if(next&&next.task.video) continueInFocus();
+  });
+  var menuContinueBtn=$("menuContinueBtn");
+  if(menuContinueBtn) menuContinueBtn.addEventListener("click",function(){
+    if(!continueInFocus()) openCourse(null);
   });
 
 
