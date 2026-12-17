@@ -709,7 +709,7 @@ label.field{font-weight:600;letter-spacing:-.01em}
 .dur-value{font-size:2.3rem;font-weight:700;letter-spacing:-.035em;line-height:1.05}
 .dur-finish{font-size:1.02rem;padding:9px 16px}
 .dur-readout{background:var(--bg);border-radius:var(--radius);padding:16px 18px;margin:0}
-.avail-grid{grid-template-columns:1fr 1fr 1.15fr;gap:14px;margin-top:14px}
+.avail-grid{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 
 /* ---------- Wizard ---------- */
 .wizard-overlay{background:rgba(0,0,0,.55);padding-top:32px}
@@ -721,11 +721,11 @@ label.field{font-weight:600;letter-spacing:-.01em}
 .wizard-close{background:var(--chip);border:0}
 .wizard-step-anim{animation:stepIn .3s cubic-bezier(.2,.9,.3,1)}
 @keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.wizard-wheels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.wizard-wheels{display:grid;grid-template-columns:minmax(0,340px);justify-content:center;gap:14px;margin-top:14px}
 .wheel-card-centre{max-width:280px;margin:16px auto 4px}
 .wizard-card .dur-head{margin-top:14px}
 .wizard-summary{border-radius:var(--radius);padding:20px;line-height:1.75;font-size:1.02rem}
-.wizard-actions{margin-top:26px}
+.wizard-actions{margin-top:26px;position:sticky;bottom:-1px;background:var(--card);padding:14px 0 4px;z-index:2}
 .wizard-actions .btn{padding:13px 26px}
 .check-feedback,.check-results{border-radius:var(--radius)}
 
@@ -834,6 +834,118 @@ details.card summary{min-height:44px;display:flex;align-items:center}
 }
 
 
+/* ---------- Simple home + Course view (v2.3) ---------- */
+.hero-main{display:flex;flex-direction:column}
+.hero-main .hero-eyebrow{order:0}
+.hero-main .greeting{order:1}
+.hero-main .milestone{order:2}
+.hero-main .continue-card{order:3}
+.hero-main .motivation{order:4}
+.hero-main .plan-line{order:5}
+.continue-card .btn-hero{flex:1 1 auto;min-width:min(260px,100%);padding:17px 28px;font-size:1.08rem}
+.continue-stats{margin:14px 0 0;font-weight:700;line-height:1.55}
+.continue-stats .muted{font-weight:600}
+.course-head{position:sticky;top:64px;z-index:15;background:var(--card);
+  border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);
+  box-shadow:var(--shadow-md);padding:16px 18px;margin:20px 0 16px}
+.course-head-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.course-head h2{margin:0;font-size:1.35rem;letter-spacing:-.025em;flex:1;min-width:160px}
+.course-stats{margin:10px 0 10px;font-size:1.02rem;font-weight:700;line-height:1.55}
+.course-stats .muted{font-weight:600}
+.course-current{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-sm);
+  padding:8px 18px 18px;margin:0 0 16px}
+.course-current .task{border-top:0}
+.course-kicker{margin:14px 0 0;font-weight:700;color:var(--accent)}
+.course-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.course-nav .btn{width:100%}
+.course-list{background:var(--card);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-sm);
+  padding:8px;margin:0 0 16px}
+.course-list-item{display:flex;gap:12px;align-items:flex-start;width:100%;
+  text-align:left;background:none;border:0;border-top:1px solid var(--line);
+  padding:13px 10px;color:var(--ink);border-radius:10px}
+.course-list-item:first-child{border-top:0}
+.course-list-item:hover{background:var(--bg)}
+.course-list-item .box{flex:0 0 auto;width:27px;height:27px;border-radius:50%;
+  border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;
+  font-weight:900;color:#fff;margin-top:1px;font-size:.85rem}
+.course-list-item.done .box{background:var(--good);border-color:var(--good)}
+.course-list-item .tt{flex:1;min-width:0;line-height:1.45}
+.course-list-item .tt b{display:block}
+.course-list-item .tt span{color:var(--muted);font-size:.88rem}
+.course-empty{padding:16px;color:var(--muted);line-height:1.55}
+.skip-note{font-weight:600}
+@media(max-width:720px){
+  .hero{padding-top:18px}
+  .greeting{font-size:1.85rem;margin-bottom:12px}
+  .hero-eyebrow{margin-bottom:4px}
+  .motivation{font-size:1rem;line-height:1.55;margin:2px 0 14px}
+  .plan-line{display:none}
+  .continue-card{padding:18px;margin-bottom:14px}
+  .continue-card .row{flex-direction:column;align-items:stretch}
+  .continue-card .btn{width:100%;flex:none}
+  .hero-side{padding:14px 16px;grid-template-columns:auto 1fr;justify-items:stretch;
+    text-align:left;align-items:center}
+  .hero-side .ring-wrap,.hero-side .ring{width:76px;height:76px}
+  .ring-centre b{font-size:1.15rem}
+  .ring-centre span{font-size:.72rem}
+  .stats-primary{grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .stats-primary .stat{padding:12px 8px;text-align:center}
+  .stats-primary .stat b{font-size:1.12rem}
+  .stats-primary .stat span{font-size:.68rem;line-height:1.35;display:block}
+  .course-head{top:58px;padding:14px}
+  .course-current{padding:4px 12px 14px}
+  .course-nav{grid-template-columns:1fr}
+  .section-head{margin-top:26px}
+}
+@media(max-width:430px){
+  .hero-side{grid-template-columns:auto 1fr;justify-items:stretch;text-align:left}
+  .stats-primary .stat span{font-size:.64rem}
+}
+
+
+/* ---------- Availability calendar ---------- */
+.cal-card{background:var(--bg);border:1px solid var(--line);
+  border-radius:calc(var(--radius) + 4px);padding:16px;margin:14px 0}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal-head b{flex:1;font-size:1.08rem;letter-spacing:-.02em}
+.cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.15rem;font-weight:700}
+.cal-nav:disabled{opacity:.35}
+.cal-quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cal-quick button{border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:9px 15px;font-weight:600;min-height:44px}
+.cal-quick button:hover{border-color:var(--accent)}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 6px}
+.cal-weekdays button{border:1px solid transparent;background:none;color:var(--muted);
+  font-weight:700;font-size:.82rem;min-height:44px;border-radius:10px;padding:4px 0}
+.cal-weekdays button.on{color:var(--accent);background:var(--accent-soft);
+  border-color:var(--line)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{aspect-ratio:1;min-height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-weight:600;font-size:.98rem;
+  display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.cal-day.blank{border:0;background:none}
+.cal-day.avail{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+  font-weight:800}
+.cal-day.exception{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);
+  text-decoration:line-through}
+.cal-day.extra{box-shadow:inset 0 0 0 2px var(--card)}
+.cal-day.today{outline:2px solid var(--ink);outline-offset:1px}
+.cal-day:disabled{opacity:.32}
+.cal-repeat{display:flex;align-items:center;gap:14px;margin:14px 0 4px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.cal-repeat .grow{flex:1;min-width:0}
+.cal-legend{color:var(--muted);font-size:.86rem;line-height:1.55;margin:10px 0 0}
+.next-sessions{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;line-height:1.65;margin:14px 0}
+@media(max-width:720px){
+  .cal-card{padding:12px}
+  .cal-grid,.cal-weekdays{gap:4px}
+  .cal-day{border-radius:10px;font-size:.92rem}
+}
+
 /* ---------- Focus / Theatre mode (trial) ---------- */
 .focus-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -879,7 +991,7 @@ body.focus-open{overflow:hidden}
 <header class="topbar"><div class="topbar-in">
   <button class="brand" id="brandHome" type="button" aria-label="Swift Study Plan — home">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span>
-    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.2</span>
+    <span id="brandName">Swift Study Plan</span> <span class="v2badge">v2.4</span>
   </button>
   <div class="top-actions">
     <button class="wallet-pill" id="walletPill" type="button" title="Bonus credits — open the Style shop">🪙 0</button>
@@ -935,9 +1047,11 @@ body.focus-open{overflow:hidden}
           <p class="continue-label">Continue learning</p>
           <p class="next-session" id="nextSessionLine"></p>
           <div class="row">
-            <button class="btn btn-hero" id="continueBtn">Continue where I left off</button>
+            <button class="btn btn-hero" id="continueBtn">Continue my course</button>
             <button class="btn secondary" id="goPlanBtn" type="button">My plan &amp; pace</button>
           </div>
+          <p class="continue-stats" id="continueStats" aria-live="polite"></p>
+          <div class="bar" style="margin-top:10px" aria-label="Course progress"><i id="continueBar" style="width:0%"></i></div>
         </div>
         <p class="plan-line" id="heroSub"></p>
       </div>
@@ -986,6 +1100,25 @@ body.focus-open{overflow:hidden}
   </section>
 </section>
 
+<section id="view-course" class="hidden" aria-labelledby="courseTitle">
+  <div class="course-head">
+    <div class="course-head-top">
+      <button type="button" class="btn secondary" id="courseBackBtn">← Home</button>
+      <h2 id="courseTitle">My course</h2>
+      <button type="button" class="btn secondary hidden" id="courseCurrentBtn">Back to current task</button>
+    </div>
+    <p class="course-stats" id="courseStats" aria-live="polite"></p>
+    <div class="bar" aria-label="Course progress"><i id="courseBar" style="width:0%"></i></div>
+  </div>
+  <div id="courseCurrent"></div>
+  <div class="course-nav">
+    <button type="button" class="btn secondary" id="coursePrevBtn" aria-expanded="false" aria-controls="coursePrevList">Previous tasks</button>
+    <button type="button" class="btn secondary" id="courseNextBtn" aria-expanded="false" aria-controls="courseNextList">What's coming next</button>
+  </div>
+  <div id="coursePrevList" class="hidden"></div>
+  <div id="courseNextList" class="hidden"></div>
+</section>
+
 <section id="view-plan" class="hidden">
   <section class="card" id="availability" aria-labelledby="availTitle">
     <h2 id="availTitle">My plan</h2>
@@ -1027,15 +1160,12 @@ body.focus-open{overflow:hidden}
     </div>
     <input class="legacy-hidden" type="range" id="durSlider" min="1" max="104" step="1" value="24" aria-label="How long you want to take" tabindex="-1" aria-hidden="true">
 
-    <h3>Study rhythm</h3>
+    <h3>Your availability calendar</h3>
+    <p class="small muted">Tap the dates you're available to study. Turn on <b>repeat this weekly pattern</b> and your plan follows those weekdays every week — then tap a specific future date to switch it off for holidays or busy days. Presets set a pattern in one tap and keep your holiday exceptions.</p>
     <div class="presets" id="presetRow" role="group" aria-label="Pace presets"></div>
+    <div id="planCalendar"></div>
+    <div class="daybtns legacy-hidden" id="dayBtns" aria-hidden="true"></div>
     <div class="avail-grid">
-      <div class="wheel-card">
-        <label class="field wheel-label" id="daysLabel">Study days per week</label>
-        <div class="wheel-slot" id="daysWheel"></div>
-        <p class="wheel-hint">Scroll, swipe or use ↑ ↓ keys</p>
-        <div class="daybtns legacy-hidden" id="dayBtns" role="group" aria-labelledby="daysLabel" aria-hidden="true"></div>
-      </div>
       <div class="wheel-card">
         <label class="field wheel-label" id="hoursLabel">Hours per study day</label>
         <div class="wheel-slot" id="hoursWheel"></div>
@@ -1049,7 +1179,7 @@ body.focus-open{overflow:hidden}
           <button type="button" class="date-chip" data-date-chip="startDate" data-special="today">Today</button>
           <button type="button" class="date-chip" data-date-chip="startDate" data-special="monday">Next Monday</button>
         </div>
-        <p class="small muted date-note">Study days run from your start date, with rest days at the end of each week.</p>
+        <p class="small muted date-note">Sessions are placed only on your available calendar dates, starting from your start date.</p>
       </div>
     </div>
     <div class="stats">
@@ -1058,9 +1188,10 @@ body.focus-open{overflow:hidden}
       <div class="stat"><b id="avSessions">96</b><span>study sessions</span></div>
       <div class="stat"><b class="small-b" id="avFinish">—</b><span>last session at current rhythm</span></div>
     </div>
+    <div class="next-sessions" id="nextSessions" aria-live="polite"></div>
     <p class="small" id="availSummary" aria-live="polite"></p>
     <div class="banner hidden" id="availWarn"></div>
-    <p class="small muted">Study days run from your start date, with rest days at the end of each week — so starting on a Monday at 4 days a week means Monday to Thursday. “Your Week” headings on the home page are your personal plan weeks; “Module” labels show where each task sits in the 24-module curriculum, and each module quiz appears when you finish that module's content.</p>
+    <p class="small muted">Sessions land only on dates you marked available — unavailable days, holidays and busy dates are skipped automatically. “Your Week” headings on the home page are calendar weeks from your start date; “Module” labels show where each task sits in the 24-module curriculum. Your availability calendar syncs with your settings through Google Drive.</p>
     <div class="row">
       <button class="btn secondary" id="redoWizardBtn" type="button">Redo the setup wizard</button>
       <button class="btn" id="backHomeBtn" type="button">Back to learning</button>
@@ -1223,6 +1354,8 @@ body.focus-open{overflow:hidden}
     <h2 id="roadmapTitle">What's new &amp; future updates</h2>
     <h3>Changelog</h3>
     <ul class="roadmap">
+      <li><b>Version 2.4 — availability calendar.</b> Instead of just “days per week”, tap the actual dates you're available in the setup wizard or <b>My plan</b>: quick actions for Weekdays, Weekends, Every day and Clear, a <b>repeat this weekly pattern</b> switch, and tap any specific future date off for holidays or on as a one-off. Presets set a calendar pattern in one tap. Sessions are placed only on available dates, your expected finish and next 7 session dates update live, and if your target date needs more hours per available day than you've chosen, the plan says so and suggests adding days or hours. Your calendar syncs through Google Drive with your settings.</li>
+      <li><b>Version 2.3 — simple home, course view and Skip intro.</b> The home page now leads with one big <b>Continue my course</b> button — no scrolling to find it on your phone — with your task number, % completed and hours/tasks left right on the card. Continuing opens your <b>current task only</b>, with <b>Previous tasks</b> and <b>What's coming next</b> lists you can open when you want them, and the stats header stays visible. Leaving <b>Focus mode</b> now pauses the video and saves your place. Videos gained <b>Skip intro ⏭</b> and <b>+30s</b> buttons: skipped time never counts as watched, and a skipped intro is removed from the 90% calculation so it cannot block completion.</li>
       <li><b>Version 2.2 — premium redesign with scroll-wheel pickers.</b> The site now looks and feels like a modern developer-learning app: a clean learning-only home page with a progress ring and Continue learning card, course-style level cards, and everything else neatly grouped in the Menu (Learn, My stuff, More). Choosing your pace is now an iOS-style scroll wheel — study days, hours per study day and how long you want to take all snap into place with mouse wheel, touch swipe, drag or arrow keys, in both the setup wizard and <b>My plan</b>, with your expected finish date shown prominently beside your duration. New <b>Menu → YouTube &amp; ads</b> setting: connect your YouTube account, tell the site if you have YouTube Premium (ad-free comes from your own Premium signed in to this browser — the site never blocks ads, and free accounts may see them), and choose embedded tracked watching or opening videos in YouTube/the app with honest manual confirmation. Clicking a video now opens <b>Focus mode (trial)</b> — large player on near-black, everything else hidden, exit with ✕/Escape/click outside/Back, with a keep-or-decline prompt after your first exit. All progress, credits, styles and Google Drive sync work exactly as before.</li>
       <li><b>Version 2.1 — expected finish date next to your duration.</b> Wherever you choose how long to take — the setup wizard and <b>My plan</b> — the real calendar date now sits right beside it, like “68 weeks · Expected finish: Thu, 6 Apr 2028”, and updates live as you slide, switch between weeks and months, or change your start date. The wizard summary shows the same expected finish date, and the pace-based last-session date is labelled separately so the two never get mixed up.</li>
       <li><b>Version 2.1 — Developer options reset.</b> A password-locked <b>Developer options</b> section in the menu (a casual lock against accidental taps, not real security on a static site) lets the owner reset task progress only — keeping profile, credits, styles, chats and Recap marks — or do a full reset of everything, after a confirmation dialog explaining exactly what clears. The cleared state syncs to Google Drive so other devices match.</li>
@@ -1374,16 +1507,12 @@ body.focus-open{overflow:hidden}
     </div>
 
     <div data-wizard-step="4" class="hidden">
-      <h2>Your study rhythm</h2>
-      <p class="small muted">We've suggested hours per day to hit your timeline. Adjust the days and we'll re-suggest — or tap a preset.</p>
+      <h2>When are you available?</h2>
+      <p class="small muted">Tap the dates you can study. With <b>repeat this weekly pattern</b> on, those weekdays repeat every week and you can tap specific dates off for holidays. We've suggested hours per available day to hit your timeline — or tap a preset pattern.</p>
       <div class="presets" id="wPresetRow" role="group" aria-label="Pace presets"></div>
+      <div id="wizardCalendar"></div>
+      <div class="daybtns legacy-hidden" id="wDayBtns" aria-hidden="true"></div>
       <div class="wizard-wheels">
-        <div class="wheel-card">
-          <label class="field wheel-label" id="wDaysLabel">Study days per week</label>
-          <div class="wheel-slot" id="wDaysWheel"></div>
-          <p class="wheel-hint">Scroll or swipe</p>
-          <div class="daybtns legacy-hidden" id="wDayBtns" role="group" aria-labelledby="wDaysLabel" aria-hidden="true"></div>
-        </div>
         <div class="wheel-card">
           <label class="field wheel-label" id="wHoursLabel">Hours per study day</label>
           <div class="wheel-slot" id="wHoursWheel"></div>
@@ -1461,8 +1590,8 @@ body.focus-open{overflow:hidden}
   </div>
 </div>
 <footer class="footer">
-  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.2</span> — an open-source, personalised plan in 3 levels — Basics (~40h), Intermediate (+64h), Advanced (+96h), about 200 hours in total (estimate) — released under the MIT Licence.
-  Version 2.2: premium redesign with iOS-style scroll-wheel pace pickers and a grouped menu. The 19 Swift Basics videos by Swiftful Thinking play inside the site with watched-progress tracking and quiz-gated completion; honest totals first, pace derived from your goal. Videos are streamed by YouTube's official player only after you press play (YouTube may set cookies); nothing is downloaded or rehosted, and ads are never blocked.
+  <b id="footerBrand">Swift Study Plan</b> <span class="v2badge">v2.4</span> — an open-source, personalised plan in 3 levels — Basics (~40h), Intermediate (+64h), Advanced (+96h), about 200 hours in total (estimate) — released under the MIT Licence.
+  Version 2.4: availability calendar — tap your available dates, repeat a weekly pattern, switch holiday dates off, and sessions land only on available dates with target-feasibility guidance. Version 2.3 added the simple home with Continue my course at the top, a current-task course view with Previous / What's coming next lists and task stats, Focus mode pauses on exit, and Skip intro / +30s video buttons. Version 2.2 added the premium redesign with iOS-style scroll-wheel pace pickers and a grouped menu. The 19 Swift Basics videos by Swiftful Thinking play inside the site with watched-progress tracking and quiz-gated completion; honest totals first, pace derived from your goal. Videos are streamed by YouTube's official player only after you press play (YouTube may set cookies); nothing is downloaded or rehosted, and ads are never blocked.
   Sign in with Google and your progress, including video progress, is stored in your own Google Drive app data folder; no server, no analytics, and the site owner cannot see your progress.
   <a href="privacy.html">Privacy policy</a> · Source: <a href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener">github.com/ngkannan7-del/swift-study-plan</a>
 </footer>
@@ -2435,6 +2564,100 @@ var BONUS_TEMPLATES=[
    slots (a long video takes 2-3 slots) so a study day matches the chosen
    hours. Existing task IDs never change; the four old Module 1 "watch the
    whole course" tasks are replaced by the 19 video tasks (sb-0..sb-18). */
+
+/* ---- Availability calendar ----
+   Stored inside settings, so it syncs through Google Drive with the
+   rest of the profile. pattern = weekdays (JS getDay: 0=Sun..6=Sat)
+   that repeat weekly; exceptions = specific dates switched off
+   (holidays); extraDates = specific dates switched on outside the
+   pattern; dates = explicit chosen dates when repeat is off. */
+var WEEKDAY_NAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var PRESET_PATTERNS={3:[1,3,5],4:[1,2,3,4],5:[1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+function validDateKey(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k||""); }
+function cleanDateList(list){
+  var seen={}, out=[];
+  (Array.isArray(list)?list:[]).forEach(function(k){
+    if(validDateKey(k)&&!seen[k]){ seen[k]=true; out.push(k); }
+  });
+  return out.sort().slice(0,600);
+}
+function normalizeAvailability(raw,daysPerWeek,startDate){
+  if(raw&&typeof raw==="object"&&Array.isArray(raw.pattern)){
+    var seen={}, pattern=[];
+    raw.pattern.forEach(function(d){
+      d=Number(d);
+      if(d>=0&&d<=6&&!seen[d]){ seen[d]=true; pattern.push(d); }
+    });
+    return {pattern:pattern.sort(),
+      repeatWeekly:raw.repeatWeekly!==false,
+      dates:cleanDateList(raw.dates),
+      exceptions:cleanDateList(raw.exceptions),
+      extraDates:cleanDateList(raw.extraDates)};
+  }
+  /* Legacy pace (N days a week from the start date) becomes the same
+     weekdays as a repeating pattern, so existing plans don't move. */
+  var pattern=[], start=parseKey(startDate||todayKey());
+  for(var i=0;i<Math.min(7,daysPerWeek||4);i++){
+    var wd=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i).getDay();
+    if(pattern.indexOf(wd)===-1) pattern.push(wd);
+  }
+  return {pattern:pattern.sort(),repeatWeekly:true,dates:[],exceptions:[],extraDates:[]};
+}
+function cloneAvailability(a){
+  return {pattern:(a.pattern||[]).slice(),repeatWeekly:a.repeatWeekly!==false,
+    dates:(a.dates||[]).slice(),exceptions:(a.exceptions||[]).slice(),
+    extraDates:(a.extraDates||[]).slice()};
+}
+function isAvailableDate(key,avail){
+  if(!avail) return false;
+  if(avail.repeatWeekly){
+    if((avail.exceptions||[]).indexOf(key)!==-1) return false;
+    if((avail.extraDates||[]).indexOf(key)!==-1) return true;
+    return (avail.pattern||[]).indexOf(parseKey(key).getDay())!==-1;
+  }
+  return (avail.dates||[]).indexOf(key)!==-1;
+}
+function effectiveDaysPerWeek(avail){
+  if(!avail) return 0;
+  if(avail.repeatWeekly) return (avail.pattern||[]).length;
+  var dates=avail.dates||[];
+  if(!dates.length) return 0;
+  var spanWeeks=Math.max(1,(daysBetween(dates[0],dates[dates.length-1])+1)/7);
+  return Math.min(7,Math.round(dates.length/spanWeeks*10)/10);
+}
+function availabilityLabel(avail){
+  if(!avail) return "";
+  if(!avail.repeatWeekly){
+    var n=(avail.dates||[]).length;
+    return n?n+" chosen date"+(n===1?"":"s"):"no dates chosen";
+  }
+  var p=(avail.pattern||[]).slice().sort(function(a,b){
+    return ((a+6)%7)-((b+6)%7); });
+  if(!p.length) return "no days chosen";
+  if(p.length===7) return "every day";
+  if(p.join(",")==="1,2,3,4,5") return "Mon–Fri";
+  if(p.join(",")==="0,6") return "weekends";
+  return p.map(function(d){return WEEKDAY_NAMES[d];}).join(", ");
+}
+function countAvailableBetween(startKey,endKey,avail){
+  if(daysBetween(startKey,endKey)<0) return 0;
+  var n=0, cursor=startKey, guard=0;
+  while(daysBetween(cursor,endKey)>=0&&guard++<3700){
+    if(isAvailableDate(cursor,avail)) n++;
+    cursor=dateKeyOf(addDays(cursor,1));
+  }
+  return n;
+}
+/* Hours per available day needed to hit a target date, rounded up
+   to the next half hour. null when no available days before target. */
+function neededHoursPerDay(settings){
+  if(!settings.targetDate) return null;
+  var days=countAvailableBetween(settings.startDate,settings.targetDate,
+    settings.availability);
+  if(!days) return null;
+  return {days:days,
+    hours:Math.ceil(goalHours(settings.goalLevel)/days*2)/2};
+}
 function defaultSettings(){
   return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:"",
           displayName:"", targetDate:"", durationWeeks:null, durationUnit:"weeks",
@@ -2452,7 +2675,10 @@ function getSettings(){
   var start=/^\d{4}-\d{2}-\d{2}$/.test(raw.startDate||"")?raw.startDate:todayKey();
   var theme=["light","dark","system"].indexOf(raw.theme)!==-1?raw.theme:"system";
   var dur=parseFloat(raw.durationWeeks);
+  var availability=normalizeAvailability(raw.availability,days,start);
+  if(raw.availability) days=Math.max(1,Math.round(effectiveDaysPerWeek(availability))||1);
   return {daysPerWeek:days, hoursPerDay:hours, startDate:start, theme:theme,
+          availability:availability,
           settingsUpdatedAt:raw.settingsUpdatedAt||"",
           displayName:String(raw.displayName||"").trim().slice(0,40),
           targetDate:/^\d{4}-\d{2}-\d{2}$/.test(raw.targetDate||"")?raw.targetDate:"",
@@ -2611,15 +2837,10 @@ function migrateLegacyVideoProgress(){
 function buildSchedule(settings){
   var list=tasksUpToLevel(settings.goalLevel);
   var capacity=Math.max(1,Math.round(settings.hoursPerDay*2)); /* half-hour slots */
-  var sessions=[], chunk=[], slots=0;
+  var chunks=[], chunk=[], slots=0;
   function flush(){
     if(!chunk.length) return;
-    var idx=sessions.length;
-    var weekIdx=Math.floor(idx/settings.daysPerWeek);
-    var dayIdx=idx%settings.daysPerWeek;
-    sessions.push({index:idx, week:weekIdx+1, day:dayIdx+1,
-      date:addDays(settings.startDate, weekIdx*7+dayIdx),
-      tasks:chunk, hours:slots/2, slots:slots});
+    chunks.push({tasks:chunk,hours:slots/2,slots:slots});
     chunk=[]; slots=0;
   }
   list.forEach(function(item){
@@ -2628,20 +2849,72 @@ function buildSchedule(settings){
     chunk.push(item); slots+=need;
   });
   flush();
-  var weeks=[], taskSession={};
-  sessions.forEach(function(sess){
-    if(!weeks[sess.week-1]) weeks[sess.week-1]={week:sess.week, sessions:[]};
-    weeks[sess.week-1].sessions.push(sess);
+  /* Place each session on the next available calendar date. Unavailable
+     days and holiday exceptions are skipped. If repeat is off and the
+     chosen dates run out, remaining sessions are projected on the same
+     weekdays after the last chosen date (flagged via projectedFrom). */
+  var avail=settings.availability
+    ||normalizeAvailability(null,settings.daysPerWeek,settings.startDate);
+  var dates=[], cursor=settings.startDate, guard=0, projectedFrom=null;
+  var fallbackPattern=(avail.pattern&&avail.pattern.length)?avail.pattern
+    :(avail.dates&&avail.dates.length)
+      ?avail.dates.map(function(k){return parseKey(k).getDay();})
+        .filter(function(v,i,a){return a.indexOf(v)===i;})
+      :[parseKey(settings.startDate).getDay()];
+  while(dates.length<chunks.length&&guard++<3700){
+    if(isAvailableDate(cursor,avail)) dates.push(cursor);
+    cursor=dateKeyOf(addDays(cursor,1));
+  }
+  if(dates.length<chunks.length){
+    projectedFrom=dates.length;
+    var last=dates.length?dates[dates.length-1]:settings.startDate;
+    cursor=dateKeyOf(addDays(last,1)); guard=0;
+    while(dates.length<chunks.length&&guard++<3700){
+      if(fallbackPattern.indexOf(parseKey(cursor).getDay())!==-1
+         &&(avail.exceptions||[]).indexOf(cursor)===-1) dates.push(cursor);
+      cursor=dateKeyOf(addDays(cursor,1));
+    }
+  }
+  var sessions=[], weeks=[], taskSession={}, dayInWeek={};
+  chunks.forEach(function(c,idx){
+    var key=dates[idx]||settings.startDate;
+    var weekIdx=Math.max(0,Math.floor(daysBetween(settings.startDate,key)/7));
+    dayInWeek[weekIdx]=(dayInWeek[weekIdx]||0)+1;
+    var sess={index:idx, week:weekIdx+1, day:dayInWeek[weekIdx],
+      date:parseKey(key), dateKey:key,
+      tasks:c.tasks, hours:c.hours, slots:c.slots,
+      projected:projectedFrom!=null&&idx>=projectedFrom};
+    sessions.push(sess);
+    if(!weeks[weekIdx]) weeks[weekIdx]={week:weekIdx+1,sessions:[]};
+    weeks[weekIdx].sessions.push(sess);
     sess.tasks.forEach(function(t){ taskSession[t.id]=sess; });
   });
+  /* "Your Week N" is a true calendar week from the start date, so a
+     full holiday week simply has no card; totalWeeks still counts it. */
+  var totalWeeks=weeks.length;
+  weeks=weeks.filter(function(w){return w&&w.sessions.length;});
   return {sessions:sessions, weeks:weeks, taskSession:taskSession,
-          totalWeeks:weeks.length,
+          totalWeeks:totalWeeks, projectedFrom:projectedFrom,
           finishDate:sessions.length?sessions[sessions.length-1].date:null};
+}
+function nextSessionDates(settings,count){
+  var schedule=buildSchedule(settings), out=[];
+  for(var i=0;i<schedule.sessions.length&&out.length<(count||7);i++){
+    var sess=schedule.sessions[i];
+    if(sess.tasks.some(function(t){return !state.done[t.id];}))
+      out.push(sess);
+  }
+  return out;
 }
 function weeksAtPace(days,hours,goalLevel){
   var s=getSettings();
   return buildSchedule({daysPerWeek:days,hoursPerDay:hours,startDate:s.startDate,
-                        goalLevel:goalLevel||s.goalLevel}).totalWeeks;
+    availability:{pattern:(PRESET_PATTERNS[days]||normalizeAvailability(null,days,s.startDate).pattern),
+      repeatWeekly:true,dates:[],exceptions:[],extraDates:[]},
+    goalLevel:goalLevel||s.goalLevel}).totalWeeks;
+}
+function weeksForSettings(settings){
+  return buildSchedule(settings).totalWeeks;
 }
 function planWeekForTaskId(id){
   var schedule=buildSchedule(getSettings());
@@ -2684,15 +2957,24 @@ function videoState(id){
   v.pos=v.pos||0; v.maxPct=v.maxPct||0; v.watchSecs=v.watchSecs||0;
   v.plays=v.plays||0; v.pauses=v.pauses||0; v.seeks=v.seeks||0;
   v.ranges=Array.isArray(v.ranges)?v.ranges:[];
+  v.introSkipTo=v.introSkipTo||0; v.skips=v.skips||0;
   return v;
 }
 function watchedPct(id){
   var item=ALL_TASKS[TASK_INDEX[id]], v=videoState(id);
   var dur=v.duration||(item&&item.task.video?item.task.video.secs:0);
   if(!dur) return v.maxPct||0;
+  /* A skipped intro is excluded from BOTH sides: the part before
+     introSkipTo never counts as watched, and the 90% gate is measured
+     over the remainder, so skipping a slow intro neither fakes
+     progress nor makes 90% unreachable. */
+  var from=Math.min(v.introSkipTo||0,Math.max(0,dur-1));
   var covered=0;
-  v.ranges.forEach(function(r){ covered+=Math.max(0,r[1]-r[0]); });
-  return Math.min(100,Math.max(v.maxPct||0,covered/dur*100));
+  v.ranges.forEach(function(r){
+    covered+=Math.max(0,Math.min(r[1],dur)-Math.max(r[0],from));
+  });
+  var denom=Math.max(1,dur-from);
+  return Math.min(100,Math.max(v.maxPct||0,covered/denom*100));
 }
 function videoWatched(id){
   var v=videoState(id);
@@ -2763,6 +3045,7 @@ function videoPanelHTML(item){
       ?'Watch mode: <b>Open in YouTube</b> — no automatic tracking here. Watch the full video there, confirm honestly below, then pass '+mandatoryQuestionCount(item)+' mandatory questions. '
       :'Watched '+pct+'%'+resume
         +' · Complete at 90% watched + '+mandatoryQuestionCount(item)+' mandatory questions passed. ')
+    +(v.introSkipTo?'Intro skipped to '+fmtClock(v.introSkipTo)+' — watched % counts from there, so the skipped intro does not block the 90% gate. ':'')
     +'Questions cover only this video\'s concepts: '
     +esc((vid.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(", "))
     +'. Clicking play never ticks the task off.</div>'
@@ -2770,6 +3053,10 @@ function videoPanelHTML(item){
     +'<button type="button" class="btn" data-video-check="'+item.id+'" '
     +(watched&&!state.done[item.id]?"":"disabled")+'>'
     +(state.done[item.id]?"Completed ✓":passed?"Mark complete ✓":"Take the check ("+mandatoryQuestionCount(item)+" questions)")+'</button>'+'<button type="button" class="btn secondary" data-video-bonus="'+item.id+'"'+((passed||state.done[item.id])?"":" disabled title=\"Pass the mandatory check first\"")+'>🪙 Bonus questions · earn credits</button>'
+    +(!external
+      ?'<button type="button" class="btn secondary" data-video-skip-intro="'+item.id+'">Skip intro ⏭</button>'
+       +'<button type="button" class="btn secondary" data-video-skip30="'+item.id+'">+30s</button>'
+      :"")
     +'<a class="btn secondary" style="text-decoration:none;display:inline-flex;align-items:center" '
     +'href="https://www.youtube.com/watch?v='+vid.id+'&list=PLwvDm4VfkdpiLvzZFJI6rVIBtdolrJBVB" '
     +'target="_blank" rel="noopener">Watch on YouTube</a>'
@@ -2818,7 +3105,10 @@ function refreshVideoPanel(id){
     :"Watched "+pct+"%"
       +((v.pos>5&&!state.done[id])?" · resume at "+fmtClock(v.pos):"")
       +" · Complete at 90% watched + "+mandatoryQuestionCount(item)
-        +" mandatory questions passed. Clicking play never ticks the task off.";
+        +" mandatory questions passed."
+        +(v.introSkipTo?" Intro skipped to "+fmtClock(v.introSkipTo)
+          +" — watched % counts from there.":"")
+        +" Clicking play never ticks the task off.";
   var checkBtn=panel.querySelector("[data-video-check]");
   if(checkBtn){
     var passed=!!(state.checks[id]&&state.checks[id].passed);
@@ -2951,6 +3241,80 @@ function startVideoPlayer(id){
     });
   }).catch(function(){ showVideoFallback(id); });
 }
+/* Skip intro / +30s. Intro target: the video's known intro-end
+   timestamp when one is recorded (video.introAt), otherwise 60 seconds
+   ahead of the current position. Skipped time never counts as watched;
+   for Skip intro the skipped intro segment is also removed from the
+   90% denominator (capped, so it cannot be used to skip real content),
+   while +30s is a plain seek and the jumped part simply does not count. */
+function skipVideo(id,mode){
+  var item=ALL_TASKS[TASK_INDEX[id]];
+  if(!item||!item.task.video) return;
+  var v=videoState(id), vid=item.task.video;
+  var dur=v.duration||vid.secs||0;
+  var playing=!!(activePlayer&&activeVideoTaskId===id);
+  var pos=v.pos||0;
+  if(playing){
+    playerTick(); /* bank genuinely watched time up to here first */
+    try{ pos=activePlayer.getCurrentTime()||pos; }catch(e){}
+    try{ dur=activePlayer.getDuration()||dur; }catch(e){}
+  }
+  var target;
+  if(mode==="intro"){
+    target=(vid.introAt&&vid.introAt>pos)?vid.introAt:pos+60;
+  }else{
+    target=pos+30;
+  }
+  if(dur>0) target=Math.min(target,Math.max(0,dur-2));
+  if(target<=pos) return;
+  v.seeks=(v.seeks||0)+1; v.skips=(v.skips||0)+1;
+  if(mode==="intro"){
+    /* Exclude the FULL skipped intro segment (even on short videos,
+       where 60s is a large share), but only for a genuine intro skip:
+       starting near the beginning, or extending a skip already made.
+       A "skip intro" pressed deep into the video is a plain seek and
+       the jumped part simply does not count. */
+    var genuineIntro=pos<=180||pos<=(v.introSkipTo||0)+10;
+    var cap=dur>0?Math.min(300,Math.max(120,dur*0.6)):target;
+    var excludeTo=genuineIntro?Math.min(target,cap):(v.introSkipTo||0);
+    if(excludeTo>(v.introSkipTo||0)){
+      v.introSkipTo=excludeTo;
+      /* Re-base the remembered best % on the new denominator so the
+         intro the learner did watch cannot inflate the gate. */
+      v.maxPct=0; v.maxPct=watchedPct(id);
+      if(v.maxPct>=90) v.completed=true;
+    }
+  }
+  v.pos=target; playerLastPos=target;
+  persistVideo(id,true);
+  if(playing){
+    try{
+      activePlayer.seekTo(target,true);
+      if(playerWasPlaying) activePlayer.playVideo();
+    }catch(e){}
+    refreshVideoPanel(id);
+  }else{
+    /* Not started yet: start the player at the skip point. */
+    startVideoPlayer(id);
+  }
+}
+/* Pause the active player and save the resume position. Used when
+   exiting Focus mode so the video never keeps playing hidden. */
+function pauseActiveVideo(id){
+  if(!activePlayer||(id&&activeVideoTaskId!==id)) return false;
+  var vid2=activeVideoTaskId;
+  playerTick();
+  try{
+    var pos=activePlayer.getCurrentTime();
+    if(pos>=0) videoState(vid2).pos=pos;
+  }catch(e){}
+  try{ if(activePlayer.pauseVideo) activePlayer.pauseVideo(); }catch(e){}
+  playerWasPlaying=false;
+  if(playerPollTimer){ clearInterval(playerPollTimer); playerPollTimer=null; }
+  persistVideo(vid2,true);
+  refreshVideoPanel(vid2);
+  return true;
+}
 document.addEventListener("visibilitychange",function(){
   if(document.hidden&&activeVideoTaskId){ playerTick(); persistVideo(activeVideoTaskId,true); }
 });
@@ -2958,6 +3322,37 @@ window.addEventListener("beforeunload",function(){
   if(activeVideoTaskId){ playerTick(); saveLocal(); }
 });
 
+function taskCardHTML(item,nextId,lockedId){
+  var t=item.task, done=!!state.done[item.id];
+  var isNext=item.id===nextId, isLocked=item.id===lockedId;
+  var passed=!!(state.checks[item.id]&&state.checks[item.id].passed);
+  return '<button class="task'+(done?" done":"")+(isNext?" next-up":"")+(isLocked?" locked-next":"")
+    +'" data-task="'+item.id+'" aria-pressed="'+done+'">'
+    +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" — "+esc(t.title)+'</b>'
+    +esc(t.body)
+    +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
+    +'<span class="chips">'
+    +(t.video?'<span class="chip module">Basics · Swift Basics #'+t.video.n+' · Swiftful Thinking</span>'
+             :'<span class="chip module">'+esc(levelByKey(item.level).name)+' · Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>')
+    +(t.video?'<span class="chip">Video '+fmtClock(t.video.secs)+' + 10 min practice · ≈'+t.mins+' min</span>'
+             :'<span class="chip">≈30 min</span>')
+    +(t.video?'<span class="chip questions">🎯 '+mandatoryQuestionCount(item)
+      +' mandatory questions after watching</span>'
+      +'<span class="chip concept">Concepts: '
+      +esc((t.video.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(" · "))
+      +'</span>':"")
+    +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
+    +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
+    +(isNext?'<span class="chip next">▶ Next up — pass its check to tick it off</span>':"")
+    +(isLocked?'<span class="chip locked">🔒 Unlocks after the next task</span>':"")
+    +(t.kind.indexOf("AI")===0?'<span class="chip ai">🤖 '+esc(aiTagFor(item))+'</span>':"")
+    +(passed?'<span class="chip check">✓ Check passed · '+difficultyFor(item.module)+'</span>'
+             :(!done?'<span class="chip">Quick check · '+difficultyFor(item.module)+'</span>':""))
+    +'</span></span></button>'
+    +(t.video?videoPanelHTML(item):"")
+    +(t.kind.indexOf("AI")===0?aiPanelHTML(item):"");
+
+}
 function renderWeeks(){
   destroyActivePlayer(true);
   var settings=getSettings(), schedule=buildSchedule(settings), html="";
@@ -2995,36 +3390,7 @@ function renderWeeks(){
         var starts=sess.tasks.some(function(t){return t.module===m&&t.session===1&&t.ti===0;});
         if(starts&&CHECKPOINTS[m]) html+='<div class="checkpoint">'+CHECKPOINTS[m]+'</div>';
       });
-      sess.tasks.forEach(function(item){
-        var t=item.task, done=!!state.done[item.id];
-        var isNext=item.id===nextId, isLocked=item.id===lockedId;
-        var passed=!!(state.checks[item.id]&&state.checks[item.id].passed);
-        html+='<button class="task'+(done?" done":"")+(isNext?" next-up":"")+(isLocked?" locked-next":"")
-          +'" data-task="'+item.id+'" aria-pressed="'+done+'">'
-          +'<span class="box">'+(done?"✓":"")+'</span><span class="tt"><b>'+esc(t.kind)+" — "+esc(t.title)+'</b>'
-          +esc(t.body)
-          +(t.link?' <a href="'+t.link.url+'" target="_blank" rel="noopener" data-stop="1">'+esc(t.link.label)+'</a>':"")
-          +'<span class="chips">'
-          +(t.video?'<span class="chip module">Basics · Swift Basics #'+t.video.n+' · Swiftful Thinking</span>'
-                   :'<span class="chip module">'+esc(levelByKey(item.level).name)+' · Module '+item.module+' · '+esc(WEEKS[item.module-1][0])+'</span>')
-          +(t.video?'<span class="chip">Video '+fmtClock(t.video.secs)+' + 10 min practice · ≈'+t.mins+' min</span>'
-                   :'<span class="chip">≈30 min</span>')
-          +(t.video?'<span class="chip questions">🎯 '+mandatoryQuestionCount(item)
-            +' mandatory questions after watching</span>'
-            +'<span class="chip concept">Concepts: '
-            +esc((t.video.concepts||[]).map(function(cid){return CONCEPTS[cid]?CONCEPTS[cid][0]:cid;}).join(" · "))
-            +'</span>':"")
-          +'<span class="chip'+(t.device.indexOf("Mac")===0?" mac":"")+'">'+esc(t.device)+'</span>'
-          +(item.module<=12?'<span class="chip">No Mac needed</span>':"")
-          +(isNext?'<span class="chip next">▶ Next up — pass its check to tick it off</span>':"")
-          +(isLocked?'<span class="chip locked">🔒 Unlocks after the next task</span>':"")
-          +(t.kind.indexOf("AI")===0?'<span class="chip ai">🤖 '+esc(aiTagFor(item))+'</span>':"")
-          +(passed?'<span class="chip check">✓ Check passed · '+difficultyFor(item.module)+'</span>'
-                   :(!done?'<span class="chip">Quick check · '+difficultyFor(item.module)+'</span>':""))
-          +'</span></span></button>'
-          +(t.video?videoPanelHTML(item):"")
-          +(t.kind.indexOf("AI")===0?aiPanelHTML(item):"");
-      });
+      sess.tasks.forEach(function(item){ html+=taskCardHTML(item,nextId,lockedId); });
       var completedModules=[];
       sess.tasks.forEach(function(t){ if(t.session===4&&t.ti===3) completedModules.push(t.module); });
       completedModules.forEach(function(m){ html+=quizHTML(m)+bonusHTML(m); });
@@ -3033,6 +3399,114 @@ function renderWeeks(){
     html+='</div></div>';
   });
   $("weeks").innerHTML=html;
+}
+
+/* ---------------- Course view: current task only ----------------
+   Continue my course opens here: one current task card (the same
+   card, video panel, questions and complete flow as the weeks list),
+   a stats header that is always visible, and collapsible Previous /
+   What's coming next lists. The weeks list is cleared while the
+   course view owns the task card, so video panel ids stay unique;
+   returning Home rebuilds it. */
+var courseTaskId=null, courseViewingCurrent=true,
+    coursePrevOpen=false, courseNextOpen=false;
+function courseStatsData(){
+  var settings=getSettings(), list=tasksUpToLevel(settings.goalLevel);
+  var done=doneIn(list), next=nextTaskItem();
+  var idx=next?list.indexOf(next):list.length;
+  var pct=list.length?Math.round(done/list.length*100):0;
+  var left=list.length-done;
+  var hoursLeft=fmtHours(Math.max(0,tasksMins(list)-minsDoneIn(list))/60);
+  return {settings:settings,list:list,done:done,next:next,idx:idx,pct:pct,
+    left:left,hoursLeft:hoursLeft,
+    line:"Task "+Math.min(idx+1,list.length)+"/"+list.length
+      +" · "+pct+"% completed · "+hoursLeft+" / "+left
+      +" task"+(left===1?"":"s")+" left"};
+}
+function courseListItemHTML(item,i){
+  var done=!!state.done[item.id], t=item.task;
+  var meta=t.video?("Basics · Swift Basics #"+t.video.n+" · video "+fmtClock(t.video.secs))
+    :(levelByKey(item.level).name+" · Module "+item.module+" · "+WEEKS[item.module-1][0]);
+  return '<button type="button" class="course-list-item'+(done?" done":"")+'" data-course-task="'+item.id+'">'
+    +'<span class="box">'+(done?"✓":(i+1))+'</span><span class="tt"><b>'
+    +esc(t.kind)+" — "+esc(t.title)+'</b><span>Task '+(i+1)+" · "+esc(meta)
+    +(done?" · completed":"")+'</span></span></button>';
+}
+function applyCourseListVisibility(){
+  var prev=$("coursePrevList"), next=$("courseNextList");
+  if(prev) prev.classList.toggle("hidden",!coursePrevOpen);
+  if(next) next.classList.toggle("hidden",!courseNextOpen);
+  var pb=$("coursePrevBtn"), nb=$("courseNextBtn");
+  if(pb) pb.setAttribute("aria-expanded",coursePrevOpen);
+  if(nb) nb.setAttribute("aria-expanded",courseNextOpen);
+}
+function renderCourse(){
+  var box=$("courseCurrent"); if(!box) return;
+  destroyActivePlayer(true);
+  var weeksEl=$("weeks"); if(weeksEl) weeksEl.innerHTML="";
+  var d=courseStatsData(), list=d.list;
+  var selected=null;
+  if(!courseViewingCurrent&&courseTaskId){
+    for(var i=0;i<list.length;i++) if(list[i].id===courseTaskId) selected=list[i];
+  }
+  var item=selected||d.next;
+  $("courseTitle").textContent=levelByKey(d.settings.goalLevel).name+" course";
+  $("courseStats").innerHTML=esc(d.line)
+    +' <span class="muted">· '+d.done+" of "+list.length+" tasks done</span>";
+  $("courseBar").style.width=d.pct+"%";
+  $("courseCurrentBtn").classList.toggle("hidden",courseViewingCurrent||!d.next);
+  var prevItems=list.slice(0,d.idx), nextItems=list.slice(d.idx+1);
+  $("coursePrevBtn").textContent="Previous tasks ("+prevItems.length+")";
+  $("courseNextBtn").textContent="What's coming next ("+nextItems.length+")";
+  $("coursePrevList").innerHTML='<div class="course-list">'
+    +(prevItems.length?prevItems.map(courseListItemHTML).join("")
+      :'<div class="course-empty">No previous tasks yet — this is your first task. Finished tasks will appear here to revisit any time.</div>')
+    +'</div>';
+  $("courseNextList").innerHTML='<div class="course-list">'
+    +(nextItems.length?nextItems.map(function(it,j){
+        return courseListItemHTML(it,d.idx+1+j); }).join("")
+      :'<div class="course-empty">Nothing after this in your current goal — you are on the last task.</div>')
+    +'</div>';
+  applyCourseListVisibility();
+  if(!item){
+    var goalName=levelByKey(d.settings.goalLevel).name;
+    var isLast=d.settings.goalLevel==="advanced";
+    box.innerHTML='<div class="course-current"><p class="course-kicker">Goal complete 🎉</p>'
+      +'<h3 style="margin:8px 0">'+esc(goalName)+' finished — achievement saved.</h3>'
+      +'<p class="muted" style="line-height:1.6">'
+      +(isLast?"You finished the whole path. Revisit any task above under Previous tasks."
+              :"Continue to the next level whenever you like, or revisit previous tasks above.")
+      +'</p><div class="row">'
+      +(isLast?'<button type="button" class="btn" data-course-home="1">Back to home</button>'
+              :'<button type="button" class="btn" data-course-next-level="1">Continue to the next level</button>')
+      +'</div></div>';
+    return;
+  }
+  var itemIdx=list.indexOf(item);
+  var kind=courseViewingCurrent||item===d.next?"Current task"
+    :(itemIdx<d.idx?"Previous task":"Coming up");
+  var schedule=buildSchedule(d.settings), sess=schedule.taskSession[item.id];
+  var concepts=item.task.video?""
+    :'<div class="chips" style="margin:10px 0 2px"><span class="chip concept">Concepts: '
+      +esc(WEEKS[item.module-1][5].map(function(c){return c[0];}).join(" · "))+'</span></div>';
+  box.innerHTML='<div class="course-current">'
+    +'<p class="course-kicker">'+kind+" · Task "+(itemIdx+1)+" of "+list.length
+    +(sess?' <span class="muted" style="color:var(--muted);font-weight:600">· Your Week '
+      +sess.week+", Day "+sess.day+" · "+fmtDate(sess.date)+"</span>":"")
+    +'</p>'+concepts
+    +taskCardHTML(item,d.next?d.next.id:null,null)
+    +'</div>';
+}
+function openCourse(taskId){
+  if(taskId){
+    var next=nextTaskItem();
+    courseViewingCurrent=!!(next&&next.id===taskId);
+    courseTaskId=courseViewingCurrent?null:taskId;
+  }else{
+    courseViewingCurrent=true; courseTaskId=null;
+  }
+  showView("course");
+  window.scrollTo({top:0});
 }
 function recordAchievements(){
   var changed=false;
@@ -3206,21 +3680,25 @@ function refreshStats(){
   if(next){
     var sess=schedule.taskSession[next.id];
     var leftInSession=sess.tasks.filter(function(t){return !state.done[t.id];}).length;
-    $("nextSessionLine").textContent="Next session: Your Week "+sess.week+", Day "+sess.day+" · "
-      +fmtDate(sess.date)+" · "+leftInSession+" task"+(leftInSession===1?"":"s")+" to go in this session ("
-      +sessionsDone+" of "+schedule.sessions.length+" sessions finished).";
-    $("continueBtn").textContent=done?"Continue where I left off":"Start my first session";
+    $("nextSessionLine").textContent="Next task: "+next.task.kind+" — "+next.task.title
+      +" · Your Week "+sess.week+", Day "+sess.day+" · "+fmtDate(sess.date)+".";
+    $("continueBtn").textContent=done?"Continue my course":"Start my course";
   }else{
     var goalName=levelByKey(settings.goalLevel).name;
     $("nextSessionLine").textContent=settings.goalLevel==="advanced"
       ?"Every session finished — the full curriculum is complete."
       :"Goal complete: "+goalName+" is finished. Continue to the next level whenever you like — or stop here with the achievement saved.";
-    $("continueBtn").textContent=settings.goalLevel==="advanced"?"Review my plan":"Continue to the next level";
+    $("continueBtn").textContent=settings.goalLevel==="advanced"?"Review my course":"Continue to the next level";
   }
+  var cs=courseStatsData();
+  var csEl=$("continueStats");
+  if(csEl) csEl.innerHTML=esc(cs.line)
+    +' <span class="muted">· '+esc(levelByKey(settings.goalLevel).name)+' goal</span>';
+  var cbEl=$("continueBar"); if(cbEl) cbEl.style.width=cs.pct+"%";
   var scores=Object.keys(state.quiz).map(function(k){return state.quiz[k].best;}).filter(function(v){return v!=null;});
   $("stQuiz").textContent=scores.length? Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length/4*100)+"%" : "—";
 }
-function rerender(){ renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); renderShop(); }
+function rerender(){ if(typeof currentView!=="undefined"&&currentView==="course") renderCourse(); else renderWeeks(); refreshStats(); updateHero(); syncAvailabilityUI(); renderShop(); }
 
 /* ---------------- Availability controls (Version 2) ---------------- */
 var PRESETS=[
@@ -3241,8 +3719,8 @@ var ROADMAP=[
    detail:"Help me currently answers from the built-in concept knowledge base. An open-source model running in the browser (WebLLM / Transformers.js) could answer free-form questions, but only as an explicit opt-in with a clear download-size warning — it would be a very large download and heavy on phones, so it is not loaded by default."},
   {title:"Embedded videos for other courses", status:"Considering",
    detail:"Swift Basics now plays inside the site with watch tracking. If it works well, the same treatment can roll out to the SwiftUI course and other video lessons — one course at a time."},
-  {title:"Choose your study weekdays", status:"Planned",
-   detail:"Pick exact days (for example Monday, Wednesday, Friday) instead of the first days of each week, with optional reminder times."},
+  {title:"Availability calendar", status:"Done in v2.4",
+   detail:"Tap your available dates in My plan or the setup wizard, repeat a weekly pattern, switch specific dates off for holidays, and sessions are placed only on available dates. Reminder times may come later."},
   {title:"Streaks and gentle reminders", status:"Planned",
    detail:"A study streak, rest-day awareness, and a nudge when a planned study day is about to slip."},
   {title:"More learning tracks", status:"Considering",
@@ -3282,10 +3760,7 @@ function updateHero(){
     $("motivationLine").innerHTML="Next up: <b>"+esc(next.task.kind)+": "
       +esc(next.task.video?next.task.title:WEEKS[next.module-1][4][next.session-1][0])
       +"</b> ("+(next.task.video?"Basics video":"Module "+next.module)+"), about "
-      +(next.task.video?next.task.mins+" minutes":"30 minutes")+". "+esc(line)
-      +(creditBalance()>0?" You have <b>🪙 "+creditBalance()+" credits</b> to spend in the Style shop.":"")
-      +(totalPoints()>0?" You've earned <b>⭐ "+totalPoints()+" points</b> so far"
-        +(bonusCount()>0?" ("+bonusCount()+" bonus challenge"+(bonusCount()===1?"":"s")+" done)":"")+".":"");
+      +(next.task.video?next.task.mins+" minutes":"30 minutes")+".";
   }else{
     $("motivationLine").innerHTML=s.goalLevel==="advanced"
       ?"<b>You finished the whole path"+(name?", "+esc(name):"")+".</b> "
@@ -3303,7 +3778,7 @@ function updateHero(){
   }
   $("heroSub").innerHTML="Goal: <b>"+esc(levelByKey(s.goalLevel).name)+"</b> — total learning time "
     +"<b>~"+fmtHours(goalHours(s.goalLevel))+"</b> (estimate), "+goalList.length+" tasks. At your pace of <b>"
-    +s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" a week × "+fmtHours(s.hoursPerDay)+"</b> that is "
+    +esc(availabilityLabel(s.availability))+" × "+fmtHours(s.hoursPerDay)+" per available day</b> that is "
     +schedule.totalWeeks+" weeks, "+schedule.sessions.length+" sessions, finishing around "
     +fmtDate(schedule.finishDate)+"."+countdown
     +" Built for efficient learning and rapid advancement: employers want AI-ready developers, so AI use grows with you — guided in Basics, pair-programming in Intermediate, pro-level in Advanced."
@@ -3326,8 +3801,207 @@ function updateHero(){
   $("personalisePrompt").classList.toggle("hidden",
     !(existingUser&&!hasProfile&&!s.profileSetupDone&&!s.profilePromptDismissed));
 }
+
+/* ---------------- Availability calendar UI ---------------- */
+var planCalMonth=null, wizardCalMonth=null;
+function monthKeyOf(key){ return key.slice(0,7); }
+function shiftMonth(monthKey,delta){
+  var p=monthKey.split("-").map(Number);
+  var d=new Date(p[0],p[1]-1+delta,1);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+function calendarMonthFor(cursor,startDate){
+  var min=monthKeyOf(startDate), today=monthKeyOf(todayKey());
+  var m=cursor||(today>min?today:min);
+  if(m<min) m=min;
+  var max=shiftMonth(min,24);
+  if(m>max) m=max;
+  return m;
+}
+function calendarHTML(ctx,avail,startDate,cursor){
+  var month=calendarMonthFor(cursor,startDate);
+  var p=month.split("-").map(Number), year=p[0], mon=p[1]-1;
+  var first=new Date(year,mon,1);
+  var daysInMonth=new Date(year,mon+1,0).getDate();
+  var lead=(first.getDay()+6)%7; /* Monday first */
+  var title=first.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  var minMonth=monthKeyOf(startDate), maxMonth=shiftMonth(minMonth,24);
+  var html='<div class="cal-card" data-cal="'+ctx+'">'
+    +'<div class="cal-head"><button type="button" class="cal-nav" data-cal-nav="-1" data-cal-ctx="'+ctx+'"'
+    +(month<=minMonth?" disabled":"")+' aria-label="Previous month">‹</button>'
+    +'<b>'+esc(title)+'</b>'
+    +'<button type="button" class="cal-nav" data-cal-nav="1" data-cal-ctx="'+ctx+'"'
+    +(month>=maxMonth?" disabled":"")+' aria-label="Next month">›</button></div>'
+    +'<div class="cal-quick" role="group" aria-label="Quick availability">'
+    +'<button type="button" data-cal-quick="weekdays" data-cal-ctx="'+ctx+'">Weekdays</button>'
+    +'<button type="button" data-cal-quick="weekends" data-cal-ctx="'+ctx+'">Weekends</button>'
+    +'<button type="button" data-cal-quick="everyday" data-cal-ctx="'+ctx+'">Every day</button>'
+    +'<button type="button" data-cal-quick="clear" data-cal-ctx="'+ctx+'">Clear</button></div>'
+    +'<div class="cal-weekdays" role="group" aria-label="Weekly pattern weekdays">'
+    +[1,2,3,4,5,6,0].map(function(wd){
+        var on=avail.repeatWeekly&&(avail.pattern||[]).indexOf(wd)!==-1;
+        return '<button type="button" class="'+(on?"on":"")+'" data-cal-weekday="'+wd
+          +'" data-cal-ctx="'+ctx+'" aria-pressed="'+on+'" title="Toggle '
+          +WEEKDAY_NAMES[wd]+'s">'+WEEKDAY_NAMES[wd]+'</button>';
+      }).join("")
+    +'</div><div class="cal-grid">';
+  for(var i=0;i<lead;i++) html+='<span class="cal-day blank" aria-hidden="true"></span>';
+  for(var d=1;d<=daysInMonth;d++){
+    var key=year+"-"+String(mon+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    var isAvail=isAvailableDate(key,avail);
+    var isExc=(avail.exceptions||[]).indexOf(key)!==-1;
+    var isExtra=avail.repeatWeekly&&(avail.extraDates||[]).indexOf(key)!==-1;
+    var disabled=key<startDate;
+    html+='<button type="button" class="cal-day'+(isAvail&&!disabled?" avail":"")
+      +(isExc?" exception":"")+(isExtra?" extra":"")
+      +(key===todayKey()?" today":"")+'" data-cal-date="'+key
+      +'" data-cal-ctx="'+ctx+'" aria-pressed="'+isAvail+'"'
+      +(disabled?" disabled":"")
+      +' aria-label="'+esc(fmtDate(parseKey(key)))+(isAvail?", available":", not available")
+      +(isExc?" (holiday exception)":"")+'">'+d+'</button>';
+  }
+  html+='</div>'
+    +'<div class="cal-repeat"><div class="grow"><b>Repeat this weekly pattern</b>'
+    +'<p class="small muted" style="margin:4px 0 0">'
+    +(avail.repeatWeekly
+      ?"Your pattern ("+esc(availabilityLabel(avail))+") repeats every week. Tap a specific date to switch it off for a holiday, or tap a rest day to add a one-off session."
+      :"Only the exact dates you tap count. Turn repeat on to make a weekly pattern instead.")
+    +'</p></div>'
+    +'<button type="button" class="switch'+(avail.repeatWeekly?" on":"")
+    +'" data-cal-repeat="1" data-cal-ctx="'+ctx+'" role="switch" aria-checked="'
+    +!!avail.repeatWeekly+'" aria-label="Repeat this weekly pattern">'
+    +'<span class="switch-knob" aria-hidden="true"></span></button></div>'
+    +'<p class="cal-legend"><b>'+esc(availabilityLabel(avail))+'</b>'
+    +((avail.exceptions||[]).length?" · "+avail.exceptions.length+" holiday exception"
+      +(avail.exceptions.length===1?"":"s"):"")
+    +((avail.extraDates||[]).length&&avail.repeatWeekly?" · "+avail.extraDates.length
+      +" one-off extra"+(avail.extraDates.length===1?"":"s"):"")
+    +' · highlighted dates are study days.</p></div>';
+  return html;
+}
+function renderPlanCalendar(){
+  var el=$("planCalendar"); if(!el) return;
+  var s=getSettings();
+  planCalMonth=calendarMonthFor(planCalMonth,s.startDate);
+  el.innerHTML=calendarHTML("plan",s.availability,s.startDate,planCalMonth);
+}
+function renderWizardCalendar(){
+  var el=$("wizardCalendar"); if(!el||!wizardDraft) return;
+  wizardCalMonth=calendarMonthFor(wizardCalMonth,wizardDraft.startDate);
+  el.innerHTML=calendarHTML("wizard",wizardDraft.availability,
+    wizardDraft.startDate,wizardCalMonth);
+}
+function toggleCalendarDate(avail,key){
+  function remove(list){ var i=list.indexOf(key); if(i!==-1) list.splice(i,1); }
+  if(avail.repeatWeekly){
+    if((avail.exceptions||[]).indexOf(key)!==-1){ remove(avail.exceptions); }
+    else if((avail.extraDates||[]).indexOf(key)!==-1){ remove(avail.extraDates); }
+    else if((avail.pattern||[]).indexOf(parseKey(key).getDay())!==-1){
+      avail.exceptions=cleanDateList(avail.exceptions.concat([key]));
+    }else{
+      avail.extraDates=cleanDateList(avail.extraDates.concat([key]));
+    }
+  }else{
+    if((avail.dates||[]).indexOf(key)!==-1) remove(avail.dates);
+    else avail.dates=cleanDateList(avail.dates.concat([key]));
+  }
+  return avail;
+}
+function calendarQuick(avail,kind,monthKey,startDate){
+  if(kind==="clear"){
+    avail.pattern=[]; avail.dates=[]; avail.exceptions=[]; avail.extraDates=[];
+    return avail;
+  }
+  var wanted=kind==="weekdays"?[1,2,3,4,5]:kind==="weekends"?[0,6]:[0,1,2,3,4,5,6];
+  if(avail.repeatWeekly){
+    avail.pattern=wanted.slice();
+  }else{
+    var p=monthKey.split("-").map(Number);
+    var daysInMonth=new Date(p[0],p[1],0).getDate();
+    for(var d=1;d<=daysInMonth;d++){
+      var key=p[0]+"-"+String(p[1]).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+      if(key>=startDate&&wanted.indexOf(parseKey(key).getDay())!==-1
+         &&avail.dates.indexOf(key)===-1) avail.dates.push(key);
+    }
+    avail.dates=cleanDateList(avail.dates);
+  }
+  return avail;
+}
+function applyCalendar(ctx,avail){
+  var days=Math.max(1,Math.round(effectiveDaysPerWeek(avail))||1);
+  if(ctx==="wizard"&&wizardDraft){
+    wizardDraft.availability=avail; wizardDraft.daysPerWeek=days;
+    wizardRender();
+  }else{
+    updateSettings({availability:avail,daysPerWeek:days});
+  }
+}
+document.addEventListener("click",function(ev){
+  var nav=ev.target.closest("[data-cal-nav]");
+  if(nav&&!nav.disabled){
+    var ctx0=nav.getAttribute("data-cal-ctx"), delta=Number(nav.getAttribute("data-cal-nav"));
+    if(ctx0==="wizard"){ wizardCalMonth=shiftMonth(calendarMonthFor(wizardCalMonth,wizardDraft.startDate),delta); renderWizardCalendar(); }
+    else{ planCalMonth=shiftMonth(calendarMonthFor(planCalMonth,getSettings().startDate),delta); renderPlanCalendar(); }
+    return;
+  }
+  var dateBtn=ev.target.closest("[data-cal-date]");
+  var quickBtn=ev.target.closest("[data-cal-quick]");
+  var weekdayBtn=ev.target.closest("[data-cal-weekday]");
+  var repeatBtn=ev.target.closest("[data-cal-repeat]");
+  var btn=dateBtn||quickBtn||weekdayBtn||repeatBtn;
+  if(!btn||btn.disabled) return;
+  var ctx=btn.getAttribute("data-cal-ctx");
+  var isWizard=ctx==="wizard"&&wizardDraft;
+  var base=isWizard?wizardDraft:getSettings();
+  var avail=cloneAvailability(base.availability);
+  var month=isWizard?calendarMonthFor(wizardCalMonth,base.startDate)
+                    :calendarMonthFor(planCalMonth,base.startDate);
+  if(dateBtn) toggleCalendarDate(avail,dateBtn.getAttribute("data-cal-date"));
+  else if(quickBtn) calendarQuick(avail,quickBtn.getAttribute("data-cal-quick"),month,base.startDate);
+  else if(repeatBtn){
+    avail.repeatWeekly=!avail.repeatWeekly;
+    if(avail.repeatWeekly&&!(avail.pattern||[]).length&&(avail.dates||[]).length){
+      avail.pattern=avail.dates.map(function(k){return parseKey(k).getDay();})
+        .filter(function(v,i,a){return a.indexOf(v)===i;}).sort();
+    }
+  }else if(weekdayBtn){
+    var wd=Number(weekdayBtn.getAttribute("data-cal-weekday"));
+    if(avail.repeatWeekly){
+      var i=avail.pattern.indexOf(wd);
+      if(i===-1) avail.pattern.push(wd); else avail.pattern.splice(i,1);
+      avail.pattern.sort();
+    }else{
+      /* Toggle every such weekday in the visible month. */
+      var p=month.split("-").map(Number);
+      var dim=new Date(p[0],p[1],0).getDate(), keys=[];
+      for(var d=1;d<=dim;d++){
+        var key=p[0]+"-"+String(p[1]).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+        if(key>=base.startDate&&parseKey(key).getDay()===wd) keys.push(key);
+      }
+      var allOn=keys.length&&keys.every(function(k){return avail.dates.indexOf(k)!==-1;});
+      keys.forEach(function(k){
+        var j=avail.dates.indexOf(k);
+        if(allOn&&j!==-1) avail.dates.splice(j,1);
+        else if(!allOn&&j===-1) avail.dates.push(k);
+      });
+      avail.dates=cleanDateList(avail.dates);
+    }
+  }
+  applyCalendar(ctx,avail);
+});
+function nextSessionsHTML(settings){
+  var next=nextSessionDates(settings,7);
+  if(!next.length) return "<b>Next sessions:</b> all sessions complete 🎉";
+  return "<b>Your next "+next.length+" session"+(next.length===1?"":"s")+":</b> "
+    +next.map(function(sess){
+      return esc(fmtDate(sess.date))+" ("+fmtHours(sess.hours)+")";
+    }).join(" · ")
+    +". Sessions skip every date you marked unavailable.";
+}
 function syncAvailabilityUI(){
-  var s=getSettings(), schedule=buildSchedule(s), hpw=s.daysPerWeek*s.hoursPerDay;
+  var s=getSettings(), schedule=buildSchedule(s);
+  var effDays=effectiveDaysPerWeek(s.availability), hpw=effDays*s.hoursPerDay;
+  renderPlanCalendar();
   $("goalChoices").innerHTML=goalChoicesHTML(s.goalLevel);
   Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(b){
     var active=Number(b.getAttribute("data-days"))===s.daysPerWeek;
@@ -3336,7 +4010,10 @@ function syncAvailabilityUI(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
     var p=b.getAttribute("data-preset").split(",").map(Number);
-    b.classList.toggle("active",p[0]===s.daysPerWeek&&p[1]===s.hoursPerDay);
+    var pat=(PRESET_PATTERNS[p[0]]||[]).slice().sort().join(",");
+    b.classList.toggle("active",s.availability.repeatWeekly
+      &&s.availability.pattern.slice().sort().join(",")===pat
+      &&p[1]===s.hoursPerDay);
   });
   if(document.activeElement!==$("hoursSel")) $("hoursSel").value=String(s.hoursPerDay);
   if(document.activeElement!==$("startDate")) $("startDate").value=s.startDate;
@@ -3369,28 +4046,49 @@ function syncAvailabilityUI(){
       : " At your current pace you'd finish <b>"+fmtDate(schedule.finishDate)+"</b> — "
         +Math.abs(diff)+" day"+(diff===-1?"":"s")+" after your target. Add a study day, longer sessions, or a later target to close the gap.";
   }
+  var need=neededHoursPerDay(s);
   $("durReadout").innerHTML="Total learning time for "+esc(levelByKey(s.goalLevel).name)+": <b>~"
     +fmtHours(goalHours(s.goalLevel))+"</b> (estimate). To cover it in <b>"+fmtDuration(durWeeks,s.durationUnit)
     +"</b> you need about <b>"+fmtHours(Math.round(req*2)/2)+" a week</b> — that's roughly <b>"
-    +fmtHours(suggestedHours(s.daysPerWeek,durWeeks))+" a day</b> over "+s.daysPerWeek
-    +" study day"+(s.daysPerWeek===1?"":"s")+"."+targetLine;
+    +fmtHours(suggestedHours(Math.max(1,effDays),durWeeks))+" per available day</b> on your calendar ("
+    +esc(availabilityLabel(s.availability))+")."
+    +(need?" To finish by <b>"+fmtDate(parseKey(s.targetDate))+"</b> you have <b>"
+      +need.days+" available day"+(need.days===1?"":"s")+"</b>, so you need about <b>"
+      +fmtHours(need.hours)+" per available day</b>.":"")
+    +targetLine;
   $("avHoursWeek").textContent=fmtHours(hpw);
   $("avWeeks").textContent=schedule.totalWeeks;
   $("avSessions").textContent=schedule.sessions.length;
   $("avFinish").textContent=schedule.finishDate?fmtDate(schedule.finishDate):"—";
-  $("availSummary").innerHTML="At <b>"+s.daysPerWeek+" day"+(s.daysPerWeek===1?"":"s")+" × "
-    +fmtHours(s.hoursPerDay)+"</b> ("+fmtHours(hpw)+" a week) you cover the full curriculum — "
+  $("nextSessions").innerHTML=nextSessionsHTML(s);
+  $("availSummary").innerHTML="On your calendar (<b>"+esc(availabilityLabel(s.availability))
+    +"</b>) at <b>"+fmtHours(s.hoursPerDay)+" per available day</b> (about "
+    +fmtHours(hpw)+" a week) you cover the full curriculum — "
     +"<b>"+tasksUpToLevel(s.goalLevel).length+" tasks, ~"+fmtHours(goalHours(s.goalLevel))
     +"</b> to finish "+esc(levelByKey(s.goalLevel).name)+" — in <b>"+schedule.totalWeeks+" weeks</b> ("
     +schedule.sessions.length+" study sessions), with the last session around <b>"+fmtDate(schedule.finishDate)
     +"</b> if you start "+fmtDate(addDays(s.startDate,0))+" and keep the pace. "
-    +"Changing pace never loses completed tasks, quizzes or notes.";
+    +(schedule.projectedFrom!=null
+      ?"Your chosen dates run out before the course ends, so later sessions are projected on the same weekdays — add more dates or turn on repeat to make them real. ":"")
+    +"Changing your calendar never loses completed tasks, quizzes or notes.";
   var warn=$("availWarn");
   var reqHpw=s.durationWeeks?requiredHpw(s.durationWeeks):0;
-  if(s.durationWeeks&&(reqHpw>35||reqHpw/s.daysPerWeek>8)){
+  if(effDays===0){
+    warn.className="banner";
+    warn.innerHTML="<b>No available days chosen.</b> Tap dates on the calendar above "
+      +"(or Weekdays / Weekends / Every day) and your plan will be placed on those dates.";
+  }else if(s.targetDate&&schedule.finishDate&&daysBetween(dateKeyOf(schedule.finishDate),s.targetDate)<0){
+    warn.className="banner";
+    warn.innerHTML="<b>Your target date isn't reachable at "+fmtHours(s.hoursPerDay)
+      +" per available day</b> — you'd finish "+fmtDate(schedule.finishDate)+", after your "
+      +fmtDate(parseKey(s.targetDate))+" target."
+      +(need?" You'd need about <b>"+fmtHours(need.hours)+" per available day</b> over your "
+        +need.days+" available days":"")
+      +", or add more available days on the calendar, or move the target date.";
+  }else if(s.durationWeeks&&(reqHpw>35||reqHpw/Math.max(1,effDays)>8)){
     warn.className="banner";
     warn.innerHTML="<b>That timeline needs about "+fmtHours(Math.round(reqHpw*2)/2)+" a week"
-      +(reqHpw/s.daysPerWeek>8?" — more than 8 hours on each of your "+s.daysPerWeek+" study days":"")
+      +(reqHpw/Math.max(1,effDays)>8?" — more than 8 hours on each available day":"")
       +".</b> That's a lot to sustain. Consider more study days, or slide to a longer duration — "
       +"you can still continue at this pace if you really want the sprint.";
   }else if(hpw>25){
@@ -3438,15 +4136,23 @@ function updateSettings(patch){
     var db=ev.target.closest("[data-days]");
     if(db){
       var days=Number(db.getAttribute("data-days")), cur=getSettings();
-      var patch={daysPerWeek:days};
+      var avail0=cloneAvailability(cur.availability);
+      avail0.pattern=(PRESET_PATTERNS[days]||avail0.pattern).slice();
+      avail0.repeatWeekly=true;
+      var patch={daysPerWeek:days,availability:avail0};
       if(cur.durationWeeks) patch.hoursPerDay=suggestedHours(days,cur.durationWeeks);
       updateSettings(patch); return;
     }
     var pb=ev.target.closest("[data-preset]");
     if(pb){
       var p=pb.getAttribute("data-preset").split(",").map(Number), cur2=getSettings();
-      var dur=weeksAtPace(p[0],p[1],cur2.goalLevel);
-      updateSettings({daysPerWeek:p[0], hoursPerDay:p[1], durationWeeks:dur,
+      var avail1=cloneAvailability(cur2.availability);
+      avail1.pattern=(PRESET_PATTERNS[p[0]]||avail1.pattern).slice();
+      avail1.repeatWeekly=true; /* holiday exceptions are kept */
+      var dur=weeksForSettings(Object.assign({},cur2,
+        {availability:avail1,hoursPerDay:p[1],daysPerWeek:p[0]}));
+      updateSettings({daysPerWeek:p[0], hoursPerDay:p[1], availability:avail1,
+        durationWeeks:dur,
         targetDate:cur2.targetDate?targetForWeeks(cur2.startDate,dur):""});
     }
   });
@@ -3458,7 +4164,9 @@ function updateSettings(patch){
     var cur=getSettings(), patch={startDate:this.value};
     if(cur.targetDate){
       patch.durationWeeks=weeksForTarget(this.value,cur.targetDate);
-      patch.hoursPerDay=suggestedHours(cur.daysPerWeek,patch.durationWeeks);
+      var need0=neededHoursPerDay(Object.assign({},cur,{startDate:this.value}));
+      patch.hoursPerDay=need0?Math.min(8,need0.hours)
+        :suggestedHours(cur.daysPerWeek,patch.durationWeeks);
     }
     updateSettings(patch);
   });
@@ -3470,8 +4178,9 @@ function updateSettings(patch){
     if(!this.value) return;
     var cur=getSettings();
     var dur=weeksForTarget(cur.startDate,this.value);
+    var need1=neededHoursPerDay(Object.assign({},cur,{targetDate:this.value}));
     updateSettings({targetDate:this.value, durationWeeks:dur,
-      hoursPerDay:suggestedHours(cur.daysPerWeek,dur)});
+      hoursPerDay:need1?Math.min(8,need1.hours):suggestedHours(cur.daysPerWeek,dur)});
   });
   $("clearTargetBtn").addEventListener("click",function(){
     updateSettings({targetDate:""});
@@ -3532,7 +4241,8 @@ function wizardInitDraft(){
     goalLevel:hasProfile?s.goalLevel:"basics",
     durationWeeks:s.durationWeeks||weeksAtPace(s.daysPerWeek,s.hoursPerDay,hasProfile?s.goalLevel:"basics"),
     durationUnit:s.durationUnit,
-    daysPerWeek:s.daysPerWeek, hoursPerDay:s.hoursPerDay, startDate:s.startDate
+    daysPerWeek:s.daysPerWeek, hoursPerDay:s.hoursPerDay, startDate:s.startDate,
+    availability:cloneAvailability(s.availability)
   };
   $("wName").value=wizardDraft.displayName;
   $("wTarget").value=wizardDraft.targetDate;
@@ -3549,6 +4259,12 @@ function wizardInitDraft(){
     return '<button type="button" class="preset" data-wpreset="'+p.days+","+p.hours+'"><b>'
       +esc(p.name)+'</b><span>'+p.days+" days × "+fmtHours(p.hours)+"</span></button>";
   }).join("");
+}
+function wizardSettings(d){
+  return {daysPerWeek:d.daysPerWeek,hoursPerDay:d.hoursPerDay,
+    startDate:d.startDate,goalLevel:d.goalLevel,
+    targetDate:d.targetSkipped?"":d.targetDate,
+    availability:d.availability};
 }
 function wizardRender(){
   var d=wizardDraft;
@@ -3593,21 +4309,41 @@ function wizardRender(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-wpreset]"),function(b){
     var p=b.getAttribute("data-wpreset").split(",").map(Number);
-    b.classList.toggle("active",p[0]===d.daysPerWeek&&p[1]===d.hoursPerDay);
+    var pat=(PRESET_PATTERNS[p[0]]||[]).slice().sort().join(",");
+    b.classList.toggle("active",d.availability.repeatWeekly
+      &&d.availability.pattern.slice().sort().join(",")===pat
+      &&p[1]===d.hoursPerDay);
   });
+  renderWizardCalendar();
   if(document.activeElement!==$("wHoursSel")) $("wHoursSel").value=String(d.hoursPerDay);
-  var hpw=d.daysPerWeek*d.hoursPerDay;
-  var actualWeeks=weeksAtPace(d.daysPerWeek,d.hoursPerDay,d.goalLevel);
-  $("wRhythmReadout").innerHTML="<b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "
-    +fmtHours(d.hoursPerDay)+"</b> = "+fmtHours(hpw)+" a week → about <b>"+actualWeeks
-    +" weeks</b> of sessions, last session around <b>"
-    +fmtDate(parseKey(targetForWeeks(d.startDate,actualWeeks)))+"</b>.";
+  var effDaysW=effectiveDaysPerWeek(d.availability);
+  var hpw=effDaysW*d.hoursPerDay;
+  var wSchedule=buildSchedule(wizardSettings(d));
+  var actualWeeks=wSchedule.totalWeeks;
+  var needW=neededHoursPerDay(wizardSettings(d));
+  $("wRhythmReadout").innerHTML="<b>"+esc(availabilityLabel(d.availability))+" × "
+    +fmtHours(d.hoursPerDay)+" per available day</b> = about "+fmtHours(hpw)
+    +" a week → <b>"+wSchedule.sessions.length+" sessions</b> over about <b>"+actualWeeks
+    +" weeks</b>, last session <b>"+fmtDate(wSchedule.finishDate)+"</b>."
+    +(needW?" To hit your target you have <b>"+needW.days+" available days</b>, needing about <b>"
+      +fmtHours(needW.hours)+" per available day</b>.":"")
+    +"<br>"+nextSessionsHTML(wizardSettings(d));
   var req=requiredHpw(d.durationWeeks,d.goalLevel), warn=$("wWarn");
-  if(req>35||req/d.daysPerWeek>8){
+  if(effDaysW===0){
+    warn.className="banner";
+    warn.innerHTML="<b>No available days chosen.</b> Tap dates on the calendar above, or Weekdays / Weekends / Every day.";
+  }else if(d.targetDate&&!d.targetSkipped&&wSchedule.finishDate
+      &&daysBetween(dateKeyOf(wSchedule.finishDate),d.targetDate)<0){
+    warn.className="banner";
+    warn.innerHTML="<b>That target isn't reachable at "+fmtHours(d.hoursPerDay)
+      +" per available day</b> — you'd finish "+fmtDate(wSchedule.finishDate)+". "
+      +(needW?"You'd need about <b>"+fmtHours(needW.hours)+" per available day</b>, or ":"")
+      +"add more available days, or pick a later target.";
+  }else if(req>35||req/Math.max(1,effDaysW)>8){
     warn.className="banner";
     warn.innerHTML="<b>Heads up:</b> hitting "+fmtDuration(d.durationWeeks,d.durationUnit)
       +" needs about "+fmtHours(Math.round(req*2)/2)+" a week"
-      +(req/d.daysPerWeek>8?" — over 8 hours on each study day":"")
+      +(req/Math.max(1,effDaysW)>8?" — over 8 hours on each available day":"")
       +". More study days or a longer timeline would be kinder, but you can continue if you want the sprint.";
   }else if(hpw>25){
     warn.className="banner";
@@ -3621,10 +4357,10 @@ function wizardRender(){
     +"Goal: <b>"+esc(levelByKey(d.goalLevel).name)+"</b><br>"
     +"Total learning time: <b>~"+fmtHours(goalHours(d.goalLevel))+" hours</b> (estimate)<br>"
     +esc(levelByKey(d.goalLevel).ai)+"<br>"
-    +"Pace: <b>"+d.daysPerWeek+" day"+(d.daysPerWeek===1?"":"s")+" × "+fmtHours(d.hoursPerDay)
-    +"</b> ("+fmtHours(hpw)+" a week)<br>"
+    +"Availability: <b>"+esc(availabilityLabel(d.availability))+" × "+fmtHours(d.hoursPerDay)
+    +" per available day</b> (about "+fmtHours(hpw)+" a week)<br>"
     +"Timeline: <b>"+fmtDuration(d.durationWeeks,d.durationUnit)+"</b> · Expected finish: <b>"
-    +fmtDate(parseKey(targetForWeeks(d.startDate,d.durationWeeks)))+"</b>"
+    +fmtDate(buildSchedule(wizardSettings(d)).finishDate)+"</b>"
     +(d.targetDate&&!d.targetSkipped?" (your target date)":"")
     +"<br>"+tasksUpToLevel(d.goalLevel).length+" tasks to your goal · full path "
     +ALL_TASKS.length+" tasks, ~"+fmtHours(TOTAL_HOURS)+" · quizzes and notes along the way";
@@ -3644,6 +4380,7 @@ function wizardFinish(thenGoogle){
     durationWeeks:Math.round(d.durationWeeks*10)/10,
     durationUnit:d.durationUnit,
     daysPerWeek:d.daysPerWeek, hoursPerDay:d.hoursPerDay, goalLevel:d.goalLevel,
+    availability:cloneAvailability(d.availability),
     profileSetupDone:true, profilePromptDismissed:false
   });
   closeWizard(); showView("home"); window.scrollTo({top:0});
@@ -3710,12 +4447,18 @@ function wizardNextStep(){
     if(!wizardDraft) return;
     var db=ev.target.closest("[data-wdays]");
     if(db){ wizardDraft.daysPerWeek=Number(db.getAttribute("data-wdays"));
+      wizardDraft.availability.pattern=(PRESET_PATTERNS[wizardDraft.daysPerWeek]
+        ||wizardDraft.availability.pattern).slice();
+      wizardDraft.availability.repeatWeekly=true;
       wizardDraft.hoursPerDay=suggestedHours(wizardDraft.daysPerWeek,wizardDraft.durationWeeks,wizardDraft.goalLevel);
       wizardRender(); return; }
     var pb=ev.target.closest("[data-wpreset]");
     if(pb){ var p=pb.getAttribute("data-wpreset").split(",").map(Number);
       wizardDraft.daysPerWeek=p[0]; wizardDraft.hoursPerDay=p[1];
-      wizardDraft.durationWeeks=weeksAtPace(p[0],p[1],wizardDraft.goalLevel);
+      wizardDraft.availability.pattern=(PRESET_PATTERNS[p[0]]
+        ||wizardDraft.availability.pattern).slice();
+      wizardDraft.availability.repeatWeekly=true;
+      wizardDraft.durationWeeks=weeksForSettings(wizardSettings(wizardDraft));
       if(wizardDraft.targetDate&&!wizardDraft.targetSkipped)
         wizardDraft.targetDate=targetForWeeks(wizardDraft.startDate,wizardDraft.durationWeeks);
       wizardRender(); }
@@ -4679,14 +5422,7 @@ function gotoTask(taskId){
     empty.scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
-  showView("home");
-  var wk=$("week-"+planWeekForTaskId(taskId));
-  if(wk) wk.classList.add("open");
-  setTimeout(function(){
-    var panel=$("video-panel-"+taskId);
-    var el=panel||document.querySelector('[data-task="'+taskId+'"]');
-    if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
-  },60);
+  openCourse(taskId);
 }
 function renderRecap(){
   var grid=$("recapGrid"); if(!grid) return;
@@ -5050,6 +5786,20 @@ function aiPromptForQuestion(question){
 
 /* ---------------- Interactions ---------------- */
 document.addEventListener("click",function(ev){
+  var courseTaskBtn=ev.target.closest("[data-course-task]");
+  if(courseTaskBtn){ openCourse(courseTaskBtn.getAttribute("data-course-task")); return; }
+  if(ev.target.closest("#coursePrevBtn")){ coursePrevOpen=!coursePrevOpen; applyCourseListVisibility(); return; }
+  if(ev.target.closest("#courseNextBtn")){ courseNextOpen=!courseNextOpen; applyCourseListVisibility(); return; }
+  if(ev.target.closest("#courseBackBtn")||ev.target.closest("[data-course-home]")){ showView("home"); window.scrollTo({top:0}); return; }
+  if(ev.target.closest("#courseCurrentBtn")){ openCourse(null); return; }
+  if(ev.target.closest("[data-course-next-level]")){
+    var cIdx=LEVELS.indexOf(levelByKey(getSettings().goalLevel));
+    if(cIdx<LEVELS.length-1){
+      updateSettings({goalLevel:LEVELS[cIdx+1].key,celebrationDismissed:""});
+      openCourse(null);
+    }
+    return;
+  }
   var link=ev.target.closest("[data-stop]"); if(link){ ev.stopPropagation(); return; }
   var copyBtn=ev.target.closest("[data-copy-prompt]");
   if(copyBtn){ var promptEl=$("ai-prompt-"+copyBtn.getAttribute("data-copy-prompt"));
@@ -5058,6 +5808,10 @@ document.addEventListener("click",function(ev){
     return; }
   var playBtn=ev.target.closest("[data-video-play]");
   if(playBtn){ startVideoPlayer(playBtn.getAttribute("data-video-play")); return; }
+  var skipIntroBtn=ev.target.closest("[data-video-skip-intro]");
+  if(skipIntroBtn){ skipVideo(skipIntroBtn.getAttribute("data-video-skip-intro"),"intro"); return; }
+  var skip30Btn=ev.target.closest("[data-video-skip30]");
+  if(skip30Btn){ skipVideo(skip30Btn.getAttribute("data-video-skip30"),"forward"); return; }
   var fbBtn=ev.target.closest("[data-video-fallback]");
   if(fbBtn){ showVideoFallback(fbBtn.getAttribute("data-video-fallback")); return; }
   var manualBtn=ev.target.closest("[data-video-manual]");
@@ -5075,12 +5829,7 @@ document.addEventListener("click",function(ev){
   var levelBtn=ev.target.closest("[data-level-go]");
   if(levelBtn){ var lk=levelBtn.getAttribute("data-level-go");
     updateSettings({goalLevel:lk,celebrationDismissed:""});
-    showView("home");
-    var nx=nextTaskItem();
-    if(nx){ var sch=buildSchedule(getSettings()), ss=sch.taskSession[nx.id];
-      if(ss){ var wkEl=$("week-"+ss.week); if(wkEl) wkEl.classList.add("open");
-        var sessEl=$("plan-session-"+ss.index);
-        if(sessEl) sessEl.scrollIntoView({behavior:"smooth",block:"start"}); } }
+    openCourse(null);
     return; }
   var stopBtn=ev.target.closest("[data-celebration-stop]");
   if(stopBtn){ updateSettings({celebrationDismissed:stopBtn.getAttribute("data-celebration-stop")});
@@ -5089,16 +5838,15 @@ document.addEventListener("click",function(ev){
   if(goalBtn){ var gk=goalBtn.getAttribute("data-goal-choice");
     if(!$("wizardOverlay").classList.contains("hidden")&&wizardDraft){
       wizardDraft.goalLevel=gk;
-      wizardDraft.durationWeeks=weeksAtPace(wizardDraft.daysPerWeek,wizardDraft.hoursPerDay,gk);
+      wizardDraft.durationWeeks=weeksForSettings(Object.assign(wizardSettings(wizardDraft),{goalLevel:gk}));
       if(wizardDraft.targetDate&&!wizardDraft.targetSkipped)
         wizardDraft.targetDate=targetForWeeks(wizardDraft.startDate,wizardDraft.durationWeeks);
       wizardRender();
     }else{
       var curG=getSettings();
-      updateSettings({goalLevel:gk,
-        durationWeeks:weeksAtPace(curG.daysPerWeek,curG.hoursPerDay,gk),
-        targetDate:curG.targetDate?targetForWeeks(curG.startDate,
-          weeksAtPace(curG.daysPerWeek,curG.hoursPerDay,gk)):""});
+      var gw=weeksForSettings(Object.assign({},curG,{goalLevel:gk}));
+      updateSettings({goalLevel:gk,durationWeeks:gw,
+        targetDate:curG.targetDate?targetForWeeks(curG.startDate,gw):""});
     }
     return; }
   var head=ev.target.closest("[data-week-toggle]");
@@ -5151,35 +5899,31 @@ document.addEventListener("change",function(ev){
   if(n){ state.notes[n.getAttribute("data-notes")]=n.value; state.notesAt[n.getAttribute("data-notes")]=nowISO(); touch(); }
 });
 $("continueBtn").addEventListener("click",function(){
-  var settings=getSettings(), schedule=buildSchedule(settings);
-  var next=nextTaskItem();
-  if(next){
-    var sess=schedule.taskSession[next.id];
-    $("week-"+sess.week).classList.add("open");
-    $("plan-session-"+sess.index).scrollIntoView({behavior:"smooth",block:"start"});
-    return;
-  }
+  var settings=getSettings();
+  if(nextTaskItem()){ openCourse(null); return; }
   var idx=LEVELS.indexOf(levelByKey(settings.goalLevel));
   if(idx<LEVELS.length-1){
     updateSettings({goalLevel:LEVELS[idx+1].key,celebrationDismissed:""});
-    var nx=nextTaskItem(), sch2=buildSchedule(getSettings());
-    if(nx){ var ss2=sch2.taskSession[nx.id];
-      $("week-"+ss2.week).classList.add("open");
-      $("plan-session-"+ss2.index).scrollIntoView({behavior:"smooth",block:"start"}); }
-    return;
   }
-  window.scrollTo({top:0,behavior:"smooth"});
+  openCourse(null);
 });
 var currentView="home", viewScroll={};
 function showView(which){
-  if(["home","plan","sync","future","recap","help","shop","developer"].indexOf(which)===-1) which="home";
+  if(["home","course","plan","sync","future","recap","help","shop","developer"].indexOf(which)===-1) which="home";
   if(which!=="shop"&&typeof cancelStylePreview==="function") cancelStylePreview();
   viewScroll[currentView]=window.scrollY||0;
   currentView=which;
-  ["home","plan","sync","future","recap","help","shop","developer"].forEach(function(v){
+  ["home","course","plan","sync","future","recap","help","shop","developer"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden",v!==which);
-    $("tab-"+v).setAttribute("aria-selected",v===which);
+    var tab=$("tab-"+v); if(tab) tab.setAttribute("aria-selected",v===which);
   });
+  if(which==="course") renderCourse();
+  else{
+    /* Course view no longer owns the task card: clear it so video
+       panel ids are never duplicated with the weeks list. */
+    var cc=$("courseCurrent"); if(cc&&cc.innerHTML){ destroyActivePlayer(true); cc.innerHTML=""; }
+  }
+  if(which==="home"&&!$("weeks").innerHTML){ renderWeeks(); refreshStats(); }
   if(which==="recap") renderRecap();
   if(which==="shop") renderShop();
   if(which==="help") renderChat();
@@ -5522,6 +6266,8 @@ function mergeStates(local,cloud){
       plays:Math.max(a.plays||0,b.plays||0),
       pauses:Math.max(a.pauses||0,b.pauses||0),
       seeks:Math.max(a.seeks||0,b.seeks||0),
+      introSkipTo:Math.max(a.introSkipTo||0,b.introSkipTo||0)||undefined,
+      skips:Math.max(a.skips||0,b.skips||0)||undefined,
       duration:Math.max(a.duration||0,b.duration||0)||undefined,
       ranges:ranges,
       completed:!!(a.completed||b.completed)||undefined,
@@ -6103,13 +6849,13 @@ initGoogle();
   /* ---------- My plan wheels ---------- */
   var s0=getSettings();
   var durUnit=s0.durationUnit;
-  var daysWheel=new Wheel($("daysWheel"),{
+  var daysWheel=$("daysWheel")?new Wheel($("daysWheel"),{
     label:"Study days per week",items:dayItems(),value:s0.daysPerWeek,
     onCommit:function(v){
       var btn=document.querySelector('[data-days="'+v+'"]');
       if(btn) btn.click();
     }
-  });
+  }):null;
   var hoursWheel=new Wheel($("hoursWheel"),{
     label:"Hours per study day",items:hourItems(),value:s0.hoursPerDay,
     onCommit:function(v){
@@ -6135,13 +6881,13 @@ initGoogle();
     return (typeof wizardDraft!=="undefined"&&wizardDraft)?wizardDraft:null;
   }
   var wDurUnit=s0.durationUnit;
-  var wDaysWheel=new Wheel($("wDaysWheel"),{
+  var wDaysWheel=$("wDaysWheel")?new Wheel($("wDaysWheel"),{
     label:"Study days per week",items:dayItems(),value:s0.daysPerWeek,
     onCommit:function(v){
       var btn=document.querySelector('[data-wdays="'+v+'"]');
       if(btn) btn.click();
     }
-  });
+  }):null;
   var wHoursWheel=new Wheel($("wHoursWheel"),{
     label:"Hours per study day",items:hourItems(),value:s0.hoursPerDay,
     onCommit:function(v){
@@ -6163,7 +6909,7 @@ initGoogle();
 
   function syncPlanWheels(){
     var s=getSettings(), schedule=buildSchedule(s);
-    daysWheel.setValue(s.daysPerWeek,false);
+    if(daysWheel) daysWheel.setValue(s.daysPerWeek,false);
     hoursWheel.setValue(s.hoursPerDay,false);
     var weeks=s.durationWeeks||schedule.totalWeeks;
     if(s.durationUnit!==durUnit){
@@ -6177,7 +6923,7 @@ initGoogle();
   }
   function syncWizardWheels(){
     var d=wizardDraftSafe(); if(!d) return;
-    wDaysWheel.setValue(d.daysPerWeek,false);
+    if(wDaysWheel) wDaysWheel.setValue(d.daysPerWeek,false);
     wHoursWheel.setValue(d.hoursPerDay,false);
     if(d.durationUnit!==wDurUnit){
       wDurUnit=d.durationUnit;
@@ -6384,11 +7130,19 @@ initGoogle();
       +'<div class="focus-bottom"><span id="focusHint">Focus mode'
       +(getSettings().focusMode==="trial"?" (trial)":"")
       +' · Esc, click outside, or Back to exit</span><span class="spacer"></span>'
+      +'<button type="button" class="btn secondary" id="focusSkipIntro">Skip intro ⏭</button>'
+      +'<button type="button" class="btn secondary" id="focusSkip30">+30s</button>'
       +'<button type="button" class="btn" id="focusQuestions" disabled>Questions unlock at 90% watched</button></div>';
     document.body.appendChild(focusOverlay);
     $("focusClose").addEventListener("click",function(){ exitFocus(false); });
     focusOverlay.addEventListener("click",function(ev){
       if(ev.target===focusOverlay) exitFocus(false);
+    });
+    $("focusSkipIntro").addEventListener("click",function(){
+      if(focusId&&typeof skipVideo==="function"){ skipVideo(focusId,"intro"); updateFocusMeta(); }
+    });
+    $("focusSkip30").addEventListener("click",function(){
+      if(focusId&&typeof skipVideo==="function"){ skipVideo(focusId,"forward"); updateFocusMeta(); }
     });
     $("focusQuestions").addEventListener("click",function(){
       var id=focusId; if(!id) return;
@@ -6441,6 +7195,10 @@ initGoogle();
   }
   function exitFocus(fromPop){
     if(!focusId||!focusOverlay||focusOverlay.classList.contains("hidden")) return;
+    /* Leaving Focus mode always pauses the video and saves the
+       resume position — it never keeps playing hidden. Reopening
+       resumes paused at that position. */
+    if(typeof pauseActiveVideo==="function") pauseActiveVideo(focusId);
     var frame=$("video-frame-"+focusId);
     if(frame&&focusPlaceholder&&focusPlaceholder.parentNode){
       focusPlaceholder.parentNode.insertBefore(frame,focusPlaceholder);
