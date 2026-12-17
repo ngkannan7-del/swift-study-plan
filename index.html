@@ -1005,6 +1005,53 @@ body.focus-open{overflow:hidden}
 #view-plan .path-section .section-head{margin-top:24px}
 #view-plan .path-section{margin-bottom:8px}
 
+/* ---------- Controlled menu drawer + ads line (v2.4.1) ----------
+   The menu is a fixed overlay: the page behind it never scrolls,
+   the drawer scrolls internally only, and groups are a collapsed
+   accordion — tap a group to open it, one open at a time. */
+html.menu-open,body.menu-open{overflow:hidden}
+.menu-scrim{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);
+  touch-action:none;animation:focusIn .2s ease}
+.menu-scrim.hidden{display:none!important}
+.menu-panel{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));
+  right:max(12px,env(safe-area-inset-right,0px));z-index:60;
+  width:min(360px,calc(100vw - 24px));
+  max-height:calc(100dvh - 82px - env(safe-area-inset-top,0px));
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  touch-action:pan-y;padding:10px 14px 16px}
+.menu-head{position:sticky;top:-10px;z-index:2;display:flex;align-items:center;
+  gap:10px;background:var(--card);padding:12px 2px 10px;margin:0 0 6px;
+  border-bottom:1px solid var(--line)}
+.menu-head b{flex:1;font-size:1.05rem;letter-spacing:-.02em}
+.menu-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  font-size:1.05rem;font-weight:700}
+.menu-close:hover{border-color:var(--accent)}
+.menu-group-btn{display:flex;align-items:center;gap:10px;width:100%;
+  border:0;background:transparent;color:var(--ink);text-align:left;
+  padding:14px 10px;min-height:52px;margin:2px 0 0;border-radius:12px;
+  font-size:1rem;font-weight:700;letter-spacing:-.01em;text-transform:none}
+.menu-group-btn:hover{background:var(--chip)}
+.menu-group-btn .menu-group-name{flex:1}
+.menu-group-btn .menu-group-count{color:var(--muted);font-size:.85rem;font-weight:600}
+.menu-group-btn .menu-group-chev{color:var(--muted);font-size:1.15rem;line-height:1;
+  transition:transform .18s ease}
+.menu-group-btn[aria-expanded="true"] .menu-group-chev{transform:rotate(90deg)}
+.menu-group-body{padding:2px 0 8px}
+.menu-group-body[hidden]{display:none!important}
+.ads-line{margin:8px 0 0;font-size:.86rem}
+.ads-line button{background:none;border:0;padding:6px 2px;min-height:36px;
+  color:var(--accent);font-weight:700;font-size:.86rem;text-align:left}
+.premium-guide{background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.premium-guide.hidden{display:none!important}
+.premium-guide h3{margin:0 0 8px}
+.premium-guide ol{margin:0 0 12px;padding-left:22px;line-height:1.65}
+@media(max-width:720px){
+  .menu-panel{top:calc(60px + env(safe-area-inset-top,0px));
+    max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px))}
+}
+
 </style>
 </head>
 <body>
@@ -1024,25 +1071,35 @@ body.focus-open{overflow:hidden}
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>
     </button>
   </div>
-  <div class="menu-panel" id="menuPanel">
+  <div class="menu-scrim hidden" id="menuScrim" aria-hidden="true"></div>
+  <div class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-head"><b>Menu</b>
+      <button type="button" class="menu-close" id="menuCloseBtn" aria-label="Close menu">✕</button>
+    </div>
     <button class="tab signin-btn menu-signin" id="headerSignInBtn" type="button">Sign in</button>
     <nav class="tabs" role="tablist" aria-label="Menu">
-      <p class="menu-group">Learn</p>
+      <button type="button" class="menu-group-btn" data-menu-group="learn" aria-expanded="false" aria-controls="menuGroup-learn"><span class="menu-group-name">Learn</span><span class="menu-group-count">4</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <div class="menu-group-body" id="menuGroup-learn" hidden>
       <button class="tab" id="tab-home" role="tab" aria-selected="true" data-view="home"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="menu-label">Home</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-sessions" role="tab" aria-selected="false" data-view="sessions"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="menu-label">All sessions</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-recap" role="tab" aria-selected="false" data-view="recap"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg></span><span class="menu-label">Recap</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-help" role="tab" aria-selected="false" data-view="help"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="menu-label">Help me</span><span class="menu-chev" aria-hidden="true">›</span></button>
-      <p class="menu-group">My stuff</p>
+      </div>
+      <button type="button" class="menu-group-btn" data-menu-group="mystuff" aria-expanded="false" aria-controls="menuGroup-mystuff"><span class="menu-group-name">My stuff</span><span class="menu-group-count">5</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <div class="menu-group-body" id="menuGroup-mystuff" hidden>
       <button class="tab" id="tab-plan" role="tab" aria-selected="false" data-view="plan"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="menu-label">My plan</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-stats" role="tab" aria-selected="false" data-view="stats"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="menu-label">Stats</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="menuYtBtn" type="button"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span class="menu-label">YouTube &amp; ads</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-shop" role="tab" aria-selected="false" data-view="shop"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-1-1-2 .4-.8 1.4-1 2.5-1H17a4 4 0 0 0 4-4"/></svg></span><span class="menu-label">Style shop</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <button class="tab" id="tab-sync" role="tab" aria-selected="false" data-view="sync"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12 3.8 3.8 0 0 0 6 19z"/><path d="M12 12v7M9.5 14.5 12 12l2.5 2.5"/></svg></span><span class="menu-label">Sign in &amp; sync</span><span class="menu-chev" aria-hidden="true">›</span></button>
-      <p class="menu-group">More</p>
+      </div>
+      <button type="button" class="menu-group-btn" data-menu-group="more" aria-expanded="false" aria-controls="menuGroup-more"><span class="menu-group-name">More</span><span class="menu-group-count">4</span><span class="menu-group-chev" aria-hidden="true">›</span></button>
+      <div class="menu-group-body" id="menuGroup-more" hidden>
       <button class="tab" id="tab-future" role="tab" aria-selected="false" data-view="future"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><span class="menu-label">Future updates</span><span class="menu-chev" aria-hidden="true">›</span></button>
       <a class="nav-link" href="privacy.html"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="menu-label">Privacy</span><span class="menu-chev" aria-hidden="true">›</span></a>
       <a class="nav-link" href="https://github.com/ngkannan7-del/swift-study-plan" target="_blank" rel="noopener"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span><span class="menu-label">GitHub</span><span class="menu-chev" aria-hidden="true">›</span></a>
       <button class="tab" id="tab-developer" role="tab" aria-selected="false" data-view="developer"><span class="menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><span class="menu-label">Developer options</span><span class="menu-chev" aria-hidden="true">›</span></button>
+      </div>
     </nav>
     <div class="menu-foot">
       <span class="menu-foot-label">Appearance</span>
@@ -1207,6 +1264,15 @@ body.focus-open{overflow:hidden}
   <section class="card" id="youtubeSettings" aria-labelledby="ytTitle">
     <h2 id="ytTitle">YouTube &amp; ads</h2>
     <p class="small muted"><b>Ads are never blocked.</b> Ad-free needs your own <b>YouTube Premium</b>, signed in to this browser.</p>
+    <div class="premium-guide" id="premiumGuide">
+      <h3>Seeing ads? The one fix that works</h3>
+      <ol>
+        <li>Tap <b>Connect YouTube</b> below and sign in to YouTube in <b>this browser</b>, with the <b>same Google account that has YouTube Premium</b>.</li>
+        <li>Signing in to <b>this site</b> (for Drive sync) does <b>not</b> remove ads — only Premium on the YouTube account does.</li>
+        <li>Turn on <b>I have YouTube Premium</b> below so the site remembers. No Premium? YouTube may show ads; they are never blocked here.</li>
+      </ol>
+      <button type="button" class="btn secondary" id="premiumGuideDone">Got it — hide this</button>
+    </div>
     <details class="how"><summary>How it works</summary>
     <p class="small muted">Connect opens YouTube — sign in there, then return. Free accounts may see ads. We never see your password. Player is YouTube's official privacy-enhanced embed, loaded on play.</p></details>
     <div class="row">
@@ -2665,7 +2731,7 @@ function defaultSettings(){
   return {daysPerWeek:4, hoursPerDay:2, startDate:todayKey(), theme:"system", settingsUpdatedAt:"",
           displayName:"", targetDate:"", durationWeeks:null, durationUnit:"weeks",
           goalLevel:"basics", celebrationDismissed:"",
-          ytPremium:false, ytWatchMode:"embedded", focusMode:"trial",
+          ytPremium:false, ytWatchMode:"embedded", focusMode:"trial", ytPremiumGuideSeen:false,
           profileSetupDone:false, profilePromptDismissed:false};
 }
 function getSettings(){
@@ -2694,6 +2760,7 @@ function getSettings(){
               ?"advanced":"basics"),
           celebrationDismissed:String(raw.celebrationDismissed||""),
           ytPremium:!!raw.ytPremium,
+          ytPremiumGuideSeen:!!raw.ytPremiumGuideSeen,
           ytWatchMode:raw.ytWatchMode==="external"?"external":"embedded",
           focusMode:["trial","on","off"].indexOf(raw.focusMode)!==-1?raw.focusMode:"trial",
           profileSetupDone:!!raw.profileSetupDone,
@@ -3047,6 +3114,9 @@ function videoPanelHTML(item){
       :'Watched '+pct+'%'+resume+' · Questions unlock at 90%.')
     +(v.introSkipTo?' Intro skipped to '+fmtClock(v.introSkipTo)+'.':'')
     +'</div>'
+    +(!ytSettings.ytPremium
+      ?'<p class="ads-line"><button type="button" data-ads-help>Ads? YouTube Premium removes them — set it up ›</button></p>'
+      :"")
     +'<div class="video-actions">'
     +'<button type="button" class="btn" data-video-check="'+item.id+'" '
     +(watched&&!state.done[item.id]?"":"disabled")+'>'
@@ -3662,6 +3732,8 @@ var PRESETS=[
    "Future updates" section at the bottom of the plan page.
    ============================================================ */
 var ROADMAP=[
+  {title:"Truly ad-free videos", status:"Considering",
+   detail:"Own-hosted or open-licence lessons would play with no YouTube ads at all. Until then, YouTube Premium is the ad-free route."},
   {title:"More ways to spend bonus credits", status:"Planned",
    detail:"More cosmetic options. Credits never buy a pass."},
   {title:"Optional in-browser AI model for Help me", status:"Considering",
@@ -5758,14 +5830,16 @@ function showView(which){
   if(which==="help") renderChat();
   $("helpFab").classList.toggle("hidden",which==="help"||which==="home"||which==="course");
   var foot=$("siteFooter"); if(foot) foot.classList.toggle("hidden",which==="home"||which==="course");
-  $("menuPanel").classList.remove("open");
-  $("menuBtn").setAttribute("aria-expanded","false");
+  if(window.__closeMenu) window.__closeMenu();
+  else{ $("menuPanel").classList.remove("open");
+    $("menuBtn").setAttribute("aria-expanded","false"); }
   window.scrollTo({top:viewScroll[which]||0});
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-view]"),function(b){
   b.addEventListener("click",function(){ showView(b.getAttribute("data-view")); });
 });
 $("menuBtn").addEventListener("click",function(){
+  if(window.__toggleMenu){ window.__toggleMenu(); return; }
   var open=$("menuPanel").classList.toggle("open");
   this.setAttribute("aria-expanded",open);
 });
@@ -6787,6 +6861,8 @@ initGoogle();
       :s.focusMode==="on"
         ?"On — video opens large. Exit: ✕, Escape, outside, Back."
         :"Trial — video opens large. Keep it if you like it.";
+    var guide=$("premiumGuide");
+    if(guide) guide.classList.toggle("hidden",!!(s.ytPremiumGuideSeen||s.ytPremium));
     var status=$("ytStatus");
     if(status){
       status.innerHTML=(s.ytPremium
@@ -6804,29 +6880,108 @@ initGoogle();
       updateSettings({ytWatchMode:b.getAttribute("data-yt-mode")});
     });
   });
-  var menuYt=$("menuYtBtn");
-  if(menuYt) menuYt.addEventListener("click",function(){
+  var guideDone=$("premiumGuideDone");
+  if(guideDone) guideDone.addEventListener("click",function(){
+    updateSettings({ytPremiumGuideSeen:true});
+  });
+  function gotoYtSettings(){
     showView("plan");
     setTimeout(function(){
       var card=$("youtubeSettings");
       if(card) card.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
     },60);
+  }
+  var menuYt=$("menuYtBtn");
+  if(menuYt) menuYt.addEventListener("click",gotoYtSettings);
+  document.addEventListener("click",function(ev){
+    if(ev.target.closest("[data-ads-help]")) gotoYtSettings();
   });
 
-  /* ---------- Menu behaviour ---------- */
-  var menuBtn=$("menuBtn"), menuPanel=$("menuPanel");
-  document.addEventListener("click",function(ev){
-    if(!menuPanel.classList.contains("open")) return;
-    if(ev.target.closest("#menuPanel")||ev.target.closest("#menuBtn")) return;
+  /* ---------- Menu behaviour: controlled fixed drawer ----------
+     Fixed overlay + scrim, page scroll locked while open, drawer
+     scrolls internally only. Groups are a collapsed accordion:
+     tap a group to expand its options, one group open at a time.
+     Close with ✕, outside tap, Escape, or browser Back. */
+  var menuBtn=$("menuBtn"), menuPanel=$("menuPanel"),
+      menuScrim=$("menuScrim"), menuOpen=false, menuPushed=false;
+  try{ history.scrollRestoration="manual"; }catch(e){}
+  function expandMenuGroup(name){
+    Array.prototype.forEach.call(
+      menuPanel.querySelectorAll("[data-menu-group]"),function(b){
+        var on=b.getAttribute("data-menu-group")===name;
+        b.setAttribute("aria-expanded",on?"true":"false");
+        var body=$(b.getAttribute("aria-controls"));
+        if(body) body.hidden=!on;
+      });
+  }
+  function currentMenuGroup(){
+    var sel=menuPanel.querySelector('.tab[aria-selected="true"]');
+    var body=sel&&sel.closest(".menu-group-body");
+    return body?body.id.replace("menuGroup-",""):"learn";
+  }
+  function openMenu(){
+    if(menuOpen) return;
+    menuOpen=true;
+    expandMenuGroup(currentMenuGroup());
+    menuPanel.classList.add("open");
+    if(menuScrim) menuScrim.classList.remove("hidden");
+    document.documentElement.classList.add("menu-open");
+    document.body.classList.add("menu-open");
+    menuBtn.setAttribute("aria-expanded","true");
+    menuPanel.scrollTop=0;
+    try{ history.pushState({menuOpen:true},""); menuPushed=true; }
+    catch(e){ menuPushed=false; }
+    var close=$("menuCloseBtn");
+    if(close) close.focus({preventScroll:true});
+  }
+  function closeMenu(fromPop,returnFocus){
+    if(!menuOpen) return;
+    menuOpen=false;
     menuPanel.classList.remove("open");
+    if(menuScrim) menuScrim.classList.add("hidden");
+    document.documentElement.classList.remove("menu-open");
+    document.body.classList.remove("menu-open");
     menuBtn.setAttribute("aria-expanded","false");
+    if(menuPushed&&!fromPop){
+      menuPushed=false;
+      try{ history.back(); }catch(e){}
+    }else menuPushed=false;
+    if(returnFocus) menuBtn.focus({preventScroll:true});
+  }
+  window.__closeMenu=function(){ closeMenu(false,false); };
+  window.__toggleMenu=function(){
+    if(menuOpen) closeMenu(false,true); else openMenu();
+  };
+  Array.prototype.forEach.call(
+    menuPanel.querySelectorAll("[data-menu-group]"),function(b){
+      b.addEventListener("click",function(){
+        var name=b.getAttribute("data-menu-group");
+        expandMenuGroup(
+          b.getAttribute("aria-expanded")==="true"?null:name);
+      });
+    });
+  var menuCloseBtn=$("menuCloseBtn");
+  if(menuCloseBtn) menuCloseBtn.addEventListener("click",function(){
+    closeMenu(false,true);
+  });
+  if(menuScrim) menuScrim.addEventListener("click",function(){
+    closeMenu(false,true);
+  });
+  /* Links/sign-in leaving the drawer close it (tabs close via showView) */
+  menuPanel.addEventListener("click",function(ev){
+    if(ev.target.closest("a.nav-link")||ev.target.closest("#headerSignInBtn"))
+      closeMenu(false,false);
+  });
+  document.addEventListener("click",function(ev){
+    if(!menuOpen) return;
+    if(ev.target.closest("#menuPanel")||ev.target.closest("#menuBtn")) return;
+    closeMenu(false,false);
   });
   document.addEventListener("keydown",function(ev){
-    if(ev.key==="Escape"&&menuPanel.classList.contains("open")){
-      menuPanel.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded","false");
-      menuBtn.focus();
-    }
+    if(ev.key==="Escape"&&menuOpen) closeMenu(false,true);
+  });
+  window.addEventListener("popstate",function(){
+    if(menuOpen) closeMenu(true,false);
   });
   var brand=$("brandHome");
   if(brand) brand.addEventListener("click",function(){ showView("home"); });
